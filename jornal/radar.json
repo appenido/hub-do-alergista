@@ -1,11 +1,11 @@
 {
- "ultimaTentativa": "2026-11-27T19:46:11.937Z",
- "atualizadoEm": "2026-11-27T19:46:11.937Z",
+ "ultimaTentativa": "2026-11-28T18:38:12.066Z",
+ "atualizadoEm": "2026-11-28T18:38:12.066Z",
  "status": "ok",
  "totalCandidatos": 60,
- "totalVerificados": 10,
- "totalPendentes": 9,
- "totalExcluidos": 41,
+ "totalVerificados": 9,
+ "totalPendentes": 6,
+ "totalExcluidos": 45,
  "falhasFonte": [],
  "itens": [
   {
@@ -50,10 +50,18 @@
   },
   {
    "status": "verificado",
+   "titulo": "Surto de alergia afeta 112 pessoas e pode estar relacionado a mariposas no interior de SP",
+   "fonte": "G1",
+   "data": "2026-11-26T18:38:14.540Z",
+   "url": "https://g1.globo.com/sp/sao-carlos-regiao/noticia/2026/11/26/surto-de-alergia-afeta-112-pessoas-e-pode-estar-relacionado-a-mariposas-no-interior-de-sp.ghtml",
+   "verificado": true
+  },
+  {
+   "status": "verificado",
    "titulo": "Boa Esperança do Sul investiga casos de alergia ligados a mariposas",
    "fonte": "G1",
    "data": "2026-11-26T15:52:29.000Z",
-   "url": "https://g1.globo.com/sp/sao-carlos-regiao/videos-jornal-da-eptv-1-edicao/video/boa-esperanca-do-sul-investiga-casos-de-alergia-ligados-a-mariposas-15283636.ghtml",
+   "url": "https://g1.globo.com/google/amp/sp/sao-carlos-regiao/videos-jornal-da-eptv-1-edicao/video/boa-esperanca-do-sul-investiga-casos-de-alergia-ligados-a-mariposas-15283636.ghtml",
    "verificado": true
   },
   {
@@ -87,14 +95,6 @@
    "data": "2026-11-19T15:44:01.000Z",
    "url": "https://g1.globo.com/pe/pernambuco/ne1/video/voce-tem-alergia-ao-suor-15263695.ghtml",
    "verificado": true
-  },
-  {
-   "status": "verificado",
-   "titulo": "Médico salva vida de comissária que sofreu reação alérgica grave durante voo internacional",
-   "fonte": "R7",
-   "data": "2026-11-18T11:47:31.813Z",
-   "url": "https://noticias.r7.com/prisma/luiz-fara-monteiro/medico-salva-vida-de-comissaria-que-sofreu-reacao-alergica-grave-durante-voo-internacional-18112026/",
-   "verificado": true
   }
  ],
  "pendentes": [
@@ -102,7 +102,7 @@
    "status": "pendente",
    "titulo": "Ana Castela aparece com lábios inchados; alergia pode ser confundida com preenchimento?",
    "fonte": "O GLOBO",
-   "url": "https://oglobo.globo.com/ela/noticia/2026/11/27/ana-castela-aparece-com-labios-inchados-alergia-pode-ser-confundida-com-preenchimento.ghtml",
+   "url": "https://oglobo.globo.com/google/amp/ela/noticia/2026/11/27/ana-castela-aparece-com-labios-inchados-alergia-pode-ser-confundida-com-preenchimento.ghtml",
    "motivo": "data de publicação não encontrada na página (meta tags ausentes)"
   },
   {
@@ -114,17 +114,17 @@
   },
   {
    "status": "pendente",
-   "titulo": "Esofagite eosinofílica: uma abordagem integrada da seleção dos doentes à gestão a longo prazo",
-   "fonte": "Médico News",
-   "linkGoogle": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOMGRZOTktSlVVNWUtWFpPY1hSUGxIbUxaa1lHWC1YckowQ0sxQ3lDS21iMUwzUXZPYkVaRzRSVmpHbjROWmxJUllWYkNsMlo3elVLdmREVENNX2FBeXhicFR2emU4RlI5b1YwRFRZR2pLajZ4UHp4OXZBTk5ZWHlmS1pCTUxvZDNnX2ZZTVQtSWY4VTJXeFcxdXAtQ3dyR3hYQ1I1WmRNSnh0cU1FeFFSRTdZaTdkUQ?oc=5",
-   "motivo": "Google Notícias não forneceu assinatura de resolução para este link"
+   "titulo": "Ex-BBB Cacau Colucci: é possível ter alergia ao abacaxi só tocando nele?",
+   "fonte": "O GLOBO",
+   "url": "https://oglobo.globo.com/saude/noticia/2026/11/11/ex-bbb-cacau-colucci-e-possivel-ter-alergia-com-abacaxi-so-tocando-nele.ghtml",
+   "motivo": "data de publicação não encontrada na página (meta tags ausentes)"
   },
   {
    "status": "pendente",
-   "titulo": "O que é choque anafilático, causa da morte de Janaína Barbosa? Entenda",
-   "fonte": "viva.com.br",
-   "linkGoogle": "https://news.google.com/rss/articles/CBMisAFBVV95cUxORWFDanVrdmVSTUZ1UnJmUHp6ZkVkWXM3R01RRkJUTDEtLWd1TUpPcDc2eGdaZ1ZZNkpWMFcwaXJaSmF6QXNPX3lDZHlJQzlKOGd6b3VqekFSZktkUHRWVWxjZFdVVzNwZk1MdllwN0Q4WF9Fd3VFQVRsMFZiRUtnUGtTTmpvY1E0RGNUb1BoQ2Z2Y2tHNWpsaFRMWkdKQVFrY3hfNWlQY1R3WE9nWWg5VA?oc=5",
-   "motivo": "Google Notícias não forneceu assinatura de resolução para este link"
+   "titulo": "Estudo aponta que um em cada três bebês diagnosticados com alergia a amendoim não tem a condição",
+   "fonte": "O GLOBO",
+   "url": "https://oglobo.globo.com/saude/noticia/2026/11/06/estudo-aponta-que-um-em-cada-tres-bebes-diagnosticados-com-alergia-a-amendoim-nao-tem-a-condicao.ghtml",
+   "motivo": "data de publicação não encontrada na página (meta tags ausentes)"
   },
   {
    "status": "pendente",
@@ -135,31 +135,10 @@
   },
   {
    "status": "pendente",
-   "titulo": "Choque anafilático: entenda a reação alérgica grave que levou apresentadora à morte",
-   "fonte": "Tribuna do Norte",
-   "linkGoogle": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOUlZILTFOLXh4OVdFTUpTSEJjd0tUNlVZYnpyU3NyT200aTg2ZnNjcGpyTlRnd0Uxc2FkeUZudElvd0NzYmxOU09UYzlyYkN3MEJUTjVQUmJjSVdNVXMydGJSNzBBTVhZcUZEcmZwbWZZMFkxcWhZQVN5UWQtZXRUM2JRNWNFTFVrVDJtQXA1TXVZZER2dW1ZQmZ6cXBSdkRncURIVHpxeU1reVRSMXdqMVJCWl9QdzZ2bFUtMw?oc=5",
-   "motivo": "Google Notícias não forneceu assinatura de resolução para este link"
-  },
-  {
-   "status": "pendente",
-   "titulo": "O que é choque anafilático, apontado como causa da morte de Janaína Barbosa",
-   "fonte": "Estadão",
-   "url": "https://www.estadao.com.br/em-alta/pulsa/medicina-e-estudos/o-que-e-choque-anafilatico-apontado-como-causa-da-morte-de-janaina-barbosa/",
+   "titulo": "Brasileira com alergia a camarão morre após comer lula durante lua de mel em Portugal",
+   "fonte": "O GLOBO",
+   "url": "https://oglobo.globo.com/brasil/noticia/2026/10/23/brasileira-com-alergia-a-camarao-morre-apos-comer-lula-durante-lua-de-mel-em-portugal.ghtml",
    "motivo": "data de publicação não encontrada na página (meta tags ausentes)"
-  },
-  {
-   "status": "pendente",
-   "titulo": "O que é choque anafilático? Entenda causas, riscos e quem é mais afetado",
-   "fonte": "Band",
-   "url": "https://www.band.com.br/saude/o-que-e-choque-anafilatico-entenda-causas-riscos-e-quem-e-mais-afetado",
-   "motivo": "página retornou HTTP 403"
-  },
-  {
-   "status": "pendente",
-   "titulo": "O que é choque anafilático, reação apontada na morte de Janaína Barbosa?",
-   "fonte": "UOL",
-   "linkGoogle": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQLTh4WVBWZnJiX2hoRGYwVFJfVkZKVlJDdkU3ZnJIZF9tYWgzc09Xa2FEUnVGRjZYcXJyZjd4NUJEem0wSXdqNDAtaFdUX1VvdHk3ZnVWSTBMWUlmc0Y1aXZ0S1ZxYTRxeXJvVHVDd3NIdncwMy03c1UxZ01mR3lXQ091NlJvQTB2ZHRxMWRoWHF3S3E5RG95VE04V1lwNWpkVjlqcC1zTEY3SXZuR01BRmpQUkJ6ZjN0YXltQlEyeEQ1LVE1ekRaajNzWGJ6SE0?oc=5",
-   "motivo": "Google Notícias não forneceu assinatura de resolução para este link"
   }
  ],
  "excluidos": [
@@ -169,27 +148,6 @@
    "titulo": "“Preenchimento de um lado só”: Ana Castela diverte web com alergia no lábio",
    "fonte": "Jornal de Brasília",
    "url": "https://jornaldebrasilia.com.br/entretenimento/katia-flavia/preenchimento-de-um-lado-so-ana-castela-diverte-web-com-alergia-no-labio/"
-  },
-  {
-   "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Ana Castela se surpreende com lábio inchado e suspeita de reação alérgica",
-   "fonte": "Rádio Cultura FM 95.1",
-   "url": "https://radioculturafm.com.br/novidades/ana-castela-se-surpreende-com-labio-inchado-e-suspeita-de-reacao-alergica/"
-  },
-  {
-   "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Ana Castela aparece com lábio inchado, brinca sobre preenchimento e revela reação alérgica",
-   "fonte": "Aquidauana Notícias",
-   "url": "https://aquidauananoticias.com.br/?p=27900"
-  },
-  {
-   "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Ana Castela sofre com efeitos de alergia e brinca: 'Preenchimento labial'",
-   "fonte": "Estrelando",
-   "url": "https://www.estrelando.com.br/nota/2026/11/27/ana-castela-sofre-com-efeitos-de-alergia-e-brinca-preenchimento-labial-338854"
   },
   {
    "status": "excluido",
@@ -215,58 +173,23 @@
   {
    "status": "excluido",
    "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "E se o remédio que você precisa tomar causar alergia? Médico explica que existe tratamento",
-   "fonte": "Folha JF",
-   "url": "https://folhajf.com.br/o-remedio-que-voce-precisa-tomar-causar-alergia/"
-  },
-  {
-   "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Por que colocar o urso de pelúcia no freezer ajuda a combater a alergia",
-   "fonte": "Goiás 246",
-   "url": "https://www.goias246.com.br/noticia/35632/saude/por-que-colocar-o-urso-de-pelucia-no-freezer-ajuda-a-combater-a-alergia.html"
-  },
-  {
-   "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Surto de alergia afeta 112 pessoas e pode estar relacionado a mariposas no interior de SP",
-   "fonte": "redeutv.com.br",
-   "url": "https://redeutv.com.br/surto-de-alergia-afeta-112-pessoas-e-pode-estar-relacionado-a-mariposas-no-interior-de-sp"
-  },
-  {
-   "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Diabetes, asma e hipertensão: painel mostra internações que atenção básica pode evitar no ES",
-   "fonte": "Folha Vitória",
-   "url": "https://www.folhavitoria.com.br/saude/diabetes-asma-e-hipertensao-painel-mostra-internacoes-que-atencao-basica-pode-evitar-no-es/"
-  },
-  {
-   "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "ALERGISTA EXPLICA COMO RECONHECER A ANAFILAXIA",
-   "fonte": "Bahia Econômica",
-   "url": "https://bahiaeconomica.com.br/saude-educacao/alergista-explica-como-reconhecer-a-anafilaxia-212494"
+   "titulo": "Médica morre após reação alérgica em restaurante da Disney na Flórida e família encerra processo judicial nos EUA",
+   "fonte": "Midiamax",
+   "url": "https://midiamax.com.br/trends/2026/11/26/medica-morre-apos-reacao-alergica-em-restaurante-da-disney-na-florida-e-familia-encerra-processo-judicial-nos-eua/"
   },
   {
    "status": "excluido",
    "motivo": "domínio fora da lista de mídia brasileira",
    "titulo": "Calorão de MS agrava dermatite atópica, que pode ser confundida com sarna",
-   "fonte": "AconteceuMS",
-   "url": "https://www.aconteceums.com.br/noticia/78461/calor-atilde-o-de-ms-agrava-dermatite-at-oacute-pica-que-pode-ser-confundida-com-sarna"
+   "fonte": "Campo Grande News",
+   "url": "https://www.campograndenews.com.br/saude-e-bem-estar/calorao-de-ms-agrava-dermatite-atopica-que-pode-ser-confundida-com-sarna"
   },
   {
    "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Calorão em MS pode agravar dermatite atópica, que pode ser confundida com sarna",
-   "fonte": "Dourados Agora",
-   "url": "https://www.douradosagora.com.br/noticias/saude/calorao-em-ms-pode-agravar-dermatite-atopica-que-pode-ser-confundida-com-sarna"
-  },
-  {
-   "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Choque anafilático: entenda como um medicamento já utilizado pode provocar reação grave",
-   "fonte": "Jornal Correio",
-   "url": "https://www.correio24horas.com.br/saude/choque-anafilatico-entenda-como-um-medicamento-ja-utilizado-pode-provocar-reacao-grave-1126"
+   "motivo": "veículo estrangeiro",
+   "titulo": "Doentes e profissionais de saúde elaboram um consenso pioneiro em Espanha que propõe uma abordagem integral da urticária crónica",
+   "fonte": "ECO",
+   "url": "https://eco.sapo.pt/2026/11/23/doentes-e-profissionais-de-saude-elaboram-um-consenso-pioneiro-em-espanha-que-propoe-uma-abordagem-integral-da-urticaria-cronica/"
   },
   {
    "status": "excluido",
@@ -274,6 +197,13 @@
    "titulo": "Dermatite atópica: mercado pode dobrar até 2036",
    "fonte": "Guia da Farmácia",
    "url": "https://guiadafarmacia.com.br/mercado-de-dermatite-atopica/"
+  },
+  {
+   "status": "excluido",
+   "motivo": "veículo estrangeiro",
+   "titulo": "KT-621 da Kymera atinge metas em estudo de dermatite atópica - Investing.com Brasil",
+   "fonte": "Investing.com Brasil - Finanças, Câmbio e Investimentos",
+   "url": "https://br.investing.com/news/company-news/kt621-da-kymera-atinge-metas-em-estudo-de-dermatite-atopica-93CH-2135391"
   },
   {
    "status": "excluido",
@@ -286,8 +216,8 @@
    "status": "excluido",
    "motivo": "conteúdo de saúde animal/veterinária, fora do escopo humano",
    "titulo": "Coceira em cachorro é normal? Veja quando pode ser sintoma de dermatite atópica",
-   "fonte": "Terra",
-   "url": "https://www.terra.com.br/vida-e-estilo/pets/coceira-em-cachorro-e-normal-veja-quando-pode-ser-sintoma-de-dermatite-atopica,1cafc37838509402d30df81591f8502awn3gvt81.html"
+   "fonte": "GZH",
+   "url": "https://gauchazh.clicrbs.com.br/comportamento/mundo-pet/noticia/2026/11/coceira-em-cachorro-e-normal-veja-quando-pode-ser-sintoma-de-dermatite-atopica-cmwqh7doq020x015uplrx4bfi.html"
   },
   {
    "status": "excluido",
@@ -299,9 +229,58 @@
   {
    "status": "excluido",
    "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "Dermatite atópica em peles negras: os desafios entre o reconhecimento dos sinais e o diagnóstico",
+   "fonte": "Mundo Negro",
+   "url": "https://mundonegro.inf.br/dermatite-atopica-peles-negras-sinais-diagnostico/"
+  },
+  {
+   "status": "excluido",
+   "motivo": "domínio fora da lista de mídia brasileira",
    "titulo": "ATS 2026: Corticoide inalatório de resgate na asma",
    "fonte": "Afya | Home",
    "url": "https://portal.afya.com.br/terapia-intensiva/ats-2026-corticoide-inalatorio-de-resgate-na-asma"
+  },
+  {
+   "status": "excluido",
+   "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "Cochrane compara tratamentos tópicos para dermatite atópica",
+   "fonte": "Afya | Home",
+   "url": "https://portal.afya.com.br/dermatologia/cochrane-compara-tratamentos-topicos-para-dermatite-atopica"
+  },
+  {
+   "status": "excluido",
+   "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "O que muda no tratamento da dermatite atópica com os novos medicamentos tópicos",
+   "fonte": "Medscape",
+   "url": "https://portugues.medscape.com/viewarticle/muda-tratamento-dermatite-at%C3%B3pica-novos-medicamentos-2026a10018q7"
+  },
+  {
+   "status": "excluido",
+   "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "Ataque de abelhas causa urticária, inchaço e tremores em quatro pessoas em MT; veja o que fazer nestes casos",
+   "fonte": "Primeira Hora",
+   "url": "https://primeirahora.com.br/ataque-de-abelhas-causa-urticaria-inchaco-e-tremores-em-quatro-pessoas-em-mt-veja-o-que-fazer-nestes-casos/"
+  },
+  {
+   "status": "excluido",
+   "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "A urticária do meu dia a dia",
+   "fonte": "Portal Making Of",
+   "url": "https://portalmakingof.com.br/multimidia-16-11-2026/"
+  },
+  {
+   "status": "excluido",
+   "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "Primavera e El Niño aumentam crises de rinite alérgica",
+   "fonte": "SATC",
+   "url": "https://unisatc.com.br/primavera-e-el-nino-aumentam-crises-de-rinite-alergica/"
+  },
+  {
+   "status": "excluido",
+   "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "Quando a garganta parece fechar: anafilaxia é um sinal de alergia que pode colocar sua vida em risco",
+   "fonte": "Rede D'Or",
+   "url": "https://www.rededorsaoluiz.com.br/noticias/artigo/quando-a-garganta-parece-fechar-anafilaxia-e-um-sinal-de-alergia-que-pode-colocar-sua-vida-em-risco"
   }
  ]
 }
