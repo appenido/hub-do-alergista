@@ -1,13 +1,29 @@
 {
- "ultimaTentativa": "2026-11-28T18:38:12.066Z",
- "atualizadoEm": "2026-11-28T18:38:12.066Z",
+ "ultimaTentativa": "2026-11-29T18:58:39.130Z",
+ "atualizadoEm": "2026-11-29T18:58:39.130Z",
  "status": "ok",
  "totalCandidatos": 60,
- "totalVerificados": 9,
- "totalPendentes": 6,
- "totalExcluidos": 45,
+ "totalVerificados": 6,
+ "totalPendentes": 5,
+ "totalExcluidos": 49,
  "falhasFonte": [],
  "itens": [
+  {
+   "status": "verificado",
+   "titulo": "Proteína pode explicar crises de asma desencadeadas por resfriados",
+   "fonte": "metropoles.com",
+   "data": "2026-11-29T14:43:00.000Z",
+   "url": "https://www.metropoles.com/saude/proteina-pode-explicar-crises-de-asma-desencadeadas-por-resfriados",
+   "verificado": true
+  },
+  {
+   "status": "verificado",
+   "titulo": "Por que o camarão muitas vezes está envolvido em alergias fatais?",
+   "fonte": "Estadão",
+   "data": "2026-11-29T13:00:00.000Z",
+   "url": "https://www.estadao.com.br/pulsa/nutricao/por-que-o-camarao-muitas-vezes-esta-envolvido-em-alergias-fatais/",
+   "verificado": true
+  },
   {
    "status": "verificado",
    "titulo": "Boa Esperança do Sul registra 112 atendimentos por alergia causada por inseto",
@@ -79,22 +95,6 @@
    "data": "2026-11-23T18:47:41.000Z",
    "url": "https://www.terra.com.br/vida-e-estilo/farmaceutica-sobre-ter-uma-jiboia-em-casa-para-quem-tem-problema-respiratorio-como-bronquite-rinite-e-asma,e58af6350d6c1c09f39e628d28fd405d4lbl6kgl.html",
    "verificado": true
-  },
-  {
-   "status": "verificado",
-   "titulo": "Anafilaxia na infância: quais sinais exigem atenção?",
-   "fonte": "Terra",
-   "data": "2026-11-21T08:01:08.000Z",
-   "url": "https://www.terra.com.br/vida-e-estilo/comportamento/anafilaxia-na-infancia-quais-sinais-exigem-atencao,16a0f1445800f67d170440a1814f9a4bd9cn2g1u.html",
-   "verificado": true
-  },
-  {
-   "status": "verificado",
-   "titulo": "Você tem alergia ao suor?",
-   "fonte": "G1",
-   "data": "2026-11-19T15:44:01.000Z",
-   "url": "https://g1.globo.com/pe/pernambuco/ne1/video/voce-tem-alergia-ao-suor-15263695.ghtml",
-   "verificado": true
   }
  ],
  "pendentes": [
@@ -102,7 +102,7 @@
    "status": "pendente",
    "titulo": "Ana Castela aparece com lábios inchados; alergia pode ser confundida com preenchimento?",
    "fonte": "O GLOBO",
-   "url": "https://oglobo.globo.com/google/amp/ela/noticia/2026/11/27/ana-castela-aparece-com-labios-inchados-alergia-pode-ser-confundida-com-preenchimento.ghtml",
+   "url": "https://oglobo.globo.com/ela/noticia/2026/11/27/ana-castela-aparece-com-labios-inchados-alergia-pode-ser-confundida-com-preenchimento.ghtml",
    "motivo": "data de publicação não encontrada na página (meta tags ausentes)"
   },
   {
@@ -114,20 +114,6 @@
   },
   {
    "status": "pendente",
-   "titulo": "Ex-BBB Cacau Colucci: é possível ter alergia ao abacaxi só tocando nele?",
-   "fonte": "O GLOBO",
-   "url": "https://oglobo.globo.com/saude/noticia/2026/11/11/ex-bbb-cacau-colucci-e-possivel-ter-alergia-com-abacaxi-so-tocando-nele.ghtml",
-   "motivo": "data de publicação não encontrada na página (meta tags ausentes)"
-  },
-  {
-   "status": "pendente",
-   "titulo": "Estudo aponta que um em cada três bebês diagnosticados com alergia a amendoim não tem a condição",
-   "fonte": "O GLOBO",
-   "url": "https://oglobo.globo.com/saude/noticia/2026/11/06/estudo-aponta-que-um-em-cada-tres-bebes-diagnosticados-com-alergia-a-amendoim-nao-tem-a-condicao.ghtml",
-   "motivo": "data de publicação não encontrada na página (meta tags ausentes)"
-  },
-  {
-   "status": "pendente",
    "titulo": "Apresentadora Janaína Barbosa morreu após choque anafilático; entenda a reação alérgica",
    "fonte": "O GLOBO",
    "url": "https://oglobo.globo.com/saude/noticia/2026/11/05/apresentadora-janaina-barbosa-morreu-apos-choque-anafilatico-entenda-a-reacao-alergica.ghtml",
@@ -135,9 +121,16 @@
   },
   {
    "status": "pendente",
-   "titulo": "Brasileira com alergia a camarão morre após comer lula durante lua de mel em Portugal",
+   "titulo": "Dermatite atópica pode ser mais difícil de identificar em peles negras, revela novo estudo",
+   "fonte": "Crescer",
+   "url": "https://revistacrescer.globo.com/saude/noticia/2026/10/dermatite-atopica-pode-ser-mais-dificil-de-identificar-em-peles-negras-revela-novo-estudo.ghtml",
+   "motivo": "data de publicação não encontrada na página (meta tags ausentes)"
+  },
+  {
+   "status": "pendente",
+   "titulo": "Pais são presos por negligência após criança morrer de crise de asma sem tratamento nos EUA",
    "fonte": "O GLOBO",
-   "url": "https://oglobo.globo.com/brasil/noticia/2026/10/23/brasileira-com-alergia-a-camarao-morre-apos-comer-lula-durante-lua-de-mel-em-portugal.ghtml",
+   "url": "https://oglobo.globo.com/saude/epoca/post/2026/10/pais-sao-presos-por-negligencia-apos-crianca-morrer-de-crise-de-asma-sem-tratamento-nos-eua.ghtml",
    "motivo": "data de publicação não encontrada na página (meta tags ausentes)"
   }
  ],
@@ -145,9 +138,37 @@
   {
    "status": "excluido",
    "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "“Preenchimento de um lado só”: Ana Castela diverte web com alergia no lábio",
-   "fonte": "Jornal de Brasília",
-   "url": "https://jornaldebrasilia.com.br/entretenimento/katia-flavia/preenchimento-de-um-lado-so-ana-castela-diverte-web-com-alergia-no-labio/"
+   "titulo": "Picada de marimbondo, o que fazer, quando a reação alérgica é grave e por que não se deve derrubar a casa de vespas sozinho",
+   "fonte": "Revista Amazônia",
+   "url": "https://revistaamazonia.com.br/picada-de-marimbondo-o-que-fazer/"
+  },
+  {
+   "status": "excluido",
+   "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "Estudo revela proteína ligada a crises graves de asma provocadas por resfriados",
+   "fonte": "Rede Cidade Live",
+   "url": "https://redecidadelive.com.br/estudo-revela-proteina-ligada-a-crises-graves-de-asma-provocadas-por-resfriados/"
+  },
+  {
+   "status": "excluido",
+   "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "Adolescente morre após comer pizza com restos de mozzarela. Era alérgica",
+   "fonte": "Notícias ao Minuto",
+   "url": "https://www.noticiasaominuto.com/mundo/3092010/adolescente-morre-apos-comer-pizza-com-restos-de-mozzarela-era-alergica"
+  },
+  {
+   "status": "excluido",
+   "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "Acerra, um menino de 14 anos morreu após jantar em uma pizzaria: suposta reação alérgica",
+   "fonte": "Segunda Base",
+   "url": "https://www.segundabase.com.br/noticias/acerra-um-menino-de-14-anos-morreu-apos-jantar-em-uma-pizzaria-suposta-reacao-alergica/373167/"
+  },
+  {
+   "status": "excluido",
+   "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "Retiram uns noodles vendidos na Espanha porque podem provocar reações alérgicas",
+   "fonte": "Consumidor Global",
+   "url": "https://www.consumidorglobal.com/pt/alimentos/retiram-uns-noodles-vendidos-em-espanha-porque-podem-provocar-reacoes-alergicas_21073_102.html"
   },
   {
    "status": "excluido",
@@ -172,17 +193,10 @@
   },
   {
    "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Médica morre após reação alérgica em restaurante da Disney na Flórida e família encerra processo judicial nos EUA",
-   "fonte": "Midiamax",
-   "url": "https://midiamax.com.br/trends/2026/11/26/medica-morre-apos-reacao-alergica-em-restaurante-da-disney-na-florida-e-familia-encerra-processo-judicial-nos-eua/"
-  },
-  {
-   "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Calorão de MS agrava dermatite atópica, que pode ser confundida com sarna",
-   "fonte": "Campo Grande News",
-   "url": "https://www.campograndenews.com.br/saude-e-bem-estar/calorao-de-ms-agrava-dermatite-atopica-que-pode-ser-confundida-com-sarna"
+   "motivo": "veículo estrangeiro",
+   "titulo": "Dermatite atópica: novas opções terapêuticas abrem caminho a tratamentos cada vez mais personalizados",
+   "fonte": "News Farma",
+   "url": "https://newsfarma.pt/my-especialidades/dermatite-atopica-novas-opcoes-terapeuticas-abrem-caminho-a-tratamentos-cada-vez-mais-personalizados/"
   },
   {
    "status": "excluido",
@@ -235,6 +249,13 @@
   },
   {
    "status": "excluido",
+   "motivo": "veículo estrangeiro",
+   "titulo": "Estudo sobre angioedema hereditário em Portugal alerta para desigualdade no acesso a medicamentos inovadores",
+   "fonte": "Observador",
+   "url": "https://observador.pt/2026/11/20/estudo-sobre-angioedema-hereditario-em-portugal-alerta-para-desigualdade-no-acesso-a-medicamentos-inovadores/"
+  },
+  {
+   "status": "excluido",
    "motivo": "domínio fora da lista de mídia brasileira",
    "titulo": "ATS 2026: Corticoide inalatório de resgate na asma",
    "fonte": "Afya | Home",
@@ -250,37 +271,9 @@
   {
    "status": "excluido",
    "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "O que muda no tratamento da dermatite atópica com os novos medicamentos tópicos",
-   "fonte": "Medscape",
-   "url": "https://portugues.medscape.com/viewarticle/muda-tratamento-dermatite-at%C3%B3pica-novos-medicamentos-2026a10018q7"
-  },
-  {
-   "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Ataque de abelhas causa urticária, inchaço e tremores em quatro pessoas em MT; veja o que fazer nestes casos",
-   "fonte": "Primeira Hora",
-   "url": "https://primeirahora.com.br/ataque-de-abelhas-causa-urticaria-inchaco-e-tremores-em-quatro-pessoas-em-mt-veja-o-que-fazer-nestes-casos/"
-  },
-  {
-   "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "A urticária do meu dia a dia",
-   "fonte": "Portal Making Of",
-   "url": "https://portalmakingof.com.br/multimidia-16-11-2026/"
-  },
-  {
-   "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Primavera e El Niño aumentam crises de rinite alérgica",
-   "fonte": "SATC",
-   "url": "https://unisatc.com.br/primavera-e-el-nino-aumentam-crises-de-rinite-alergica/"
-  },
-  {
-   "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Quando a garganta parece fechar: anafilaxia é um sinal de alergia que pode colocar sua vida em risco",
-   "fonte": "Rede D'Or",
-   "url": "https://www.rededorsaoluiz.com.br/noticias/artigo/quando-a-garganta-parece-fechar-anafilaxia-e-um-sinal-de-alergia-que-pode-colocar-sua-vida-em-risco"
+   "titulo": "Homem é preso após enviar cartão com pasta de amendoim a mulher com alergia grave",
+   "fonte": "NSC Total",
+   "url": "https://www.nsctotal.com.br/cotidiano/homem-e-preso-apos-enviar-cartao-com-pasta-de-amendoim-a-mulher-com-alergia-grave"
   }
  ]
 }
