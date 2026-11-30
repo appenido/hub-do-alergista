@@ -1,13 +1,21 @@
 {
- "ultimaTentativa": "2026-11-29T18:58:39.130Z",
- "atualizadoEm": "2026-11-29T18:58:39.130Z",
+ "ultimaTentativa": "2026-11-30T23:53:42.877Z",
+ "atualizadoEm": "2026-11-30T23:53:42.877Z",
  "status": "ok",
  "totalCandidatos": 60,
- "totalVerificados": 6,
- "totalPendentes": 5,
- "totalExcluidos": 49,
+ "totalVerificados": 9,
+ "totalPendentes": 7,
+ "totalExcluidos": 44,
  "falhasFonte": [],
  "itens": [
+  {
+   "status": "verificado",
+   "titulo": "Adolescente morre após reação alérgica a pizza com queijo e causa comoção na Itália",
+   "fonte": "Terra",
+   "data": "2026-11-30T13:48:56.000Z",
+   "url": "https://www.terra.com.br/noticias/mundo/adolescente-morre-apos-reacao-alergica-a-pizza-com-queijo-e-causa-comocao-na-italia,3749704eb80e32dfe87f199eb93f6922knry2bvt.html",
+   "verificado": true
+  },
   {
    "status": "verificado",
    "titulo": "Proteína pode explicar crises de asma desencadeadas por resfriados",
@@ -87,22 +95,21 @@
    "data": "2026-11-25T13:08:03.000Z",
    "url": "https://www.terra.com.br/vida-e-estilo/saude/dermatite-atopica-no-verao-como-aliviar-a-coceira-e-proteger-a-pele,159ad12da782ef28f555ee9ff2fa506e0fz4av9t.html",
    "verificado": true
-  },
-  {
-   "status": "verificado",
-   "titulo": "Farmacêutica sobre ter uma jiboia em casa: \"Para quem tem problema respiratório, como bronquite, rinite e asma\"",
-   "fonte": "Terra",
-   "data": "2026-11-23T18:47:41.000Z",
-   "url": "https://www.terra.com.br/vida-e-estilo/farmaceutica-sobre-ter-uma-jiboia-em-casa-para-quem-tem-problema-respiratorio-como-bronquite-rinite-e-asma,e58af6350d6c1c09f39e628d28fd405d4lbl6kgl.html",
-   "verificado": true
   }
  ],
  "pendentes": [
   {
    "status": "pendente",
+   "titulo": "Não é gripe nem alergia: por que o nariz escorre quando comemos?",
+   "fonte": "O GLOBO",
+   "url": "https://oglobo.globo.com/google/amp/saude/stephanie-rizk/post/2026/11/nao-e-gripe-nem-alergia-por-que-o-nariz-escorre-quando-comemos.ghtml",
+   "motivo": "data de publicação não encontrada na página (meta tags ausentes)"
+  },
+  {
+   "status": "pendente",
    "titulo": "Ana Castela aparece com lábios inchados; alergia pode ser confundida com preenchimento?",
    "fonte": "O GLOBO",
-   "url": "https://oglobo.globo.com/ela/noticia/2026/11/27/ana-castela-aparece-com-labios-inchados-alergia-pode-ser-confundida-com-preenchimento.ghtml",
+   "url": "https://oglobo.globo.com/google/amp/ela/noticia/2026/11/27/ana-castela-aparece-com-labios-inchados-alergia-pode-ser-confundida-com-preenchimento.ghtml",
    "motivo": "data de publicação não encontrada na página (meta tags ausentes)"
   },
   {
@@ -110,6 +117,20 @@
    "titulo": "Movido por vingança: homem é preso nos EUA acusado de enviar cartão com amendoim a mulher com alergia grave",
    "fonte": "O GLOBO",
    "url": "https://oglobo.globo.com/mundo/epoca/noticia/2026/11/17/movido-por-vinganca-homem-e-preso-nos-eua-acusado-de-enviar-cartao-com-amendoim-a-mulher-com-alergia-grave.ghtml",
+   "motivo": "data de publicação não encontrada na página (meta tags ausentes)"
+  },
+  {
+   "status": "pendente",
+   "titulo": "Ex-BBB Cacau Colucci: é possível ter alergia ao abacaxi só tocando nele?",
+   "fonte": "O GLOBO",
+   "url": "https://oglobo.globo.com/saude/noticia/2026/11/11/ex-bbb-cacau-colucci-e-possivel-ter-alergia-com-abacaxi-so-tocando-nele.ghtml",
+   "motivo": "data de publicação não encontrada na página (meta tags ausentes)"
+  },
+  {
+   "status": "pendente",
+   "titulo": "Estudo aponta que um em cada três bebês diagnosticados com alergia a amendoim não tem a condição",
+   "fonte": "O GLOBO",
+   "url": "https://oglobo.globo.com/saude/noticia/2026/11/06/estudo-aponta-que-um-em-cada-tres-bebes-diagnosticados-com-alergia-a-amendoim-nao-tem-a-condicao.ghtml",
    "motivo": "data de publicação não encontrada na página (meta tags ausentes)"
   },
   {
@@ -125,29 +146,50 @@
    "fonte": "Crescer",
    "url": "https://revistacrescer.globo.com/saude/noticia/2026/10/dermatite-atopica-pode-ser-mais-dificil-de-identificar-em-peles-negras-revela-novo-estudo.ghtml",
    "motivo": "data de publicação não encontrada na página (meta tags ausentes)"
-  },
-  {
-   "status": "pendente",
-   "titulo": "Pais são presos por negligência após criança morrer de crise de asma sem tratamento nos EUA",
-   "fonte": "O GLOBO",
-   "url": "https://oglobo.globo.com/saude/epoca/post/2026/10/pais-sao-presos-por-negligencia-apos-crianca-morrer-de-crise-de-asma-sem-tratamento-nos-eua.ghtml",
-   "motivo": "data de publicação não encontrada na página (meta tags ausentes)"
   }
  ],
  "excluidos": [
   {
    "status": "excluido",
    "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Picada de marimbondo, o que fazer, quando a reação alérgica é grave e por que não se deve derrubar a casa de vespas sozinho",
-   "fonte": "Revista Amazônia",
-   "url": "https://revistaamazonia.com.br/picada-de-marimbondo-o-que-fazer/"
+   "titulo": "Campanha Respira + Brasil leva orientação sobre asma à Praça Getúlio Vargas, em Patos",
+   "fonte": "Folha Patoense",
+   "url": "https://folhapatoense.com/2026/11/30/campanha-respira-brasil-leva-orientacao-sobre-asma-a-praca-getulio-vargas-em-patos/"
   },
   {
    "status": "excluido",
    "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Estudo revela proteína ligada a crises graves de asma provocadas por resfriados",
-   "fonte": "Rede Cidade Live",
-   "url": "https://redecidadelive.com.br/estudo-revela-proteina-ligada-a-crises-graves-de-asma-provocadas-por-resfriados/"
+   "titulo": "ASBAI destaca desafios da especialidade e 53º Congresso Brasileiro de Alergia e Imunologia",
+   "fonte": "Sou Enfermagem",
+   "url": "https://www.souenfermagem.com.br/noticias/asbai-destaca-desafios-da-especialidade-e-53o-congresso-brasileiro-de-alergia-e-imunologia/"
+  },
+  {
+   "status": "excluido",
+   "motivo": "veículo estrangeiro",
+   "titulo": "JNJ-7528 da J&J atinge endpoint primário em estudo de dermatite atópica - Investing.com Brasil",
+   "fonte": "Investing.com Brasil - Finanças, Câmbio e Investimentos",
+   "url": "https://br.investing.com/news/company-news/jnj7528-da-jj-atinge-endpoint-primario-em-estudo-de-dermatite-atopica-93CH-2140183"
+  },
+  {
+   "status": "excluido",
+   "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "Agência de Alimentos e Medicamentos dos EUA (FDA) aceita tratamento da DBV para alergia ao amendoim para análise padrão",
+   "fonte": "TradingView",
+   "url": "https://br.tradingview.com/news/reuters.com,2026:newsml_L1N47B078:0/"
+  },
+  {
+   "status": "excluido",
+   "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "Funcionário da Aston Martin ganha fortuna por desenvolver asma ao respirar produtos químicos na fábrica",
+   "fonte": "bra1.com.br",
+   "url": "https://www.bra1.com.br/geral/id-735326/funcionario_da_aston_martin_ganha_fortuna_por_desenvolver_asma_ao_respirar_produtos_quimicos_na_fabrica"
+  },
+  {
+   "status": "excluido",
+   "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "Proteína pode explicar crises de asma após resfriado - BNT",
+   "fonte": "BNT - Boca no Trombone",
+   "url": "https://bntonline.com.br/proteina-pode-explicar-crises-de-asma-apos-resfriado/"
   },
   {
    "status": "excluido",
@@ -159,16 +201,9 @@
   {
    "status": "excluido",
    "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Acerra, um menino de 14 anos morreu após jantar em uma pizzaria: suposta reação alérgica",
-   "fonte": "Segunda Base",
-   "url": "https://www.segundabase.com.br/noticias/acerra-um-menino-de-14-anos-morreu-apos-jantar-em-uma-pizzaria-suposta-reacao-alergica/373167/"
-  },
-  {
-   "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Retiram uns noodles vendidos na Espanha porque podem provocar reações alérgicas",
-   "fonte": "Consumidor Global",
-   "url": "https://www.consumidorglobal.com/pt/alimentos/retiram-uns-noodles-vendidos-em-espanha-porque-podem-provocar-reacoes-alergicas_21073_102.html"
+   "titulo": "“Preenchimento de um lado só”: Ana Castela diverte web com alergia no lábio",
+   "fonte": "Jornal de Brasília",
+   "url": "https://jornaldebrasilia.com.br/entretenimento/katia-flavia/preenchimento-de-um-lado-so-ana-castela-diverte-web-com-alergia-no-labio/"
   },
   {
    "status": "excluido",
@@ -193,6 +228,13 @@
   },
   {
    "status": "excluido",
+   "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "Médica morre após reação alérgica em restaurante da Disney na Flórida e família encerra processo judicial nos EUA",
+   "fonte": "Midiamax",
+   "url": "https://midiamax.com.br/trends/2026/11/26/medica-morre-apos-reacao-alergica-em-restaurante-da-disney-na-florida-e-familia-encerra-processo-judicial-nos-eua/"
+  },
+  {
+   "status": "excluido",
    "motivo": "veículo estrangeiro",
    "titulo": "Dermatite atópica: novas opções terapêuticas abrem caminho a tratamentos cada vez mais personalizados",
    "fonte": "News Farma",
@@ -211,13 +253,6 @@
    "titulo": "Dermatite atópica: mercado pode dobrar até 2036",
    "fonte": "Guia da Farmácia",
    "url": "https://guiadafarmacia.com.br/mercado-de-dermatite-atopica/"
-  },
-  {
-   "status": "excluido",
-   "motivo": "veículo estrangeiro",
-   "titulo": "KT-621 da Kymera atinge metas em estudo de dermatite atópica - Investing.com Brasil",
-   "fonte": "Investing.com Brasil - Finanças, Câmbio e Investimentos",
-   "url": "https://br.investing.com/news/company-news/kt621-da-kymera-atinge-metas-em-estudo-de-dermatite-atopica-93CH-2135391"
   },
   {
    "status": "excluido",
@@ -249,31 +284,10 @@
   },
   {
    "status": "excluido",
-   "motivo": "veículo estrangeiro",
-   "titulo": "Estudo sobre angioedema hereditário em Portugal alerta para desigualdade no acesso a medicamentos inovadores",
-   "fonte": "Observador",
-   "url": "https://observador.pt/2026/11/20/estudo-sobre-angioedema-hereditario-em-portugal-alerta-para-desigualdade-no-acesso-a-medicamentos-inovadores/"
-  },
-  {
-   "status": "excluido",
    "motivo": "domínio fora da lista de mídia brasileira",
    "titulo": "ATS 2026: Corticoide inalatório de resgate na asma",
    "fonte": "Afya | Home",
    "url": "https://portal.afya.com.br/terapia-intensiva/ats-2026-corticoide-inalatorio-de-resgate-na-asma"
-  },
-  {
-   "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Cochrane compara tratamentos tópicos para dermatite atópica",
-   "fonte": "Afya | Home",
-   "url": "https://portal.afya.com.br/dermatologia/cochrane-compara-tratamentos-topicos-para-dermatite-atopica"
-  },
-  {
-   "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Homem é preso após enviar cartão com pasta de amendoim a mulher com alergia grave",
-   "fonte": "NSC Total",
-   "url": "https://www.nsctotal.com.br/cotidiano/homem-e-preso-apos-enviar-cartao-com-pasta-de-amendoim-a-mulher-com-alergia-grave"
   }
  ]
 }
