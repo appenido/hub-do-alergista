@@ -104,3 +104,18 @@
 
 /hub-atualizacoes.css
   Cache-Control: no-cache, max-age=0, must-revalidate
+
+# Conta em homologação; nunca persistir a página no cache HTTP.
+/conta-preview.html
+  Cache-Control: no-store, private, max-age=0
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Cross-Origin-Opener-Policy: same-origin-allow-popups
+
+/conta-piloto-termos.html
+  Cache-Control: no-store
+  X-Robots-Tag: noindex, nofollow, noarchive
+
+/firebase-account-ui.mjs
+  Cache-Control: no-cache, max-age=0, must-revalidate
+/firebase-hub-account.mjs
+  Cache-Control: no-cache, max-age=0, must-revalidate
