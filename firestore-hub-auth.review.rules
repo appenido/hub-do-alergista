@@ -1,0 +1,44 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function owner(uid) {
+      return request.auth != null && request.auth.uid == uid
+        && request.auth.token.email_verified == true;
+    }
+    function validProfile(d) {
+      return d.keys().hasAll(['name','profession','specialty','crm','uf','rqe','termsVersion','acceptedAt','createdAt'])
+        && d.keys().hasOnly(['name','profession','specialty','crm','uf','rqe','termsVersion','acceptedAt','createdAt'])
+        && d.name is string && d.name.size() >= 2 && d.name.size() <= 120
+        && d.profession in ['medico','residente','estudante']
+        && d.specialty is string && d.specialty.size() <= 100
+        && d.crm is string && d.uf is string && d.rqe is string
+        && (d.rqe == '' || d.rqe.matches('^[0-9]{1,12}$'))
+        && ((d.profession == 'estudante' && d.crm == '' && d.uf == '' && d.rqe == '')
+          || (d.profession in ['medico','residente'] && d.crm.matches('^[0-9]{1,10}$')
+          && d.uf in ['AC','AL','AP','AM','BA','CE','DF','ES','GO','MA','MT','MS','MG','PA','PB','PR','PE','PI','RJ','RN','RS','RO','RR','SC','SP','SE','TO']
+          && d.specialty.size() > 0))
+        && d.termsVersion is string && d.termsVersion.size() > 0 && d.termsVersion.size() <= 40
+        && d.acceptedAt is timestamp && d.createdAt is timestamp;
+    }
+    match /hub_accounts/{uid} {
+      allow get: if owner(uid);
+      allow create: if owner(uid) && validProfile(request.resource.data)
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.acceptedAt == request.time;
+      allow update: if owner(uid) && validProfile(request.resource.data)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name','profession','specialty','crm','uf','rqe']);
+      match /hubs/{hubId}/favorites/{favoriteId} {
+        allow get, list, delete: if owner(uid) && hubId in ['alergista','dermatologista','neurologista'];
+        allow create: if owner(uid) && hubId in ['alergista','dermatologista','neurologista']
+          && exists(/databases/$(database)/documents/hub_accounts/$(uid))
+          && request.resource.data.keys().hasAll(['itemKey','createdAt'])
+          && request.resource.data.keys().hasOnly(['itemKey','createdAt'])
+          && request.resource.data.itemKey is string && request.resource.data.itemKey.size() > 0
+          && request.resource.data.itemKey.size() <= 200
+          && request.resource.data.createdAt == request.time;
+      }
+    }
+    // All other client access denied by default; never infer administrator permissions from profile fields.
+    match /{document=**} { allow read, write: if false; }
+  }
+}
