@@ -52,6 +52,24 @@ if(supp)out+=' Atenção: terapia atual pode modificar os marcadores; não inter
 return out;
 }
 window.HubFisiopatologiaInterpretar=interpret;
+function igeCard(){
+  return `<details class="fp-topic" id="fp-ige">
+    <summary><span class="fp-summary-title">Mecanismo mediado por IgE<small>Da sensibilização aos sintomas · animação 3D de 1 min 20 s</small></span><span class="fp-chevron" aria-hidden="true">⌄</span></summary>
+    <div class="fp-body" style="font-size:1rem">
+      <p>Por que uma pessoa pode ter IgE contra um alérgeno e só apresentar sintomas em uma exposição posterior? A resposta começa no linfonodo, onde se forma a IgE específica, e ganha expressão clínica no tecido, onde o alérgeno pode ativar o mastócito.</p>
+      <video controls playsinline preload="none" poster="/assets/mecanismo-ige-capa.webp" width="960" height="600" style="display:block;width:100%;max-width:800px;height:auto;border-radius:12px" aria-label="Animação 3D do mecanismo mediado por IgE, com explicações escritas em português" src="/assets/mecanismo-ige-3d.mp4"></video>
+      <p><a href="/assets/mecanismo-ige-3d.mp4" target="_blank" rel="noopener noreferrer">Abrir vídeo em tela separada</a></p>
+      ${section('Como o organismo aprende a reconhecer o alérgeno', '<p>Na mucosa, por exemplo, uma célula dendrítica captura uma proteína do ácaro. No linfonodo de drenagem, apresenta fragmentos dessa proteína em moléculas de MHC II a linfócitos T CD4+. Em um ambiente que favorece a resposta tipo 2, linfócitos T auxiliares passam a fornecer sinais para a produção de IgE.</p>')}
+      ${section('Como se forma a IgE específica', '<p>Um linfócito B que reconhece a proteína recebe ajuda de um linfócito T auxiliar folicular. O contato entre CD40L, no T, e CD40, no B, junto à ação da IL-4, favorece a troca de classe para IgE. A região que reconhece o alérgeno conserva sua especificidade. O que muda é a região constante, que permite à IgE interagir com seus receptores. Plasmócitos derivados desses linfócitos B secretam o anticorpo.</p>')}
+      ${section('O que muda na reexposição', '<p>A IgE se prende pela região Fc ao receptor de alta afinidade FcεRI dos mastócitos teciduais e dos basófilos circulantes. Suas extremidades de reconhecimento ficam livres. Essa etapa pode ser silenciosa. Em novo contato, um alérgeno multivalente pode fazer uma ponte entre moléculas de IgE vizinhas. O agrupamento dos receptores aciona proteínas de sinalização, como Lyn e Syk, e eleva o cálcio intracelular.</p>')}
+      ${section('Por que os sintomas aparecem em minutos', '<p>O mastócito libera mediadores já armazenados nos grânulos, como histamina e triptase, e passa a produzir mediadores lipídicos, como prostaglandina D₂ e leucotrienos cisteínicos. Na pele, a histamina favorece prurido e extravasamento de líquido, formando a urtica. Nos brônquios, os leucotrienos contribuem para broncoconstrição e secreção de muco. Uma resposta sistêmica pode se manifestar como anafilaxia.</p>')}
+      ${section('O que pode acontecer horas depois', '<p>Em alguns tecidos, citocinas e quimiocinas recrutam outras células inflamatórias. A IL-5 favorece a sobrevivência de eosinófilos, enquanto eotaxinas orientam sua migração. Na rinite, por exemplo, essa fase tardia pode sustentar a obstrução nasal após a melhora dos espirros iniciais.</p>')}
+      ${section('Como interpretar na prática', '<p>Uma pessoa que come amendoim habitualmente, sem sintomas, pode ter IgE específica detectável para amendoim. O resultado demonstra sensibilização. Para avaliar alergia clínica, importa saber o que ocorreu após a ingestão, em quanto tempo e em quais circunstâncias. Quando persiste dúvida diagnóstica, a provocação oral supervisionada é o exame de referência.</p>')}
+      ${section('Referências', '<ul class="fp-refs"><li><a href="https://www.nature.com/articles/nm.2755" target="_blank" rel="noopener noreferrer">Galli e Tsai. IgE e mastócitos na doença alérgica. Nature Medicine, 2012.</a></li><li><a href="https://www.jci.org/articles/view/124607" target="_blank" rel="noopener noreferrer">Journal of Clinical Investigation. Modulação imunológica na doença alérgica, 2019.</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/37815205/" target="_blank" rel="noopener noreferrer">Santos et al. Diretriz da EAACI para diagnóstico de alergia alimentar mediada por IgE, 2023.</a></li></ul>')}
+    </div>
+  </details>`;
+}
+
 function init(){
 const grid=document.querySelector('#page-dashboard .quick-grid'), scroll=document.querySelector('.scroll-area');
 if(!grid||!scroll||document.getElementById('page-fisiopatologia'))return;
@@ -71,6 +89,12 @@ section('6. Tomografia e tampões mucosos','<p>IL-13 favorece células calicifor
 section('7. Antes de interpretar os biomarcadores','<ul><li>Confirmar asma grave e otimização da técnica e adesão à terapia inalatória.</li><li>Rever valores históricos, uso recente de corticoide sistêmico e biológicos; repetir os marcadores até três vezes quando necessário.</li><li>Considerar escarro induzido quando disponível; dosagens séricas de IL-4/5/13 não são ferramentas validadas de seleção.</li><li>Investigar causas não asmáticas de eosinofilia, inclusive Strongyloides, conforme contexto; ≥1.500/µL exige avaliar GEPA e outras causas de hipereosinofilia.</li><li>GINA 2026, p. 33: não aconselha iniciar dupilumabe para asma com eosinófilos atuais ou históricos ≥1.500/µL.</li></ul>')+
 section('8. Perfis operacionais para raciocínio clínico','<div class="fp-profiles"><div><h4>Sinal eosinofílico</h4><p>Eosinofilia alta, FeNO baixo, exacerbações e possível início adulto.</p></div><div><h4>Sinal epitelial</h4><p>FeNO alto, eosinofilia proporcionalmente menor; considerar comorbidades de IL-4/13.</p></div><div><h4>T2 misto</h4><p>Ambos altos; dermatite atópica ou EoE podem favorecer dupilumabe; GEPA demanda avaliação específica; polipose não diferencia.</p></div><div><h4>Marcadores baixos</h4><p>Reavaliar terapia, diagnóstico e fenótipo; anti-TSLP pode ser uma opção se elegível.</p></div></div><p>Classificação didática não oficial da GINA. Não define diagnóstico, prescrição ou superioridade entre biológicos. Reavaliar resposta clínica e exacerbações após teste terapêutico apropriado.</p>')+
 section('Referências científicas','<ol class="fp-refs">'+sources.map(r=>'<li><a href="'+r[1]+'" target="_blank" rel="noopener noreferrer">'+r[0]+' ↗</a></li>').join('')+'</ol>')+'</div></details>';
+page.querySelector('.fp-header').insertAdjacentHTML('afterend', igeCard());
+const ige = page.querySelector('#fp-ige');
+ige.style.marginBottom = '14px';
+ige.addEventListener('toggle', () => {
+  if (!ige.open) ige.querySelector('video').pause();
+});
 scroll.appendChild(page);
 const form=page.querySelector('.fp-form'),result=form.querySelector('.fp-result');
 form.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(form);if(d.get('eos')===''||d.get('feno')==='')return;result.textContent=interpret(Number(d.get('eos')),Number(d.get('feno')),Number(d.get('hist')||0),d.has('supp'));});
