@@ -13,12 +13,7 @@ if(legacy){
  function valid(item){return item&&allowed.has(item.tipo)&&typeof item.id==='string'&&item.id.startsWith(item.tipo+'::')&&typeof item.titulo==='string'&&!/^(ICPE)/i.test(item.titulo);}
  async function hash(id){const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(id));return Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('');}
  function paint(){
-   const ids=new Set(legacy.list().map(i=>i.id));
-   for(const b of document.querySelectorAll('.fav-star[data-fav-for]')){
-     const on=ids.has(b.dataset.favFor);
-     if(b.getAttribute('aria-pressed')!==String(on))b.setAttribute('aria-pressed',String(on));
-     b.classList.toggle('on',on);
-   }
+   if(typeof window.favScan==='function')window.favScan();
    if(typeof window.renderFav==='function')window.renderFav();
  }
  async function scan(){
