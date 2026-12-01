@@ -1,8 +1,18 @@
 {
   "version": 1,
   "scope": "clinical-content",
-  "updatedAt": "2026-11-26",
+  "updatedAt": "2026-12-01",
   "items": [
+    {
+      "kind": "content",
+      "id": "cb7331d8be6b",
+      "date": "2026-12-01",
+      "publishedAt": "2026-12-01T14:33:53.000Z",
+      "type": "Novidade",
+      "category": "Imunoglobulinas",
+      "section": "imunoglobulinas",
+      "title": "Inclui Hemobrás 5% e 10% com apresentações Anvisa e segurança de infusão"
+    },
     {
       "kind": "content",
       "id": "f3de3aacdc02",
