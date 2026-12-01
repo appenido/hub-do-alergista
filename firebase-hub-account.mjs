@@ -17,7 +17,7 @@ export function watch(callback){return onAuthStateChanged(auth,callback);}
 export async function login(email,password){return signInWithEmailAndPassword(auth,email,password);}
 export async function google(){return signInWithPopup(auth,new GoogleAuthProvider());}
 export async function register(email,password){if(password.length<12)throw Error('A senha deve ter 12 caracteres ou mais.');const r=await createUserWithEmailAndPassword(auth,email,password);return r.user;}
-export async function resend(){if(!auth.currentUser)throw Error('Entre na sua conta.');await sendEmailVerification(auth.currentUser,{url:'https://hubdoalergista.pages.dev/conta-preview.html'});}
+export async function resend(){if(!auth.currentUser)throw Error('Entre na sua conta.');await sendEmailVerification(auth.currentUser);}
 export async function refresh(){if(!auth.currentUser)return null;await reload(auth.currentUser);await auth.currentUser.getIdToken(true);return auth.currentUser;}
 export async function reset(email){try{await sendPasswordResetEmail(auth,email);}catch(e){if(e.code!=='auth/user-not-found')throw e;}}
 export async function logout(){await signOut(auth);}
