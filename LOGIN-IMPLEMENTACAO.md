@@ -1,15 +1,29 @@
-# Conta do Hub — critérios de implantação
+# Conta Hub — Firebase / homologação
 
-Prévia visual: conta-preview.html. Reutiliza a logo premium, Manrope, DM Serif Display, paleta e cards do index.html. Não coleta dados, não altera a Home e não autentica.
+Projeto Firebase: hub-central-56cc9 (Spark). Aplicativo Web registrado e provedores Google e e-mail/senha ativados conforme capturas do console. Firestore default e regras publicadas conforme histórico exibido pelo console. Região e regras completas ainda requerem confirmação técnica.
 
-## Antes de ativar
-- Usar projeto de autenticação dedicado ao Hub, independente da central-penido, ou comprovar isolamento de todas as políticas, funções, armazenamento e privilégios existentes antes de aceitar novos usuários. Não reutilizar o acesso de administrador como acesso de médico.
-- Configurar Supabase Auth, e-mail confirmado, SMTP de produção, limites de abuso, URLs autorizadas e provedor Google. Usar SDK com versão fixada; não expor chaves secretas. Revisar termos e política de privacidade antes de coletar dados.
-- Cadastro com nome, e-mail e categoria; CRM/UF para médicos e residentes, RQE opcional. Categoria e CRM autodeclarados não constituem verificação profissional. Permissões administrativas somente via atribuição confiável no servidor; MFA para administradores.
-- Fazer login, cadastro, recuperação, confirmação, logout e sessão persistente. Preferências/favoritos por usuário com RLS por proprietário. Não armazenar dados clínicos de pacientes.
-- Manter uma landing pública e preservar as rotas públicas necessárias para QR de questionários não identificáveis; não reativar armazenamento clínico desativado. Revisar os links existentes e não criar exceção genérica por query string.
-- Restringir conteúdo profissional no servidor (incluindo HTML/JS/assets, APIs e caches/service worker). O repositório hoje é público: se houver necessidade de confidencialidade do conteúdo, avaliar mudança de visibilidade e remover conteúdo protegido do bundle público. Uma tela sobre a Home não é controle de acesso.
-- Central administrativa: métricas agregadas, origem UTM, acesso por perfil administrativo, exclusão do próprio tráfego. Não misturar com dados clínicos.
-- Testar em ambiente de homologação: celular e desktop, teclado, leitores de tela, login válido/inválido, recuperação, confirmação, expiração, acesso direto sem sessão, troca de conta, isolamento RLS, permissões administrativas, offline/PWA, QR, atualização automática, idiomas PT/EN/ES e regressão dos cards expansíveis.
+## Código
+- conta-preview.html: interface visual, formulários e estado da conta.
+- firebase-hub-account.mjs: SDK modular fixado em 12.11.0, Auth, perfil e operações de favoritos.
+- firebase-account-ui.mjs: integração de formulários, sessão, verificação de e-mail, recuperação e edição do perfil.
+- firestore-hub-auth.review.rules: referência das regras publicadas, bloquear acesso por padrão.
+- conta-piloto-termos.html: minuta exclusivamente de homologação; validar controlador, contato e bases legais antes de cadastro público.
+- hub-paginas.js: entrada Minha conta nas preferências, apenas na branch.
+- _headers: no-store na página de conta e proteção de indexação.
 
-Não publicar nem bloquear o Hub atual até aprovação dos testes de segurança e regressão.
+## Estado
+Não fazer merge sem revisar. O código clínico em produção continua público. A tela de autenticação não constitui controle de acesso aos assets. O repositório público também não garante exclusividade. Não registrar dados clínicos. Os favoritos ainda precisam ser conectados aos controles de favoritos existentes, com migração opcional dos dados locais e isolamento ao trocar de conta. Não utilizar credenciais ou perfil autodeclarado para autorização administrativa.
+
+## Testes obrigatórios
+1. Confirmar ambiente de homologação restrito e domínio OAuth autorizado.
+2. Verificar e-mail/senha: cadastro, envio de confirmação, reenvio, verificação, login, recuperação, logout e persistência. Testar também senha incorreta, bloqueios e rede indisponível.
+3. Google em Chrome/Safari; navegador interno do Instagram deve orientar abertura externa se popup bloqueado. Não solicitar senha Google no Hub.
+4. Perfil: CRM/UF e especialidade para médicos, RQE opcional; estudante sem CRM. E-mail verificado obrigatório. Não tratar CRM autodeclarado como verificação pelo conselho.
+5. Regras: anônimo negado, e-mail não verificado negado, usuário A não lê/escreve perfil ou favoritos de B, tentativa de inserir papel admin negada, alterações de aceite e datas negadas, documentos válidos de A permitidos. Testar com emulador e piloto antes do lançamento.
+6. Favoritos e troca de conta: não revelar registros de outro usuário; integrar identificadores estáveis e evitar dados clínicos.
+7. Central: métricas agregadas, consentimento de analytics existente, UTM sem identificadores pessoais, administrador com autenticação separada e autorização server-side. Não enviar UID/e-mail para analytics público.
+8. Revisar privacidade/termos e email de suporte, fluxo de exclusão de conta e dados, limites de uso e mitigação de abuso. Não ativar Blaze sem autorização.
+9. Definir autenticação server-side para recursos profissionais; preservar rotas QR autorizadas, termos, instalação e landing. Rever origem dos assets, conteúdo do GitHub público e cache PWA.
+10. Regressão desktop/mobile e PT/EN/ES, scores QR, cards expansíveis, preferências, busca, notícias, módulos e atualização diária.
+
+Até aprovação de todos os testes relevantes, manter versão pública atual sem bloqueio e não iniciar campanha.
