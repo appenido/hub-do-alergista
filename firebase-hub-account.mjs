@@ -23,8 +23,8 @@ export async function reset(email){try{await sendPasswordResetEmail(auth,email);
 export async function logout(){await signOut(auth);}
 export async function profile(){const p=await getDoc(profileRef(verified()));return p.exists()?p.data():null;}
 export async function saveProfile(p,termsVersion){const u=verified(),ref=profileRef(u),record=clean(p),existing=await getDoc(ref);if(existing.exists()){await updateDoc(ref,record);}else{if(!p.accepted||termsVersion!=='pilot-2026-12-01')throw Error('Leia e aceite os termos do piloto.');await setDoc(ref,{...record,termsVersion,acceptedAt:serverTimestamp(),createdAt:serverTimestamp()});}}
-function favoriteCollection(){return collection(db,'hub_accounts',verified().uid,'hubs','alergista','favorites');}
-async function favoriteRef(key){if(typeof key!=='string'||!key.length||key.length>200)throw Error('Identificador inválido.');const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(key));return doc(favoriteCollection(),Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join(''));}
-export async function favorites(){return (await getDocs(favoriteCollection())).docs.map(d=>d.data().itemKey);}
-export async function addFavorite(key){const ref=await favoriteRef(key);if((await getDoc(ref)).exists())return;await setDoc(ref,{itemKey:key,createdAt:serverTimestamp()});}
-export async function removeFavorite(key){await deleteDoc(await favoriteRef(key));}
+function favoriteCollection(uid=verified().uid){if(verified().uid!==uid)throw Error('A conta mudou.');return collection(db,'hub_accounts',uid,'hubs','alergista','favorites');}
+function favoriteRef(key,uid){if(typeof key!=='string'||!(/^[a-f0-9]{64}$/.test(key)))throw Error('Identificador inválido.');return doc(favoriteCollection(uid),key);}
+export async function favorites(uid){return (await getDocs(favoriteCollection(uid))).docs.map(d=>d.data().itemKey).filter(k=>typeof k==='string'&&/^[a-f0-9]{64}$/.test(k));}
+export async function addFavorite(key,uid){const ref=favoriteRef(key,uid);if((await getDoc(ref)).exists())return;if(verified().uid!==uid)throw Error('A conta mudou.');await setDoc(ref,{itemKey:key,createdAt:serverTimestamp()});}
+export async function removeFavorite(key,uid){await deleteDoc(favoriteRef(key,uid));}
