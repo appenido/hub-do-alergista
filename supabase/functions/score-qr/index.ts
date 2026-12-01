@@ -6,7 +6,8 @@ const scores: Record<string, {count:number,min:number,max:number,step:number}> =
   act:{count:5,min:0,max:4,step:1},uct:{count:4,min:0,max:4,step:1},
   dlqi:{count:10,min:0,max:3,step:1},snot22:{count:22,min:0,max:5,step:1},
   vasolfato:{count:1,min:0,max:10,step:0.1},
-  vasprurido:{count:1,min:0,max:10,step:0.1}
+  vasprurido:{count:1,min:0,max:10,step:0.1},
+  gad7:{count:7,min:0,max:3,step:1}
 };
 const bytes = new TextEncoder();
 let keyPromise: Promise<CryptoKey>|undefined;
@@ -85,7 +86,7 @@ Deno.serve(async req=>{
     const valid=val.every((v:any)=>typeof v==="number" && Number.isFinite(v)&&v>=rule.min&&v<=rule.max&&Math.abs(v/rule.step-Math.round(v/rule.step))<1e-7);
     if(!valid)return result(req,{error:"Valores fora da escala permitida."},422);
     const total=score==="act"?val.reduce((s:number,v:number)=>s+v+1,0):val.reduce((s:number,v:number)=>s+v,0);
-    const max=({act:25,uct:16,dlqi:30,snot22:110,vasolfato:10,vasprurido:10} as Record<string,number>)[score];
+    const max=({act:25,uct:16,dlqi:30,snot22:110,vasolfato:10,vasprurido:10,gad7:21} as Record<string,number>)[score];
     const topic="score-qr-"+(await mac("receive:"+token)).slice(0,48);
     // Persiste antes do broadcast, inclusive quando o médico saiu da página.
     // A tabela tem RLS e nenhum privilégio de acesso para clientes públicos.
