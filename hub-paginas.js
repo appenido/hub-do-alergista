@@ -558,3 +558,16 @@
   };
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',add,{once:true});else add();
 })();
+
+/* Sincronização de favoritos — somente na branch de homologação. */
+(function(){
+  function start(){
+    const page=document.getElementById('page-favoritos');
+    if(!page||!window.HUBFAV||document.getElementById('hubFavoriteSyncStatus'))return;
+    const s=document.createElement('p');s.id='hubFavoriteSyncStatus';s.setAttribute('role','status');
+    s.style.cssText='font-size:12px;color:var(--gray-500);margin:8px 16px;line-height:1.5';
+    s.textContent='Verificando sessão para sincronização de favoritos…';page.insertBefore(s,page.firstChild);
+    import('/hub-favorites-firebase.mjs').catch(()=>{s.textContent='Sincronização indisponível. Favoritos locais preservados.';});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+})();
