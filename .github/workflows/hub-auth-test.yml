@@ -11,6 +11,9 @@ on:
       - 'firebase.emulator.json'
       - 'tests-auth/firestore-auth.test.mjs'
       - '.github/workflows/hub-auth-test.yml'
+      - 'functions/central-firebase-report.js'
+      - 'central-hub.js'
+      - 'tests-auth/central-firebase-report.test.mjs'
   workflow_dispatch:
 permissions:
   contents: read
@@ -34,6 +37,8 @@ jobs:
           node --check hub-favorites-firebase.mjs
           node --check hub-paginas.js
           node --check tests-auth/firestore-auth.test.mjs
+          node --check central-hub.js
+          node --test tests-auth/central-firebase-report.test.mjs
       - name: Instalar ferramentas de teste isoladas
         run: npm install --no-save --no-package-lock --no-audit --no-fund firebase@12.11.0 @firebase/rules-unit-testing@5.0.0 firebase-tools@15.34.0
       - name: Testar regras sem credenciais de produção
