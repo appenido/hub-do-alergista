@@ -27,3 +27,13 @@ Não fazer merge sem revisar. O código clínico em produção continua público
 10. Regressão desktop/mobile e PT/EN/ES, scores QR, cards expansíveis, preferências, busca, notícias, módulos e atualização diária.
 
 Até aprovação de todos os testes relevantes, manter versão pública atual sem bloqueio e não iniciar campanha.
+
+## Central administrativa — consulta agregada
+A rota POST /central-firebase-report exige JWT Supabase válido e consulta ao papel administrativo existente no servidor. Retorna somente contagem de perfis completos no projeto compartilhado, perfis dos últimos 7/30 dias e categorias autodeclaradas. Não retorna nomes, e-mails, CRM ou UID. A consulta é manual, sem cache e não altera o analytics pseudônimo existente.
+
+Para ativar: provisionar credencial de serviço Google exclusivamente de leitura no projeto hub-central-56cc9, revisar IAM e usar a variável secreta HUB_FIREBASE_REPORT_CREDENTIAL na Cloudflare Pages Functions. Preferir identidade federada sem chave se disponível; se chave for necessária, armazenar somente no gerenciador de segredos, nunca no GitHub, frontend ou chat. Não usar credencial Owner/Editor, nem conta de serviço Firebase Admin genérica. A API IAM de servidor não obedece às regras Firestore do cliente; restringir e auditar acesso. Não incluir dados clínicos nesse projeto. Sem credencial a rota retorna 503 e nenhum número fictício. Verificar permissões e cotas antes de ativar.
+Referências: https://developers.google.com/identity/protocols/oauth2/service-account e https://docs.cloud.google.com/firestore/docs/reference/rest/v1/projects.databases.documents/runAggregationQuery.
+
+Retenção, usuários ativos, conversão de cadastro por Instagram e exclusão dos perfis de teste requerem desenho adicional, consentimento e validação. Não inferir essas métricas a partir de sessões anônimas. A integração existente com favoritos está em homologação; não migra itens locais automaticamente.
+
+Testes do Firebase vivem em tests-auth/ para não exigir emulador durante a regressão geral. Primeira execução do workflow de autenticação: sucesso. A regressão geral anterior falhou também em verificações de módulos existentes (inaladores/MART, traduções, PWA, cálculo de dose, emolientes e páginas). Comparar com main e corrigir sem alterar condutas clínicas por conveniência. Não publicar enquanto houver falhas relevantes ou testes reais pendentes.
