@@ -13,6 +13,29 @@ var REF={
   anvisa:{url:'https://consultas.anvisa.gov.br/#/bulario/',title:'Anvisa — Bulário eletrônico, confirmar bula vigente da apresentação brasileira'}
 };
 var P={
+  hemobras_5:{
+    source:'Hemobrás 5% — bula profissional brasileira aprovada em 17/12/2021; seção Modo de administração',
+    url:'https://bula.gratis/empresa_brasileira_de_hemoderivados_e_biotecnologia/1/imunoglobulina_humana_hemobras/profissional',
+    complement:"https://anvisalegis.datalegis.net/action/ActionDatalegis.php?acao=abrirTextoAto&cod_menu=9451&cod_modulo=134&link=S&numeroAto=00002548&orgao=RE%2FGGBIO%2FANVISA%2FMS&seqAto=000&tipo=RES&valorAno=2026", supply:"https://www.gov.br/saude/pt-br/acesso-a-informacao/licitacoes-e-contratos/contratos-dlog/dlog-2024/contrato-no-261-2024-processo-no-25800-005211-2023-00/contrato-no-261-2024-processo-no-25800-005211-2023-00",
+    kind:'IV',rates:[],interval:30,
+    specificRows:[
+      {stage:'Início',minutes:'Primeiros 30 min',low:1,high:1},
+      {stage:'Teto após progressão gradual, se tolerado',minutes:'Após avaliação clínica',low:5,high:5}
+    ],
+    initial:'Iniciar a 1 mL/kg/h por 30 minutos.',
+    limit:'Até 5 mL/kg/h, após aumento gradual e somente se bem tolerado. Não constitui meta obrigatória; reduzir em pacientes de risco.',
+    schedule:'A bula não fixa degraus intermediários. Contém maltose: utilizar métodos específicos para glicose e observar risco de falsa hiperglicemia até 15 h após a infusão. Não extrapolar à concentração de 10%. Conferir edição vigente antes da programação.',
+    status:'br',registered:true,availability:'Fornecimento ao SUS documentado para 5 g/100 mL (contrato 261/2024). Disponibilidade das demais apresentações não confirmada individualmente.'
+  },
+  hemobras_10:{
+    source:'Anvisa — RE 2.548 de 25/06/2026: apresentações de 100 mg/mL registradas',
+    url:"https://anvisalegis.datalegis.net/action/ActionDatalegis.php?acao=abrirTextoAto&cod_menu=9451&cod_modulo=134&link=S&numeroAto=00002548&orgao=RE%2FGGBIO%2FANVISA%2FMS&seqAto=000&tipo=RES&valorAno=2026",
+    kind:'IV',rates:[],interval:30,
+    initial:'Bula profissional específica de 100 mg/mL não validada nesta revisão.',
+    limit:'Não utilizar as taxas da apresentação de 50 mg/mL nem extrapolar de outras marcas.',
+    schedule:'Aguardando validação da bula profissional específica.',status:'unverified',registered:true,
+    availability:'Registro sanitário confirmado; fornecimento ou comercialização atual não confirmado. Cadastro informativo, sem programação automática de bomba.'
+  },
   privigen_10:{
     source:'Bula do fabricante CSL Behring, seção Modo de usar / velocidades, Brasil',
     url:'https://labeling.cslbehring.com/pi/br/sandoglobulina-privigen/pt/sandoglobulina-privigen-bula-prof-saude.pdf#page=17',
@@ -261,6 +284,20 @@ function render(){
   left.appendChild(el('h3',pr.nome));
   left.appendChild(el('span',(typeof IG_FABRICANTE!=='undefined'&&IG_FABRICANTE[current]||'')+' · '+pr.conc+' · '+(pr.via==='IV'?'Intravenosa':'Subcutânea')));
   header.appendChild(left);output.appendChild(header);
+  if(product.registered){
+    var presentation=el('section',null,'igcalc-summary');
+    presentation.appendChild(el('h4','Apresentações registradas na Anvisa'));
+    var concentration=Number(pr.conc.replace('%',''))*10;
+    table(presentation,['Concentração','Frasco','IgG por frasco','Registro da apresentação'],pr.mL.map(function(volume,i){
+      var suffix=(current==='hemobras_5'?['001-7','002-5','003-3','004-1']:['005-1','006-8','007-6','008-4'])[i];
+      return [concentration+' mg/mL',volume+' mL',num(volume*concentration/1000,1)+' g','1.9304.0003.'+suffix];
+    }));
+    info(presentation,product.availability);
+    if(product.supply)presentation.appendChild(lnk(product.supply,'Ministério da Saúde — contrato de fornecimento ao SUS'));
+    if(product.status==='unverified'){info(presentation,product.initial+' '+product.limit);}
+    else {ptxt(presentation,product.initial);ptxt(presentation,product.limit);ptxt(presentation,product.schedule);}
+    output.appendChild(presentation);
+  }
   var weight=showWeight();
   if(weight===null){info(output,'Informe o peso na parte superior da página para calcular diretamente a velocidade em mL/h. As orientações e referências já estão disponíveis abaixo.');}
   else if(Number.isNaN(weight)){output.appendChild(el('div','Informe um peso entre 2 e 250 kg.','igcalc-error'));}
@@ -270,7 +307,7 @@ function render(){
   }
   if(product.status==='intl')info(output,'Fonte de velocidade internacional. Não equiparar automaticamente às condições de registro, bula ou indicação no Brasil.');
   if(product.status==='historical')info(output,'Bula histórica: confirmar versão e limites atuais na Anvisa antes da prescrição.');
-  if(product.status==='unverified'&&weight!==null)info(output,'Não utilizar taxas de infusão de Endobulin KIOVIG 10% para Endobulin S/D 5%.');
+  if(current==='endobulin_5'&&weight!==null)info(output,'Não utilizar taxas de infusão de Endobulin KIOVIG 10% para Endobulin S/D 5%.');
   var steps=el('div',null,'igcalc-sections');
   sec(steps,'1. Antes da infusão',ctx.pre);
   sec(steps,'2. Durante a infusão',ctx.during.concat(product.kind!=='IV'?['Na SC, escolher locais adequados, garantir técnica asséptica e distinguir mL/h por local de velocidade total da bomba.']:['Na IV, preparar acesso venoso adequado e programar o equipamento em mL/h, não confundir com mL/kg/h ou mL/kg/min.']));
@@ -278,7 +315,15 @@ function render(){
   output.appendChild(steps);
   refs(output,product);
 }
+function registerHemobras(){
+  if(typeof IG_PRODUTOS==='undefined'||typeof IG_FABRICANTE==='undefined')return;
+  IG_PRODUTOS.hemobras_5={nome:'Imunoglobulina Humana Hemobrás 5%',conc:'5%',via:'IV',mL:[20,50,100,200]};
+  IG_PRODUTOS.hemobras_10={nome:'Imunoglobulina Humana Hemobrás 10%',conc:'10%',via:'IV',mL:[20,50,100,200]};
+  IG_FABRICANTE.hemobras_5='Hemobrás · SUS';
+  IG_FABRICANTE.hemobras_10='Hemobrás · registro confirmado';
+}
 function build(){
+  registerHemobras();
   var box=get('igCatalogProducts');if(!box||typeof IG_PRODUTOS==='undefined')return;
   // Preservar a ficha compartilhada ao reconstruir o catálogo.
   var detail=get('igcalcDetail');
@@ -311,7 +356,8 @@ function build(){
       btn.appendChild(icon);
       var txt=el('span',null,'igcat-copy');txt.appendChild(el('span',p.nome,'igcat-name'));txt.appendChild(el('span',maker,'igcat-maker'));txt.appendChild(el('span',(via==='IV'?'Intravenosa':'Subcutânea')+' · '+p.conc,'igcat-route'));btn.appendChild(txt);
       btn.addEventListener('click',function(){
-        var mesmo=!window.HubPages&&current===key;
+        var inlineHemobras=key==='hemobras_5'||key==='hemobras_10';
+        var mesmo=(!window.HubPages||inlineHemobras)&&current===key;
         // O mesmo cartão funciona como liga/desliga. Uma nova marca fecha a anterior.
         current=mesmo?null:key;
         box.querySelectorAll('.igcat-item').forEach(function(card){
@@ -325,11 +371,12 @@ function build(){
         });
         var panel=get('igcalcDetail');
         if(!mesmo&&panel){
-          get('page-imunoglobulinas').querySelector('.igcalc-shell').appendChild(panel);
+          if(inlineHemobras)item.appendChild(panel);
+          else get('page-imunoglobulinas').querySelector('.igcalc-shell').appendChild(panel);
           panel.dataset.hubIgKey=key;
         }
         render();
-        if(!mesmo&&panel&&window.HubPages)window.HubPages.open(panel,p.nome,{kind:'ig',key:key});
+        if(!mesmo&&panel&&window.HubPages&&!inlineHemobras)window.HubPages.open(panel,p.nome,{kind:'ig',key:key});
       });
       item.appendChild(btn);
       grid.appendChild(item);
