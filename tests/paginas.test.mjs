@@ -11,6 +11,7 @@ runInNewContext(source, {
   window,
   document: {
     readyState: 'loading', addEventListener() {},
+    querySelector: selector => ['link[data-ige-fichas]', 'script[data-ige-fichas]'].includes(selector) ? {} : null,
     getElementById: id => id.startsWith('page-') && pages.has(id.slice(5)) ? {id} : null
   }
 });
