@@ -1,13 +1,21 @@
 {
- "ultimaTentativa": "2026-11-30T23:53:42.877Z",
- "atualizadoEm": "2026-11-30T23:53:42.877Z",
+ "ultimaTentativa": "2026-12-02T08:25:24.712Z",
+ "atualizadoEm": "2026-12-02T08:25:24.712Z",
  "status": "ok",
  "totalCandidatos": 60,
- "totalVerificados": 9,
- "totalPendentes": 7,
- "totalExcluidos": 44,
+ "totalVerificados": 7,
+ "totalPendentes": 11,
+ "totalExcluidos": 42,
  "falhasFonte": [],
  "itens": [
+  {
+   "status": "verificado",
+   "titulo": "Sistema passa a monitorar fumaça e poluição em terras indígenas",
+   "fonte": "agenciabrasil.ebc.com.br",
+   "data": "2026-12-01T14:02:00.000Z",
+   "url": "https://agenciabrasil.ebc.com.br/saude/noticia/2026-12/sistema-passa-a-monitorar-fumaca-e-poluicao-em-terras-indigenas",
+   "verificado": true
+  },
   {
    "status": "verificado",
    "titulo": "Adolescente morre após reação alérgica a pizza com queijo e causa comoção na Itália",
@@ -19,7 +27,7 @@
   {
    "status": "verificado",
    "titulo": "Proteína pode explicar crises de asma desencadeadas por resfriados",
-   "fonte": "metropoles.com",
+   "fonte": "Metrópoles",
    "data": "2026-11-29T14:43:00.000Z",
    "url": "https://www.metropoles.com/saude/proteina-pode-explicar-crises-de-asma-desencadeadas-por-resfriados",
    "verificado": true
@@ -87,17 +95,23 @@
    "data": "2026-11-26T15:52:29.000Z",
    "url": "https://g1.globo.com/google/amp/sp/sao-carlos-regiao/videos-jornal-da-eptv-1-edicao/video/boa-esperanca-do-sul-investiga-casos-de-alergia-ligados-a-mariposas-15283636.ghtml",
    "verificado": true
-  },
-  {
-   "status": "verificado",
-   "titulo": "Dermatite atópica no verão: como aliviar a coceira e proteger a pele?",
-   "fonte": "Terra",
-   "data": "2026-11-25T13:08:03.000Z",
-   "url": "https://www.terra.com.br/vida-e-estilo/saude/dermatite-atopica-no-verao-como-aliviar-a-coceira-e-proteger-a-pele,159ad12da782ef28f555ee9ff2fa506e0fz4av9t.html",
-   "verificado": true
   }
  ],
  "pendentes": [
+  {
+   "status": "pendente",
+   "titulo": "É asma ou bronquite? Entender a diferença salva vidas",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/em-alta/pulsa/medicina-e-estudos/e-asma-ou-bronquite-entender-a-diferenca-salva-vidas/",
+   "motivo": "data de publicação não encontrada na página (meta tags ausentes)"
+  },
+  {
+   "status": "pendente",
+   "titulo": "Tempestades provocadas pelo El Niño podem desencadear crises de asma",
+   "fonte": "Band",
+   "url": "https://www.band.com.br/saude/tempestades-provocadas-pelo-el-nino-podem-desencadear-crises-de-asma",
+   "motivo": "página retornou HTTP 403"
+  },
   {
    "status": "pendente",
    "titulo": "Não é gripe nem alergia: por que o nariz escorre quando comemos?",
@@ -109,7 +123,7 @@
    "status": "pendente",
    "titulo": "Ana Castela aparece com lábios inchados; alergia pode ser confundida com preenchimento?",
    "fonte": "O GLOBO",
-   "url": "https://oglobo.globo.com/google/amp/ela/noticia/2026/11/27/ana-castela-aparece-com-labios-inchados-alergia-pode-ser-confundida-com-preenchimento.ghtml",
+   "url": "https://oglobo.globo.com/ela/noticia/2026/11/27/ana-castela-aparece-com-labios-inchados-alergia-pode-ser-confundida-com-preenchimento.ghtml",
    "motivo": "data de publicação não encontrada na página (meta tags ausentes)"
   },
   {
@@ -117,6 +131,13 @@
    "titulo": "Movido por vingança: homem é preso nos EUA acusado de enviar cartão com amendoim a mulher com alergia grave",
    "fonte": "O GLOBO",
    "url": "https://oglobo.globo.com/mundo/epoca/noticia/2026/11/17/movido-por-vinganca-homem-e-preso-nos-eua-acusado-de-enviar-cartao-com-amendoim-a-mulher-com-alergia-grave.ghtml",
+   "motivo": "data de publicação não encontrada na página (meta tags ausentes)"
+  },
+  {
+   "status": "pendente",
+   "titulo": "Uma única vacina tem resultados promissores contra múltiplas alergias alimentares",
+   "fonte": "O GLOBO",
+   "url": "https://oglobo.globo.com/saude/noticia/2026/11/17/uma-unica-vacina-tem-resultados-promissores-contra-multiplas-alergias-alimentares.ghtml",
    "motivo": "data de publicação não encontrada na página (meta tags ausentes)"
   },
   {
@@ -142,89 +163,82 @@
   },
   {
    "status": "pendente",
-   "titulo": "Dermatite atópica pode ser mais difícil de identificar em peles negras, revela novo estudo",
-   "fonte": "Crescer",
-   "url": "https://revistacrescer.globo.com/saude/noticia/2026/10/dermatite-atopica-pode-ser-mais-dificil-de-identificar-em-peles-negras-revela-novo-estudo.ghtml",
+   "titulo": "O que é choque anafilático, apontado como causa da morte de Janaína Barbosa",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/em-alta/pulsa/medicina-e-estudos/o-que-e-choque-anafilatico-apontado-como-causa-da-morte-de-janaina-barbosa/",
    "motivo": "data de publicação não encontrada na página (meta tags ausentes)"
+  },
+  {
+   "status": "pendente",
+   "titulo": "O que é choque anafilático? Entenda causas, riscos e quem é mais afetado",
+   "fonte": "Band",
+   "url": "https://www.band.com.br/saude/o-que-e-choque-anafilatico-entenda-causas-riscos-e-quem-e-mais-afetado",
+   "motivo": "página retornou HTTP 403"
   }
  ],
  "excluidos": [
   {
    "status": "excluido",
    "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Campanha Respira + Brasil leva orientação sobre asma à Praça Getúlio Vargas, em Patos",
-   "fonte": "Folha Patoense",
-   "url": "https://folhapatoense.com/2026/11/30/campanha-respira-brasil-leva-orientacao-sobre-asma-a-praca-getulio-vargas-em-patos/"
+   "titulo": "Campanha alerta para impacto da dermatite atópica e cobra disponibilização de medicamentos no SUS",
+   "fonte": "GDia",
+   "url": "https://gdia.com.br/noticia/7094/campanha-alerta-para-impacto-da-dermatite-atopica-e-cobra-disponibilizacao-de-medicamentos-no-sus"
   },
   {
    "status": "excluido",
    "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "ASBAI destaca desafios da especialidade e 53º Congresso Brasileiro de Alergia e Imunologia",
-   "fonte": "Sou Enfermagem",
-   "url": "https://www.souenfermagem.com.br/noticias/asbai-destaca-desafios-da-especialidade-e-53o-congresso-brasileiro-de-alergia-e-imunologia/"
+   "titulo": "Estudo identifica proteína G-CSF como possível alvo de novos tratamentos para crises de asma",
+   "fonte": "Agora RN",
+   "url": "https://agorarn.com.br/saude/proteina-g-csf-alvo-tratamento-crises-asma/"
   },
   {
    "status": "excluido",
-   "motivo": "veículo estrangeiro",
-   "titulo": "JNJ-7528 da J&J atinge endpoint primário em estudo de dermatite atópica - Investing.com Brasil",
-   "fonte": "Investing.com Brasil - Finanças, Câmbio e Investimentos",
-   "url": "https://br.investing.com/news/company-news/jnj7528-da-jj-atinge-endpoint-primario-em-estudo-de-dermatite-atopica-93CH-2140183"
-  },
-  {
-   "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Agência de Alimentos e Medicamentos dos EUA (FDA) aceita tratamento da DBV para alergia ao amendoim para análise padrão",
-   "fonte": "TradingView",
-   "url": "https://br.tradingview.com/news/reuters.com,2026:newsml_L1N47B078:0/"
+   "motivo": "fonte institucional/científica, não jornalística",
+   "titulo": "Rondônia é destaque em encontro nacional sobre preceptoria em Alergia à Proteína do Leite de Vaca",
+   "fonte": "ro.gov.br",
+   "url": "https://rondonia.ro.gov.br/rondonia-e-destaque-em-encontro-nacional-sobre-preceptoria-em-alergia-a-proteina-do-leite-de-vaca/"
   },
   {
    "status": "excluido",
    "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Funcionário da Aston Martin ganha fortuna por desenvolver asma ao respirar produtos químicos na fábrica",
-   "fonte": "bra1.com.br",
-   "url": "https://www.bra1.com.br/geral/id-735326/funcionario_da_aston_martin_ganha_fortuna_por_desenvolver_asma_ao_respirar_produtos_quimicos_na_fabrica"
+   "titulo": "Campanha cobra Ministério da Saúde por falta de remédios contra dermatite atópica no SUS - Amazonas",
+   "fonte": "Portal do Holanda",
+   "url": "https://www.portaldoholanda.com.br/amazonas/campanha-cobra-ministerio-da-saude-por-falta-de-remedios-contra-dermatite-atopica-no-sus"
   },
   {
    "status": "excluido",
    "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Proteína pode explicar crises de asma após resfriado - BNT",
-   "fonte": "BNT - Boca no Trombone",
-   "url": "https://bntonline.com.br/proteina-pode-explicar-crises-de-asma-apos-resfriado/"
+   "titulo": "Lesão miocárdica aguda com disfunção ventricular esquerda reversível após administração de imunoglobulina intravenosa em paciente com miastenia gravis: relato de caso",
+   "fonte": "Revista Sociedade Científica",
+   "url": "https://www.scientificsociety.net/2026/12/lesao-miocardica-aguda-com-disfuncao-ventricular-esquerda-reversivel-apos-administracao-de-imunoglobulina-intravenosa-em-paciente-com-miastenia-gravis-relato-de-caso/"
   },
   {
    "status": "excluido",
    "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Adolescente morre após comer pizza com restos de mozzarela. Era alérgica",
-   "fonte": "Notícias ao Minuto",
-   "url": "https://www.noticiasaominuto.com/mundo/3092010/adolescente-morre-apos-comer-pizza-com-restos-de-mozzarela-era-alergica"
+   "titulo": "Campanha nacional oferece nesta quarta (2) serviços gratuitos e orientação sobre asma na Praça Getúlio Vargas, em Patos",
+   "fonte": "Polêmica Patos",
+   "url": "https://polemicapatos.com.br/saude/2026/12/01/campanha-nacional-oferece-nesta-quarta-2-servicos-gratuitos-e-orientacao-sobre-asma-na-praca-getulio-vargas-em-patos/"
   },
   {
    "status": "excluido",
    "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "“Preenchimento de um lado só”: Ana Castela diverte web com alergia no lábio",
-   "fonte": "Jornal de Brasília",
-   "url": "https://jornaldebrasilia.com.br/entretenimento/katia-flavia/preenchimento-de-um-lado-so-ana-castela-diverte-web-com-alergia-no-labio/"
-  },
-  {
-   "status": "excluido",
-   "motivo": "veículo estrangeiro",
-   "titulo": "Dermatite atópica: 84% dos tutores notam melhoria do bem-estar do cão",
-   "fonte": "Veterinaria Atual",
-   "url": "https://www.veterinaria-atual.pt/na-pratica/dermatite-atopica/"
+   "titulo": "“Saúde e Fé” esclarece dúvidas sobre o tratamento de alergias",
+   "fonte": "Portal A12",
+   "url": "https://a12.com/tv/comportamento/saude-e-fe-esclarece-duvidas-sobre-o-tratamento-de-alergias/"
   },
   {
    "status": "excluido",
    "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Dermatite atópica no verão: por que calor e suor agravam a pele idosa",
-   "fonte": "viva.com.br",
-   "url": "https://viva.com.br/saude-e-bem-estar/dermatite-atopica-no-verao-por-que-calor-e-suor-agravam-a-pele-idosa.html"
+   "titulo": "Entenda a diferença entre asma e bronquite",
+   "fonte": "Portal A12",
+   "url": "https://a12.com/tv/comportamento/entenda-a-diferenca-entre-asma-e-bronquite-29-06-2023-07-43-20/"
   },
   {
    "status": "excluido",
-   "motivo": "veículo estrangeiro",
-   "titulo": "Campanha «Que a urticária não te tire o sono» dá voz aos doentes que vivem com urticária crónica",
-   "fonte": "ECO",
-   "url": "https://eco.sapo.pt/2026/11/26/campanha-que-a-urticaria-nao-te-tire-o-sono-da-voz-aos-doentes-que-vivem-com-urticaria-cronica/"
+   "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "Estudo revela proteína ligada a crises graves de asma provocadas por resfriados",
+   "fonte": "Rede Cidade Live",
+   "url": "https://redecidadelive.com.br/estudo-revela-proteina-ligada-a-crises-graves-de-asma-provocadas-por-resfriados/"
   },
   {
    "status": "excluido",
@@ -235,38 +249,31 @@
   },
   {
    "status": "excluido",
-   "motivo": "veículo estrangeiro",
-   "titulo": "Dermatite atópica: novas opções terapêuticas abrem caminho a tratamentos cada vez mais personalizados",
-   "fonte": "News Farma",
-   "url": "https://newsfarma.pt/my-especialidades/dermatite-atopica-novas-opcoes-terapeuticas-abrem-caminho-a-tratamentos-cada-vez-mais-personalizados/"
-  },
-  {
-   "status": "excluido",
-   "motivo": "veículo estrangeiro",
-   "titulo": "Doentes e profissionais de saúde elaboram um consenso pioneiro em Espanha que propõe uma abordagem integral da urticária crónica",
-   "fonte": "ECO",
-   "url": "https://eco.sapo.pt/2026/11/23/doentes-e-profissionais-de-saude-elaboram-um-consenso-pioneiro-em-espanha-que-propoe-uma-abordagem-integral-da-urticaria-cronica/"
+   "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "ALERGISTA EXPLICA COMO RECONHECER A ANAFILAXIA",
+   "fonte": "Bahia Econômica",
+   "url": "https://bahiaeconomica.com.br/saude-educacao/alergista-explica-como-reconhecer-a-anafilaxia-212494"
   },
   {
    "status": "excluido",
    "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Dermatite atópica: mercado pode dobrar até 2036",
-   "fonte": "Guia da Farmácia",
-   "url": "https://guiadafarmacia.com.br/mercado-de-dermatite-atopica/"
+   "titulo": "Calorão de MS agrava dermatite atópica, que pode ser confundida com sarna",
+   "fonte": "Campo Grande News",
+   "url": "https://www.campograndenews.com.br/saude-e-bem-estar/calorao-de-ms-agrava-dermatite-atopica-que-pode-ser-confundida-com-sarna"
   },
   {
    "status": "excluido",
-   "motivo": "veículo estrangeiro",
-   "titulo": "Dermatite atópica canina: uma abordagem multimodal cada vez mais individualizada",
-   "fonte": "Veterinaria Atual",
-   "url": "https://www.veterinaria-atual.pt/na-pratica/dermatite-atopica-canina-3/"
+   "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "Choque anafilático: entenda como um medicamento já utilizado pode provocar reação grave",
+   "fonte": "Jornal Correio",
+   "url": "https://www.correio24horas.com.br/saude/choque-anafilatico-entenda-como-um-medicamento-ja-utilizado-pode-provocar-reacao-grave-1126"
   },
   {
    "status": "excluido",
-   "motivo": "conteúdo de saúde animal/veterinária, fora do escopo humano",
-   "titulo": "Coceira em cachorro é normal? Veja quando pode ser sintoma de dermatite atópica",
-   "fonte": "GZH",
-   "url": "https://gauchazh.clicrbs.com.br/comportamento/mundo-pet/noticia/2026/11/coceira-em-cachorro-e-normal-veja-quando-pode-ser-sintoma-de-dermatite-atopica-cmwqh7doq020x015uplrx4bfi.html"
+   "motivo": "publicação fora da janela de 7 dias",
+   "titulo": "Anafilaxia na infância: quais sinais exigem atenção?",
+   "fonte": "Terra",
+   "url": "https://www.terra.com.br/vida-e-estilo/comportamento/anafilaxia-na-infancia-quais-sinais-exigem-atencao,16a0f1445800f67d170440a1814f9a4bd9cn2g1u.html"
   },
   {
    "status": "excluido",
@@ -278,16 +285,37 @@
   {
    "status": "excluido",
    "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Dermatite atópica em peles negras: os desafios entre o reconhecimento dos sinais e o diagnóstico",
-   "fonte": "Mundo Negro",
-   "url": "https://mundonegro.inf.br/dermatite-atopica-peles-negras-sinais-diagnostico/"
+   "titulo": "ATS 2026: Corticoide inalatório de resgate na asma",
+   "fonte": "Afya | Home",
+   "url": "https://portal.afya.com.br/terapia-intensiva/ats-2026-corticoide-inalatorio-de-resgate-na-asma"
   },
   {
    "status": "excluido",
    "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "ATS 2026: Corticoide inalatório de resgate na asma",
-   "fonte": "Afya | Home",
-   "url": "https://portal.afya.com.br/terapia-intensiva/ats-2026-corticoide-inalatorio-de-resgate-na-asma"
+   "titulo": "Aluna com asma passa mal em escola sem ar-condicionado e recebe atendimento do Samu",
+   "fonte": "Folha BV",
+   "url": "https://www.folhabv.com.br/geral/aluna-com-asma-passa-mal-em-escola-sem-ar-condicionado-e-recebe-atendimento-do-samu/"
+  },
+  {
+   "status": "excluido",
+   "motivo": "publicação fora da janela de 7 dias",
+   "titulo": "Tosse e falta de ar frequentes podem indicar asma ou pneumonia; entenda",
+   "fonte": "CNN Brasil",
+   "url": "https://www.cnnbrasil.com.br/saude/tosse-e-falta-de-ar-frequentes-podem-indicar-asma-ou-pneumonia-entenda/"
+  },
+  {
+   "status": "excluido",
+   "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "Primavera e El Niño aumentam crises de rinite alérgica",
+   "fonte": "SATC",
+   "url": "https://unisatc.com.br/primavera-e-el-nino-aumentam-crises-de-rinite-alergica/"
+  },
+  {
+   "status": "excluido",
+   "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "Quando a garganta parece fechar: anafilaxia é um sinal de alergia que pode colocar sua vida em risco",
+   "fonte": "Rede D'Or",
+   "url": "https://www.rededorsaoluiz.com.br/noticias/artigo/quando-a-garganta-parece-fechar-anafilaxia-e-um-sinal-de-alergia-que-pode-colocar-sua-vida-em-risco"
   }
  ]
 }
