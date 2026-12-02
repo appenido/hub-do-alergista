@@ -117,3 +117,19 @@ test('falha do provedor impede servir páginas privadas e mantém QR disponível
   assert.equal((await screen('/',headers,()=>assert.fail('origem privada foi chamada'))).status,503);
   assert.equal((await screen('/uas7-paciente',headers)).status,200);
 });
+
+test('as rotas canônicas da Cloudflare recebem os cabeçalhos de privacidade do respectivo HTML',()=>{
+  const config=read('_headers');
+  function section(path) {
+    const lines=config.split('\n'),i=lines.indexOf(path);
+    assert.ok(i>=0,path);
+    const headers=[];
+    for(let n=i+1;n<lines.length && lines[n].startsWith('  ');n++)headers.push(lines[n]);
+    return headers;
+  }
+  for(const name of ['score-paciente','uas7-paciente','snot22-paciente','uct-paciente','central-hub','conta-preview','conta-piloto-termos']){
+    const canonical=section('/'+name);
+    assert.deepEqual(canonical,section('/'+name+'.html'));
+    assert.ok(canonical.some(s=>s.includes('no-store')));
+  }
+});

@@ -12,7 +12,7 @@ Projeto Firebase: hub-central-56cc9 (Spark). Aplicativo Web registrado e provedo
 - _headers: no-store na página de conta e proteção de indexação.
 
 ## Estado
-Não fazer merge sem revisar. O código clínico em produção continua público. A tela de autenticação não constitui controle de acesso aos assets. O repositório público também não garante exclusividade. Não registrar dados clínicos. Os favoritos ainda precisam ser conectados aos controles de favoritos existentes, com migração opcional dos dados locais e isolamento ao trocar de conta. Não utilizar credenciais ou perfil autodeclarado para autorização administrativa.
+A produção segue com acesso público. A homologação possui controle no servidor e integração dos favoritos existentes por conta, sem importação automática dos itens locais. Não registrar dados clínicos no cadastro. O perfil autodeclarado não concede privilégios administrativos.
 
 ## Testes obrigatórios
 1. Confirmar ambiente de homologação restrito e domínio OAuth autorizado.
@@ -36,7 +36,7 @@ Referências: https://developers.google.com/identity/protocols/oauth2/service-ac
 
 Retenção, usuários ativos, conversão de cadastro por Instagram e exclusão dos perfis de teste requerem desenho adicional, consentimento e validação. Não inferir essas métricas a partir de sessões anônimas. A integração existente com favoritos está em homologação; não migra itens locais automaticamente.
 
-Testes do Firebase vivem em tests-auth/ para não exigir emulador durante a regressão geral. Primeira execução do workflow de autenticação: sucesso. A regressão geral anterior falhou também em verificações de módulos existentes (inaladores/MART, traduções, PWA, cálculo de dose, emolientes e páginas). Comparar com main e corrigir sem alterar condutas clínicas por conveniência. Não publicar enquanto houver falhas relevantes ou testes reais pendentes.
+Os testes com emulador ficam em tests-auth/. A homologação do commit c189c3d passou nas verificações de estabilidade, privacidade e autenticação no GitHub. O cadastro por e-mail, a confirmação, o primeiro perfil e a recuperação de senha foram verificados no emulador. A entrega de e-mail e o login Google reais permanecem pendentes. Em 01/12, a configuração pública do Firebase incluía o domínio de produção e ainda não incluía feature-login-premium-hub.hubdoalergista.pages.dev, domínio estável da prévia.
 
 ## Homologação do acesso ao conteúdo — 01/12/2026
 
