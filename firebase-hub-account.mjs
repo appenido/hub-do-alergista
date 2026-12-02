@@ -24,8 +24,21 @@ export function watch(callback){
 }
 export async function login(email,password){return signInWithEmailAndPassword(auth,email,password);}
 export async function register(email,password){if(password.length<12)throw Error('A senha deve ter 12 caracteres ou mais.');const r=await createUserWithEmailAndPassword(auth,email,password);return r.user;}
-export async function resend(){if(!auth.currentUser)throw Error('Entre na sua conta.');await sendEmailVerification(auth.currentUser);}
-export async function refresh(){if(!auth.currentUser)return null;await reload(auth.currentUser);await auth.currentUser.getIdToken(true);return auth.currentUser;}
+export async function resend(){
+ const user=auth.currentUser;
+ if(!user)throw Error('Entre na sua conta.');
+ const origin=location.origin;
+ const publicOrigins=['https://feature-login-premium-hub.hubdoalergista.pages.dev','https://hubdoalergista.pages.dev'];
+ const settings=publicOrigins.includes(origin)?{url:origin+'/conta-preview?entrar=1'}:undefined;
+ await sendEmailVerification(user,settings);
+}
+export async function refresh(user){
+ if(!user || auth.currentUser!==user)return null;
+ await reload(user);
+ if(auth.currentUser!==user || !user.emailVerified)return null;
+ const token=await user.getIdTokenResult(true);
+ return auth.currentUser===user && token.claims.email_verified===true && token.signInProvider==='password'?user:null;
+}
 export async function reset(email){try{await sendPasswordResetEmail(auth,email);}catch(e){if(e.code!=='auth/user-not-found')throw e;}}
 export async function openSession(user){
  if(!user || auth.currentUser!==user || !user.emailVerified)throw Error('Entre novamente.');

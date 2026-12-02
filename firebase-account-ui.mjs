@@ -7,11 +7,94 @@ function medical(){const yes=['medico','residente'].includes($('profession').val
 function fill(p){for(const k of ['name','profession','specialty','crm','uf','rqe'])$(k).value=p?.[k]||'';medical();$('profile-consent').hidden=!!p;$('accepted').required=!p;$('accepted').checked=false;}
 const safeError=e=>({'auth/invalid-credential':'E-mail ou senha incorretos.','auth/email-already-in-use':'Se já possui conta, entre ou recupere a senha.','auth/too-many-requests':'Muitas tentativas. Aguarde e tente novamente.','auth/unauthorized-domain':'Este endereço de homologação precisa ser autorizado no Firebase.','auth/network-request-failed':'Verifique a conexão.','permission-denied':'Não foi possível acessar o perfil. Confira o e-mail e as regras do Firebase.','auth/weak-password':'Escolha uma senha mais forte.'}[e?.code]|| (e?.code?'Não foi possível concluir. Confira a conexão e tente novamente.':e?.message||'Não foi possível concluir.'));
 async function action(fn){if(busy||!api)return;busy=true;message('');try{await fn();}catch(e){message(safeError(e));}finally{busy=false;}}
-async function render(user){const n=++revision;current=user;savedProfile=null;if(!user || !user.emailVerified){
-  show(user?'verify':'login');
-  try{await api.closeSession();}catch(e){if(n===revision)message(safeError(e));}
-  return;
-}show('account');$('enter-hub').hidden=true;$('account-name').textContent='Carregando perfil…';$('account-email').textContent='';$('edit-profile').disabled=true;try{const p=await api.profile();if(n!==revision)return;savedProfile=p;if(!p){await api.closeSession();if(n!==revision)return;fill(null);$('name').value=user.displayName||'';show('profile');}else{$('account-name').textContent=p.name;$('account-email').textContent=user.email||'';$('edit-profile').disabled=false;$('enter-hub').hidden=false;show('account');if(new URLSearchParams(location.search).has('entrar'))await enterHub(user,n);}}catch(e){if(n!==revision)return;if(!savedProfile)$('account-name').textContent='Perfil indisponível';message(safeError(e));}}
+let verificationWatch;
+
+function waitForEmail(user){
+ const controller=new AbortController();
+ verificationWatch=controller;
+ const {signal}=controller;
+ const status=$('verification-status');
+ let timer,checking=false,delay=4000;
+ const cancelTimer=()=>clearTimeout(timer);
+ const visible=()=>!signal.aborted && !document.hidden && navigator.onLine!==false;
+ async function check(){
+   cancelTimer();
+   if(!visible() || checking)return;
+   checking=true;
+   try{
+     const confirmed=await api.refresh(user);
+     if(signal.aborted)return;
+     if(confirmed){
+       message('E-mail confirmado.');
+       await render(confirmed,true);
+       return;
+     }
+     status.textContent='Aguardando confirmação…';
+     delay=4000;
+   }catch{
+     if(signal.aborted)return;
+     status.textContent='Aguardando conexão para verificar seu e-mail…';
+     delay=Math.min(delay*2,60000);
+   }finally{
+     checking=false;
+     if(visible())timer=setTimeout(check,delay);
+   }
+ }
+ signal.addEventListener('abort',cancelTimer,{once:true});
+ document.addEventListener('visibilitychange',check,{signal});
+ for(const event of ['focus','pageshow','online'])window.addEventListener(event,check,{signal});
+ window.addEventListener('pagehide',cancelTimer,{signal});
+ status.textContent='Aguardando confirmação…';
+ void check();
+}
+async function render(user,openAfter=false){
+ const wasWaiting=verificationWatch && user===current;
+ verificationWatch?.abort();
+ verificationWatch=null;
+ const n=++revision;
+ current=user;
+ savedProfile=null;
+ if(!user || !user.emailVerified){
+   show(user?'verify':'login');
+   try{await api.closeSession();}catch(e){if(n===revision)message(safeError(e));}
+   if(user && n===revision)waitForEmail(user);
+   return;
+ }
+ const shouldOpen=openAfter || wasWaiting || new URLSearchParams(location.search).has('entrar');
+ show('account');
+ $('enter-hub').hidden=true;
+ $('retry-account').hidden=true;
+ $('account-name').textContent='Carregando perfil…';
+ $('account-email').textContent='';
+ $('edit-profile').disabled=true;
+ try{
+   const p=await api.profile();
+   if(n!==revision)return;
+   savedProfile=p;
+   if(!p){
+     await api.closeSession();
+     if(n!==revision)return;
+     fill(null);
+     $('name').value=user.displayName||'';
+     show('profile');
+     $('profile-heading').focus();
+     return;
+   }
+   $('account-name').textContent=p.name;
+   $('account-email').textContent=user.email||'';
+   $('edit-profile').disabled=false;
+   $('enter-hub').hidden=false;
+   if(shouldOpen)await enterHub(user,n);
+ }catch(e){
+   if(n!==revision)return;
+   if(!savedProfile){
+     $('account-name').textContent='Perfil indisponível';
+     $('retry-account').hidden=false;
+     $('retry-account').onclick=()=>action(()=>render(user,shouldOpen));
+   }
+   message(safeError(e));
+ }
+}
 async function enterHub(user,n){
  if(!savedProfile || !user)return;
  await api.openSession(user);
@@ -26,8 +109,19 @@ $('login').onsubmit=e=>{e.preventDefault();action(async()=>{try{await api.login(
 $('register').onsubmit=e=>{e.preventDefault();action(async()=>{if($('newpassword').value!==$('confirm').value)throw Error('As senhas não coincidem.');try{await api.register($('newemail').value.trim(),$('newpassword').value);await api.resend();message('E-mail de confirmação enviado.');}finally{clearPasswords();}});};
 $('reset').onsubmit=e=>{e.preventDefault();action(async()=>{await api.reset($('resetemail').value.trim());message('Se houver uma conta associada, você receberá instruções de recuperação.');});};
 $('resend-verification').onclick=()=>action(async()=>{await api.resend();message('E-mail de confirmação enviado.');});
-$('check-verification').onclick=()=>action(async()=>{const u=await api.refresh();await render(u);if(u&&!u.emailVerified)message('O e-mail ainda não foi confirmado.');});
-$('profile').onsubmit=e=>{e.preventDefault();action(async()=>{const p=Object.fromEntries(['name','profession','specialty','crm','uf','rqe'].map(k=>[k,$(k).value]));p.accepted=$('accepted').checked;await api.saveProfile(p,'pilot-2026-12-01');await render(current);message('Perfil salvo.');});};
+$('profile').onsubmit=e=>{e.preventDefault();action(async()=>{const p=Object.fromEntries(['name','profession','specialty','crm','uf','rqe'].map(k=>[k,$(k).value]));p.accepted=$('accepted').checked;const user=current,firstProfile=!savedProfile;await api.saveProfile(p,'pilot-2026-12-01');if(current===user){message('Perfil salvo.');await render(user,firstProfile);}});};
 $('edit-profile').onclick=()=>{fill(savedProfile);show('profile');message('');};
-document.querySelectorAll('[data-logout]').forEach(b=>b.onclick=()=>action(async()=>{await api.logout();clearPasswords();$('email').value='';$('newemail').value='';$('resetemail').value='';fill(null);$('account-name').textContent='';$('account-email').textContent='';message('Sessão encerrada.');}));
+document.querySelectorAll('[data-logout]').forEach(b=>b.onclick=()=>action(async()=>{
+ const user=current;
+ verificationWatch?.abort();
+ verificationWatch=null;
+ ++revision;
+ try{await api.logout();}catch(e){if(current===user)await render(user);throw e;}
+ clearPasswords();
+ for(const id of ['email','newemail','resetemail'])$(id).value='';
+ fill(null);
+ $('account-name').textContent='';
+ $('account-email').textContent='';
+ message('Sessão encerrada.');
+}));
 try{api=await import('./firebase-hub-account.mjs');for(const id of ['login','register','reset'])$(id).inert=false;api.watch(render);}catch(e){message('Autenticação indisponível nesta versão. Verifique a conexão e a configuração do Firebase.');}

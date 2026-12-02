@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {randomUUID} from 'node:crypto';
+import {initializeApp,deleteApp} from 'firebase/app';
+import {initializeAuth,inMemoryPersistence,connectAuthEmulator,signInWithEmailAndPassword,reload} from 'firebase/auth';
 const host='http://127.0.0.1:9099';
 const project='demo-hub-accounts';
 const email='piloto-'+randomUUID()+'@example.test';
@@ -21,26 +23,34 @@ async function oob(mode,idToken) {
   const code=oobCodes.findLast(x=>x.email===email && x.requestType===mode)?.oobCode;
   assert.ok(code); return code;
 }
-test('cadastro por e-mail, confirmação, primeiro perfil, recuperação de senha e novo login no emulador',async()=>{
+test('cadastro por e-mail, confirmação, primeiro perfil, recuperação de senha e novo login no emulador',async t=>{
   const account=await success(await auth('signUp',{email,password:pass,returnSecureToken:true}));
   const doc='http://127.0.0.1:8080/v1/projects/'+project+'/databases/(default)/documents/hub_accounts/'+account.localId;
   const getProfile=idToken=>fetch(doc,{headers:{Authorization:'Bearer '+idToken}});
   assert.equal((await getProfile(account.idToken)).status,403);
+  const app=initializeApp({projectId:project,apiKey:'demo'},'aguardando-confirmacao');
+  t.after(()=>deleteApp(app));
+  const client=initializeAuth(app,{persistence:inMemoryPersistence});
+  connectAuthEmulator(client,host,{disableWarnings:true});
+  const {user}=await signInWithEmailAndPassword(client,email,pass);
+  assert.equal(user.emailVerified,false);
   await success(await auth('update',{oobCode:await oob('VERIFY_EMAIL',account.idToken)}));
+  await reload(user);
+  assert.equal(client.currentUser,user);
+  assert.equal(user.emailVerified,true);
+  const verified=await user.getIdTokenResult(true);
+  assert.equal(verified.signInProvider,'password');
+  assert.equal(verified.claims.email_verified,true);
+  assert.equal((await getProfile(verified.token)).status,404);
   const signin=async password=>auth('signInWithPassword',{email,password,returnSecureToken:true});
-  const verified=await success(await signin(pass));
-  const claims=JSON.parse(Buffer.from(verified.idToken.split('.')[1],'base64url').toString());
-  assert.equal(claims.firebase.sign_in_provider,'password');
-  assert.equal(claims.email_verified,true);
-  assert.equal((await getProfile(verified.idToken)).status,404);
   const fields=Object.fromEntries(Object.entries({name:'Teste local',profession:'estudante',specialty:'',crm:'',uf:'',rqe:'',termsVersion:'pilot-2026-12-01'}).map(([k,v])=>[k,{stringValue:v}]));
   const name='projects/'+project+'/databases/(default)/documents/hub_accounts/'+account.localId;
   const write=await fetch('http://127.0.0.1:8080/v1/projects/'+project+'/databases/(default)/documents:commit',{
-    method:'POST',headers:{Authorization:'Bearer '+verified.idToken,'Content-Type':'application/json'},
+    method:'POST',headers:{Authorization:'Bearer '+verified.token,'Content-Type':'application/json'},
     body:JSON.stringify({writes:[{update:{name,fields},updateTransforms:['createdAt','acceptedAt'].map(fieldPath=>({fieldPath,setToServerValue:'REQUEST_TIME'}))}]})
   });
   await success(write);
-  assert.equal((await getProfile(verified.idToken)).status,200);
+  assert.equal((await getProfile(verified.token)).status,200);
   const replacement='Nova-senha-'+randomUUID();
   await success(await auth('resetPassword',{oobCode:await oob('PASSWORD_RESET'),newPassword:replacement}));
   assert.equal((await signin(pass)).ok,false);
