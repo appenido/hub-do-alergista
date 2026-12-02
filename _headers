@@ -138,12 +138,12 @@
 /conta-preview.html
   Cache-Control: no-store, private, max-age=0
   X-Robots-Tag: noindex, nofollow, noarchive
-  Cross-Origin-Opener-Policy: same-origin-allow-popups
+  Cross-Origin-Opener-Policy: same-origin
 
 /conta-preview
   Cache-Control: no-store, private, max-age=0
   X-Robots-Tag: noindex, nofollow, noarchive
-  Cross-Origin-Opener-Policy: same-origin-allow-popups
+  Cross-Origin-Opener-Policy: same-origin
 
 /conta-piloto-termos.html
   Cache-Control: no-store

@@ -29,6 +29,9 @@ test('cadastro por e-mail, confirmação, primeiro perfil, recuperação de senh
   await success(await auth('update',{oobCode:await oob('VERIFY_EMAIL',account.idToken)}));
   const signin=async password=>auth('signInWithPassword',{email,password,returnSecureToken:true});
   const verified=await success(await signin(pass));
+  const claims=JSON.parse(Buffer.from(verified.idToken.split('.')[1],'base64url').toString());
+  assert.equal(claims.firebase.sign_in_provider,'password');
+  assert.equal(claims.email_verified,true);
   assert.equal((await getProfile(verified.idToken)).status,404);
   const fields=Object.fromEntries(Object.entries({name:'Teste local',profession:'estudante',specialty:'',crm:'',uf:'',rqe:'',termsVersion:'pilot-2026-12-01'}).map(([k,v])=>[k,{stringValue:v}]));
   const name='projects/'+project+'/databases/(default)/documents/hub_accounts/'+account.localId;

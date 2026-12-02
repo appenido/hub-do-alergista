@@ -1,6 +1,6 @@
 # Conta Hub — Firebase / homologação
 
-Projeto Firebase: hub-central-56cc9 (Spark). Aplicativo Web registrado e provedores Google e e-mail/senha ativados conforme capturas do console. Firestore default e regras publicadas conforme histórico exibido pelo console. Região e regras completas ainda requerem confirmação técnica.
+Projeto Firebase: hub-central-56cc9 (Spark). O Hub do Alergista usa e-mail e senha. O cadastro exige confirmação por link enviado ao e-mail. O banco Firestore padrão está na região southamerica-east1. A comparação integral das regras implantadas com a versão da branch segue pendente.
 
 ## Código
 - conta-preview.html: interface visual, formulários e estado da conta.
@@ -15,9 +15,9 @@ Projeto Firebase: hub-central-56cc9 (Spark). Aplicativo Web registrado e provedo
 A produção segue com acesso público. A homologação possui controle no servidor e integração dos favoritos existentes por conta, sem importação automática dos itens locais. Não registrar dados clínicos no cadastro. O perfil autodeclarado não concede privilégios administrativos.
 
 ## Testes obrigatórios
-1. Confirmar ambiente de homologação restrito e domínio OAuth autorizado.
+1. Confirmar o ambiente de homologação e a entrega dos links de confirmação e recuperação.
 2. Verificar e-mail/senha: cadastro, envio de confirmação, reenvio, verificação, login, recuperação, logout e persistência. Testar também senha incorreta, bloqueios e rede indisponível.
-3. Google em Chrome/Safari; navegador interno do Instagram deve orientar abertura externa se popup bloqueado. Não solicitar senha Google no Hub.
+3. Conferir o acesso por e-mail e senha no Chrome e no Safari, inclusive ao voltar do aplicativo de e-mail.
 4. Perfil: CRM/UF e especialidade para médicos, RQE opcional; estudante sem CRM. E-mail verificado obrigatório. Não tratar CRM autodeclarado como verificação pelo conselho.
 5. Regras: anônimo negado, e-mail não verificado negado, usuário A não lê/escreve perfil ou favoritos de B, tentativa de inserir papel admin negada, alterações de aceite e datas negadas, documentos válidos de A permitidos. Testar com emulador e piloto antes do lançamento.
 6. Favoritos e troca de conta: não revelar registros de outro usuário; integrar identificadores estáveis e evitar dados clínicos.
@@ -36,7 +36,7 @@ Referências: https://developers.google.com/identity/protocols/oauth2/service-ac
 
 Retenção, usuários ativos, conversão de cadastro por Instagram e exclusão dos perfis de teste requerem desenho adicional, consentimento e validação. Não inferir essas métricas a partir de sessões anônimas. A integração existente com favoritos está em homologação; não migra itens locais automaticamente.
 
-Os testes com emulador ficam em tests-auth/. A homologação do commit c189c3d passou nas verificações de estabilidade, privacidade e autenticação no GitHub. O cadastro por e-mail, a confirmação, o primeiro perfil e a recuperação de senha foram verificados no emulador. A entrega de e-mail e o login Google reais permanecem pendentes. Em 01/12, a configuração pública do Firebase incluía o domínio de produção e ainda não incluía feature-login-premium-hub.hubdoalergista.pages.dev, domínio estável da prévia.
+Os testes com emulador ficam em tests-auth/. A homologação do commit c189c3d passou nas verificações de estabilidade, privacidade e autenticação no GitHub. O cadastro por e-mail, a confirmação, o primeiro perfil e a recuperação de senha foram verificados no emulador. A entrega dos e-mails do piloto e o primeiro acesso com uma conta real seguem pendentes.
 
 ## Homologação do acesso ao conteúdo — 01/12/2026
 
@@ -44,4 +44,4 @@ Na branch, o servidor exige conta Firebase com e-mail confirmado e perfil com o 
 
 O worker servido pela homologação elimina os caches legados do Hub na ativação e deixa a área profissional dependente de conexão. Uma instalação que jamais se reconectou pode manter conteúdo que já recebeu. As rotas de pacientes, os recursos de tradução públicos, a instalação e a apresentação institucional continuam disponíveis sem conta. As funções Supabase dos scores aceitam a origem de produção; a abertura do formulário em uma prévia não comprova o envio. Para um ensaio de envio isolado, usar um backend de teste e dados fictícios. Não ampliar as origens aceitas pelo banco de produção.
 
-Antes de liberar: validar o login Google e a entrega de e-mails com a conta de teste no domínio autorizado da prévia; comparar regras implantadas com a revisão da branch; confirmar o contato institucional, a exclusão e os termos definitivos; conferir o relatório administrativo com uma identidade de leitura; conferir a configuração *Fail closed* nas Pages Functions e as origens alternativas, prévias históricas e visibilidade do repositório. O controle atende ao domínio em que esta versão está implantada. A exclusividade não se estende a cópias públicas anteriores.
+Antes de liberar: validar o primeiro acesso por e-mail e senha e a entrega dos links de confirmação e recuperação no domínio da prévia; comparar regras implantadas com a revisão da branch; confirmar o contato institucional, a exclusão e os termos definitivos; conferir o relatório administrativo com uma identidade de leitura; conferir a configuração *Fail closed* nas Pages Functions e as origens alternativas, prévias históricas e visibilidade do repositório. O controle atende ao domínio em que esta versão está implantada. A exclusividade não se estende a cópias públicas anteriores.

@@ -13,7 +13,7 @@ const read=path=>readFileSync(new URL('../'+path,import.meta.url),'utf8');
 const encode=value=>Buffer.from(JSON.stringify(value)).toString('base64url');
 function fixture(uid,overrides={}) {
   return 'fixture.'+encode({aud:projectId,iss:'https://securetoken.google.com/'+projectId,sub:uid,
-    email_verified:true,exp:now()+3600,auth_time:now()-5,...overrides})+'.test';
+    firebase:{sign_in_provider:'password'},email_verified:true,exp:now()+3600,auth_time:now()-5,...overrides})+'.test';
 }
 function screen(path,headers={},next=()=>new Response('origem')) {
   return gate({request:new Request(origin+path,{headers}),next});
@@ -99,7 +99,9 @@ test('perfil ausente, aceite diferente, identidade desativada, projeto diferente
     {uid:'termos-antigos',profile:Response.json({fields:{termsVersion:{stringValue:'antiga'}}})},
     {uid:'desativado',disabled:true},{uid:'revalidar',validSince:now()+10},{uid:'email',verified:false},
     {uid:'expirado',claims:{exp:now()-5},local:true},{uid:'projeto',claims:{aud:'outro'},local:true},
-    {uid:'sem-confirmacao',claims:{email_verified:false},local:true}
+    {uid:'sem-confirmacao',claims:{email_verified:false},local:true},
+    {uid:'sessao-federada',claims:{firebase:{sign_in_provider:'google.com'}},local:true},
+    {uid:'sem-provedor',claims:{firebase:{}},local:true}
   ];
   for(const c of cases){
     const result=await membership(fixture(c.uid,c.claims),async url=>{
