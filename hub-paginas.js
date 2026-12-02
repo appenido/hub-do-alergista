@@ -562,6 +562,7 @@
 /* Sincronização de favoritos — somente na branch de homologação. */
 (function(){
   function start(){
+    import('/hub-professional-session.mjs').catch(()=>location.replace('/conta-preview?entrar=1'+location.hash));
     const page=document.getElementById('page-favoritos');
     if(!page||!window.HUBFAV||document.getElementById('hubFavoriteSyncStatus'))return;
     const s=document.createElement('p');s.id='hubFavoriteSyncStatus';s.setAttribute('role','status');

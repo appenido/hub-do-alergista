@@ -9,11 +9,15 @@ on:
       - 'conta-preview.html'
       - 'firestore-hub-auth.review.rules'
       - 'firebase.emulator.json'
-      - 'tests-auth/firestore-auth.test.mjs'
+      - 'tests-auth/**'
+      - 'lib/hub-*.mjs'
+      - 'functions/_middleware.js'
+      - 'functions/hub-session.js'
+      - '_routes.json'
+      - 'hub-professional-session.mjs'
       - '.github/workflows/hub-auth-test.yml'
       - 'functions/central-firebase-report.js'
       - 'central-hub.js'
-      - 'tests-auth/central-firebase-report.test.mjs'
   workflow_dispatch:
 permissions:
   contents: read
@@ -37,9 +41,11 @@ jobs:
           node --check hub-favorites-firebase.mjs
           node --check hub-paginas.js
           node --check tests-auth/firestore-auth.test.mjs
+          node --check hub-professional-session.mjs
+          node scripts/catalogos-publicos.mjs --check
           node --check central-hub.js
           node --test tests-auth/central-firebase-report.test.mjs
       - name: Instalar ferramentas de teste isoladas
         run: npm install --no-save --no-package-lock --no-audit --no-fund firebase@12.11.0 @firebase/rules-unit-testing@5.0.0 firebase-tools@15.34.0
       - name: Testar regras sem credenciais de produção
-        run: npx --no-install firebase emulators:exec --project demo-hub-accounts --config firebase.emulator.json --only firestore "node --test --test-concurrency=1 tests-auth/firestore-auth.test.mjs"
+        run: npx --no-install firebase emulators:exec --project demo-hub-accounts --config firebase.emulator.json --only auth,firestore "node --test --test-concurrency=1 tests-auth/firestore-auth.test.mjs tests-auth/conta-emulador.test.mjs"

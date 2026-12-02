@@ -480,7 +480,9 @@
   function loadLanguage(next){
     if(next==='pt-BR'||catalogs[next]||requests[next])return;
     delete failed[next];
-    requests[next]=fetch('/data/hub-i18n-'+next+'.json?v=20261115-traducao3',{
+    var publicPage=/^\/(instalar|conheca|termos|privacidade|score-paciente|snot22-paciente|uct-paciente|uas7-paciente)(\.html)?$/.test(location.pathname);
+    var prefix=publicPage?'/data/public-':'/data/hub-i18n-';
+    requests[next]=fetch(prefix+next+'.json?v=20261201-conta',{
       cache:'no-cache',credentials:'same-origin'
     }).then(function(response){
       if(!response.ok)throw new Error('Catalogue unavailable');

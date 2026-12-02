@@ -23,6 +23,7 @@ service cloud.firestore {
     match /hub_accounts/{uid} {
       allow get: if owner(uid);
       allow create: if owner(uid) && validProfile(request.resource.data)
+        && request.resource.data.termsVersion == 'pilot-2026-12-01'
         && request.resource.data.createdAt == request.time
         && request.resource.data.acceptedAt == request.time;
       allow update: if owner(uid) && validProfile(request.resource.data)
@@ -33,8 +34,7 @@ service cloud.firestore {
           && exists(/databases/$(database)/documents/hub_accounts/$(uid))
           && request.resource.data.keys().hasAll(['itemKey','createdAt'])
           && request.resource.data.keys().hasOnly(['itemKey','createdAt'])
-          && request.resource.data.itemKey is string && request.resource.data.itemKey.size() > 0
-          && request.resource.data.itemKey.size() <= 200
+          && favoriteId.matches('^[a-f0-9]{64}$') && request.resource.data.itemKey == favoriteId
           && request.resource.data.createdAt == request.time;
       }
     }
