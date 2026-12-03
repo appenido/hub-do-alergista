@@ -47,10 +47,18 @@ test('cadastro por e-mail, confirmação, primeiro perfil, recuperação de senh
   const name='projects/'+project+'/databases/(default)/documents/hub_accounts/'+account.localId;
   const write=await fetch('http://127.0.0.1:8080/v1/projects/'+project+'/databases/(default)/documents:commit',{
     method:'POST',headers:{Authorization:'Bearer '+verified.token,'Content-Type':'application/json'},
-    body:JSON.stringify({writes:[{update:{name,fields},updateTransforms:['createdAt','acceptedAt'].map(fieldPath=>({fieldPath,setToServerValue:'REQUEST_TIME'}))}]})
+    body:JSON.stringify({writes:[
+      {update:{name,fields},updateTransforms:['createdAt','acceptedAt'].map(fieldPath=>({fieldPath,setToServerValue:'REQUEST_TIME'}))},
+      {update:{name:name+'/contact/professional',fields:Object.fromEntries(Object.entries({
+        phone:'31999999999',postalCode:'30000000',street:'Rua de Teste',streetNumber:'s/n',complement:'',
+        district:'Centro',city:'Belo Horizonte',addressState:'MG',institution:'',noticeVersion:'contato-2026-12-02'
+      }).map(([k,v])=>[k,{stringValue:v}]))},updateTransforms:[{fieldPath:'acceptedAt',setToServerValue:'REQUEST_TIME'}]}
+    ]})
   });
   await success(write);
   assert.equal((await getProfile(verified.token)).status,200);
+  const contact=await success(await fetch(doc+'/contact/professional',{headers:{Authorization:'Bearer '+verified.token}}));
+  assert.equal(contact.fields.streetNumber.stringValue,'s/n');
   const replacement='Nova-senha-'+randomUUID();
   await success(await auth('resetPassword',{oobCode:await oob('PASSWORD_RESET'),newPassword:replacement}));
   assert.equal((await signin(pass)).ok,false);

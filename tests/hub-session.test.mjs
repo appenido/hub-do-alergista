@@ -5,7 +5,7 @@ import vm from 'node:vm';
 import {onRequest as gate} from '../functions/_middleware.js';
 import {onRequest as session} from '../functions/hub-session.js';
 import {membership,cookieName} from '../lib/hub-session.mjs';
-import {projectId,termsVersion} from '../lib/hub-config.mjs';
+import {projectId,termsVersion,contactNotice} from '../lib/hub-config.mjs';
 
 const origin='https://homologacao.example';
 const now=()=>Math.floor(Date.now()/1000);
@@ -71,6 +71,10 @@ test('emissão, navegação e saída preservam a autorização separada da Centr
       assert.deepEqual(JSON.parse(options.body),{idToken:token});
       return Response.json({users:[{emailVerified:true,localId:'perfil'}]});
     }
+    if(url.includes('/contact/professional')){
+      assert.deepEqual(new URL(url).searchParams.getAll('mask.fieldPaths'),['noticeVersion','acceptedAt']);
+      return Response.json({fields:{noticeVersion:{stringValue:contactNotice},acceptedAt:{timestampValue:'2026-12-02T00:00:00Z'}}});
+    }
     assert.deepEqual(new URL(url).searchParams.getAll('mask.fieldPaths'),['termsVersion','profession','acceptedAt']);
     assert.equal(options.headers.Authorization,'Bearer '+token);
     return Response.json({fields:{termsVersion:{stringValue:termsVersion},profession:{stringValue:'estudante'},acceptedAt:{timestampValue:'2026-12-01T00:00:00Z'}}});
@@ -86,7 +90,7 @@ test('emissão, navegação e saída preservam a autorização separada da Centr
     assert.equal(r.headers.get('Cookie'),'pref=local');return Response.json({ok:true});
   });
   assert.equal(res.status,200);assert.match(res.headers.get('Cache-Control'),/no-store/);
-  assert.equal(calls.length,2);
+  assert.equal(calls.length,3);
   const central=await screen('/central-auth',{Cookie:cookieHeader},r=>new Response(null,{status:r.headers.has('Authorization')?200:403}));
   assert.equal(central.status,403);
   const end=await session({request:req('DELETE')});
@@ -96,6 +100,7 @@ test('emissão, navegação e saída preservam a autorização separada da Centr
 test('perfil ausente, aceite diferente, identidade desativada, projeto diferente e token vencido não liberam a sessão',async()=>{
   const cases=[
     {uid:'sem-perfil',profile:new Response(null,{status:404})},
+    {uid:'sem-contato',contact:new Response(null,{status:404}),profile:Response.json({fields:{termsVersion:{stringValue:termsVersion},acceptedAt:{timestampValue:'2026-12-01'},profession:{stringValue:'medico'}}})},
     {uid:'termos-antigos',profile:Response.json({fields:{termsVersion:{stringValue:'antiga'}}})},
     {uid:'desativado',disabled:true},{uid:'revalidar',validSince:now()+10},{uid:'email',verified:false},
     {uid:'expirado',claims:{exp:now()-5},local:true},{uid:'projeto',claims:{aud:'outro'},local:true},
@@ -107,6 +112,7 @@ test('perfil ausente, aceite diferente, identidade desativada, projeto diferente
     const result=await membership(fixture(c.uid,c.claims),async url=>{
       assert.ok(!c.local);
       if(url.includes('accounts:lookup'))return Response.json({users:[{localId:c.uid,emailVerified:c.verified??true,disabled:c.disabled,validSince:c.validSince}]});
+      if(url.includes('/contact/professional'))return c.contact??Response.json({fields:{}});
       return c.profile;
     });
     assert.equal(result,null,c.uid);
