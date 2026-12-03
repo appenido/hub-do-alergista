@@ -1,13 +1,45 @@
 {
- "ultimaTentativa": "2026-12-02T08:25:24.712Z",
- "atualizadoEm": "2026-12-02T08:25:24.712Z",
+ "ultimaTentativa": "2026-12-03T13:03:58.031Z",
+ "atualizadoEm": "2026-12-03T13:03:58.031Z",
  "status": "ok",
  "totalCandidatos": 60,
- "totalVerificados": 7,
- "totalPendentes": 11,
+ "totalVerificados": 9,
+ "totalPendentes": 9,
  "totalExcluidos": 42,
  "falhasFonte": [],
  "itens": [
+  {
+   "status": "verificado",
+   "titulo": "Excesso de histamina em alimentos pode provocar sintomas semelhantes aos de uma alergia",
+   "fonte": "Terra",
+   "data": "2026-12-03T08:56:40.000Z",
+   "url": "https://www.terra.com.br/vida-e-estilo/saude/excesso-de-histamina-em-alimentos-pode-provocar-sintomas-semelhantes-aos-de-uma-alergia,5b2739e13454baef450a9ef1bd75dea6nm1ll0qb.html",
+   "verificado": true
+  },
+  {
+   "status": "verificado",
+   "titulo": "Asma ou bronquite? Entenda as diferenças e saiba como identificar",
+   "fonte": "Terra",
+   "data": "2026-12-02T21:25:09.000Z",
+   "url": "https://www.terra.com.br/vida-e-estilo/saude/asma-ou-bronquite-entenda-as-diferencas-e-saiba-como-identificar,85ca417164d10e0124db7f64bc513993sbhrv0it.html",
+   "verificado": true
+  },
+  {
+   "status": "verificado",
+   "titulo": "Por que alimentos já conhecidos pelo corpo podem disparar reações alérgicas?",
+   "fonte": "Estadão",
+   "data": "2026-12-02T19:39:00.000Z",
+   "url": "https://www.estadao.com.br/amp/pulsa/nutricao/por-que-alimentos-ja-conhecidos-pelo-corpo-podem-disparar-reacoes-alergicas/",
+   "verificado": true
+  },
+  {
+   "status": "verificado",
+   "titulo": "É asma ou bronquite? Entender a diferença salva vidas",
+   "fonte": "Estadão",
+   "data": "2026-12-01T19:00:00.000Z",
+   "url": "https://www.estadao.com.br/pulsa/medicina-e-estudos/e-asma-ou-bronquite-entender-a-diferenca-salva-vidas/",
+   "verificado": true
+  },
   {
    "status": "verificado",
    "titulo": "Sistema passa a monitorar fumaça e poluição em terras indígenas",
@@ -63,48 +95,9 @@
    "data": "2026-11-26T23:43:59.000Z",
    "url": "https://inmagazine.ig.com.br/celebridades/ana-castela-labio-inchado-alergia",
    "verificado": true
-  },
-  {
-   "status": "verificado",
-   "titulo": "Ana Castela revela que inchaço unilateral nos lábios foi reação alérgica",
-   "fonte": "R7 Entretenimento",
-   "data": "2026-11-26T23:19:05.352Z",
-   "url": "https://entretenimento.r7.com/famosos-e-tv/vanity-brasil/ana-castela-revela-que-inchaco-unilateral-nos-labios-foi-reacao-alergica-26112026/",
-   "verificado": true
-  },
-  {
-   "status": "verificado",
-   "titulo": "Ana Castela nega procedimento estético ao exibir boca inchada: 'Alergia'",
-   "fonte": "UOL",
-   "data": "2026-11-26T21:20:29.000Z",
-   "url": "https://www.uol.com.br/splash/noticias/2026/11/26/ana-castela-nega-procedimento-estetico-ao-exibir-boca-inchada-alergia.ghtm",
-   "verificado": true
-  },
-  {
-   "status": "verificado",
-   "titulo": "Surto de alergia afeta 112 pessoas e pode estar relacionado a mariposas no interior de SP",
-   "fonte": "G1",
-   "data": "2026-11-26T18:38:14.540Z",
-   "url": "https://g1.globo.com/sp/sao-carlos-regiao/noticia/2026/11/26/surto-de-alergia-afeta-112-pessoas-e-pode-estar-relacionado-a-mariposas-no-interior-de-sp.ghtml",
-   "verificado": true
-  },
-  {
-   "status": "verificado",
-   "titulo": "Boa Esperança do Sul investiga casos de alergia ligados a mariposas",
-   "fonte": "G1",
-   "data": "2026-11-26T15:52:29.000Z",
-   "url": "https://g1.globo.com/google/amp/sp/sao-carlos-regiao/videos-jornal-da-eptv-1-edicao/video/boa-esperanca-do-sul-investiga-casos-de-alergia-ligados-a-mariposas-15283636.ghtml",
-   "verificado": true
   }
  ],
  "pendentes": [
-  {
-   "status": "pendente",
-   "titulo": "É asma ou bronquite? Entender a diferença salva vidas",
-   "fonte": "Estadão",
-   "url": "https://www.estadao.com.br/em-alta/pulsa/medicina-e-estudos/e-asma-ou-bronquite-entender-a-diferenca-salva-vidas/",
-   "motivo": "data de publicação não encontrada na página (meta tags ausentes)"
-  },
   {
    "status": "pendente",
    "titulo": "Tempestades provocadas pelo El Niño podem desencadear crises de asma",
@@ -114,23 +107,9 @@
   },
   {
    "status": "pendente",
-   "titulo": "Não é gripe nem alergia: por que o nariz escorre quando comemos?",
-   "fonte": "O GLOBO",
-   "url": "https://oglobo.globo.com/google/amp/saude/stephanie-rizk/post/2026/11/nao-e-gripe-nem-alergia-por-que-o-nariz-escorre-quando-comemos.ghtml",
-   "motivo": "data de publicação não encontrada na página (meta tags ausentes)"
-  },
-  {
-   "status": "pendente",
    "titulo": "Ana Castela aparece com lábios inchados; alergia pode ser confundida com preenchimento?",
    "fonte": "O GLOBO",
    "url": "https://oglobo.globo.com/ela/noticia/2026/11/27/ana-castela-aparece-com-labios-inchados-alergia-pode-ser-confundida-com-preenchimento.ghtml",
-   "motivo": "data de publicação não encontrada na página (meta tags ausentes)"
-  },
-  {
-   "status": "pendente",
-   "titulo": "Movido por vingança: homem é preso nos EUA acusado de enviar cartão com amendoim a mulher com alergia grave",
-   "fonte": "O GLOBO",
-   "url": "https://oglobo.globo.com/mundo/epoca/noticia/2026/11/17/movido-por-vinganca-homem-e-preso-nos-eua-acusado-de-enviar-cartao-com-amendoim-a-mulher-com-alergia-grave.ghtml",
    "motivo": "data de publicação não encontrada na página (meta tags ausentes)"
   },
   {
@@ -163,20 +142,55 @@
   },
   {
    "status": "pendente",
-   "titulo": "O que é choque anafilático, apontado como causa da morte de Janaína Barbosa",
-   "fonte": "Estadão",
-   "url": "https://www.estadao.com.br/em-alta/pulsa/medicina-e-estudos/o-que-e-choque-anafilatico-apontado-como-causa-da-morte-de-janaina-barbosa/",
+   "titulo": "Brasileira com alergia a camarão morre após comer lula durante lua de mel em Portugal",
+   "fonte": "O GLOBO",
+   "url": "https://oglobo.globo.com/brasil/noticia/2026/10/23/brasileira-com-alergia-a-camarao-morre-apos-comer-lula-durante-lua-de-mel-em-portugal.ghtml",
    "motivo": "data de publicação não encontrada na página (meta tags ausentes)"
   },
   {
    "status": "pendente",
-   "titulo": "O que é choque anafilático? Entenda causas, riscos e quem é mais afetado",
+   "titulo": "Morte de enfermeira em lua de mel acende alerta para alergia alimentar",
    "fonte": "Band",
-   "url": "https://www.band.com.br/saude/o-que-e-choque-anafilatico-entenda-causas-riscos-e-quem-e-mais-afetado",
+   "url": "https://www.band.com.br/saude/morte-de-enfermeira-em-lua-de-mel-acende-alerta-para-alergia-alimentar",
+   "motivo": "página retornou HTTP 403"
+  },
+  {
+   "status": "pendente",
+   "titulo": "Brasil firma acordo com China para ampliar produção de imunoglobulina no SUS",
+   "fonte": "Band",
+   "url": "https://www.band.com.br/saude/brasil-firma-acordo-com-china-para-ampliar-producao-de-imunoglobulina-no-sus",
    "motivo": "página retornou HTTP 403"
   }
  ],
  "excluidos": [
+  {
+   "status": "excluido",
+   "motivo": "conteúdo de saúde animal/veterinária, fora do escopo humano",
+   "titulo": "Coceira em cachorro é normal? Veja quando pode ser sintoma de dermatite atópica",
+   "fonte": "Tribuna Online",
+   "url": "https://tribunaonline.com.br/pernambuco/entretenimento/pets/coceira-em-cachorro-e-normal-veja-quando-pode-ser-sintoma-de-dermatite-atopica/"
+  },
+  {
+   "status": "excluido",
+   "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "Campanha nacional pede ao Ministério da Saúde compra de remédios para dermatite atópica",
+   "fonte": "Agora RN",
+   "url": "https://agorarn.com.br/saude/campanha-dermatite-atopica-ministerio-saude/"
+  },
+  {
+   "status": "excluido",
+   "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "Calor, ar-condicionado e baixa umidade podem agravar rinite alérgica; veja como evitar crises",
+   "fonte": "Jornal Correio",
+   "url": "https://www.correio24horas.com.br/saude/calor-ar-condicionado-e-baixa-umidade-podem-agravar-rinite-alergica-veja-como-evitar-crises-1226"
+  },
+  {
+   "status": "excluido",
+   "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "Asma fora de controle pode evoluir sem sinais claros e exige acompanhamento médico.",
+   "fonte": "Tv Gru Web",
+   "url": "https://www.tvgruweb.com.br/noticias/saude/1688082"
+  },
   {
    "status": "excluido",
    "motivo": "domínio fora da lista de mídia brasileira",
@@ -229,6 +243,13 @@
   {
    "status": "excluido",
    "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "Campanha Respira + Brasil leva orientação sobre asma à Praça Getúlio Vargas, em Patos",
+   "fonte": "Folha Patoense",
+   "url": "https://folhapatoense.com/2026/11/30/campanha-respira-brasil-leva-orientacao-sobre-asma-a-praca-getulio-vargas-em-patos/"
+  },
+  {
+   "status": "excluido",
+   "motivo": "domínio fora da lista de mídia brasileira",
    "titulo": "Entenda a diferença entre asma e bronquite",
    "fonte": "Portal A12",
    "url": "https://a12.com/tv/comportamento/entenda-a-diferenca-entre-asma-e-bronquite-29-06-2023-07-43-20/"
@@ -236,44 +257,9 @@
   {
    "status": "excluido",
    "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Estudo revela proteína ligada a crises graves de asma provocadas por resfriados",
-   "fonte": "Rede Cidade Live",
-   "url": "https://redecidadelive.com.br/estudo-revela-proteina-ligada-a-crises-graves-de-asma-provocadas-por-resfriados/"
-  },
-  {
-   "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Médica morre após reação alérgica em restaurante da Disney na Flórida e família encerra processo judicial nos EUA",
-   "fonte": "Midiamax",
-   "url": "https://midiamax.com.br/trends/2026/11/26/medica-morre-apos-reacao-alergica-em-restaurante-da-disney-na-florida-e-familia-encerra-processo-judicial-nos-eua/"
-  },
-  {
-   "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "ALERGISTA EXPLICA COMO RECONHECER A ANAFILAXIA",
-   "fonte": "Bahia Econômica",
-   "url": "https://bahiaeconomica.com.br/saude-educacao/alergista-explica-como-reconhecer-a-anafilaxia-212494"
-  },
-  {
-   "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
    "titulo": "Calorão de MS agrava dermatite atópica, que pode ser confundida com sarna",
    "fonte": "Campo Grande News",
    "url": "https://www.campograndenews.com.br/saude-e-bem-estar/calorao-de-ms-agrava-dermatite-atopica-que-pode-ser-confundida-com-sarna"
-  },
-  {
-   "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Choque anafilático: entenda como um medicamento já utilizado pode provocar reação grave",
-   "fonte": "Jornal Correio",
-   "url": "https://www.correio24horas.com.br/saude/choque-anafilatico-entenda-como-um-medicamento-ja-utilizado-pode-provocar-reacao-grave-1126"
-  },
-  {
-   "status": "excluido",
-   "motivo": "publicação fora da janela de 7 dias",
-   "titulo": "Anafilaxia na infância: quais sinais exigem atenção?",
-   "fonte": "Terra",
-   "url": "https://www.terra.com.br/vida-e-estilo/comportamento/anafilaxia-na-infancia-quais-sinais-exigem-atencao,16a0f1445800f67d170440a1814f9a4bd9cn2g1u.html"
   },
   {
    "status": "excluido",
@@ -285,37 +271,37 @@
   {
    "status": "excluido",
    "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "ATS 2026: Corticoide inalatório de resgate na asma",
-   "fonte": "Afya | Home",
-   "url": "https://portal.afya.com.br/terapia-intensiva/ats-2026-corticoide-inalatorio-de-resgate-na-asma"
-  },
-  {
-   "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Aluna com asma passa mal em escola sem ar-condicionado e recebe atendimento do Samu",
-   "fonte": "Folha BV",
-   "url": "https://www.folhabv.com.br/geral/aluna-com-asma-passa-mal-em-escola-sem-ar-condicionado-e-recebe-atendimento-do-samu/"
+   "titulo": "Quando a garganta parece fechar: anafilaxia é um sinal de alergia que pode colocar sua vida em risco",
+   "fonte": "Rede D'Or",
+   "url": "https://www.rededorsaoluiz.com.br/noticias/artigo/quando-a-garganta-parece-fechar-anafilaxia-e-um-sinal-de-alergia-que-pode-colocar-sua-vida-em-risco"
   },
   {
    "status": "excluido",
    "motivo": "publicação fora da janela de 7 dias",
-   "titulo": "Tosse e falta de ar frequentes podem indicar asma ou pneumonia; entenda",
-   "fonte": "CNN Brasil",
-   "url": "https://www.cnnbrasil.com.br/saude/tosse-e-falta-de-ar-frequentes-podem-indicar-asma-ou-pneumonia-entenda/"
+   "titulo": "Mãe de jovem que teve reação alérgica grave após cheirar pimenta revela que nem sempre consegue ser forte: 'Mantendo viva a esperança'",
+   "fonte": "G1",
+   "url": "https://g1.globo.com/go/goias/noticia/2026/11/13/mae-de-jovem-que-teve-reacao-alergica-grave-apos-cheirar-pimenta-revela-que-nem-sempre-consegue-ser-forte-mantendo-viva-a-esperanca.ghtml"
   },
   {
    "status": "excluido",
    "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Primavera e El Niño aumentam crises de rinite alérgica",
-   "fonte": "SATC",
-   "url": "https://unisatc.com.br/primavera-e-el-nino-aumentam-crises-de-rinite-alergica/"
+   "titulo": "Vice-presidente da AMB fala sobre doenças inflamatórias intestinais em pediatria no 53º Congresso Brasileiro de Alergia e Imunologia – AMB",
+   "fonte": "Associação Médica Brasileira (AMB)",
+   "url": "https://amb.org.br/vice-presidente-da-amb-fala-sobre-doencas-inflamatorias-intestinais-em-pediatria-no-53o-congresso-brasileiro-de-alergia-e-imunologia/"
+  },
+  {
+   "status": "excluido",
+   "motivo": "fonte institucional/científica, não jornalística",
+   "titulo": "Instituto Nacional de Alergia e Doenças Infecciosas realiza sessão para pesquisadores em início de carreira",
+   "fonte": "www.gov.br",
+   "url": "https://www.gov.br/cnpq/pt-br/assuntos/noticias/oportunidades-externas/niaid-fara-sessao-satelite-para-o-fortalecimento-da-colaboracao-entre-investigadores-em-inicio-de-carreira-durante-evento-de-arbovirose-em-abril"
   },
   {
    "status": "excluido",
    "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Quando a garganta parece fechar: anafilaxia é um sinal de alergia que pode colocar sua vida em risco",
-   "fonte": "Rede D'Or",
-   "url": "https://www.rededorsaoluiz.com.br/noticias/artigo/quando-a-garganta-parece-fechar-anafilaxia-e-um-sinal-de-alergia-que-pode-colocar-sua-vida-em-risco"
+   "titulo": "Alergia a camarão: cuidados antes de comer frutos do mar nas férias",
+   "fonte": "João Bidu",
+   "url": "https://altoastral.joaobidu.com.br/saude/alergia-a-camarao-cuidados-antes-de-comer-frutos-do-mar-nas-ferias.phtml"
   }
  ]
 }
