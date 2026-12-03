@@ -1,7 +1,7 @@
-import {projectId, webApiKey, termsVersion as pilotTerms} from './lib/hub-config.mjs';
+import {projectId, webApiKey, termsVersion as pilotTerms, contactNotice} from './lib/hub-config.mjs';
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/12.11.0/firebase-app.js';
 import { initializeAuth, browserLocalPersistence, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendEmailVerification, sendPasswordResetEmail, reload, signOut } from 'https://www.gstatic.com/firebasejs/12.11.0/firebase-auth.js';
-import { getFirestore, doc, getDoc, setDoc, updateDoc, serverTimestamp, collection, getDocs, deleteDoc } from 'https://www.gstatic.com/firebasejs/12.11.0/firebase-firestore.js';
+import { getFirestore, doc, getDoc, setDoc, runTransaction, serverTimestamp, collection, getDocs, deleteDoc } from 'https://www.gstatic.com/firebasejs/12.11.0/firebase-firestore.js';
 
 const app=initializeApp({apiKey:webApiKey,authDomain:"hub-central-56cc9.firebaseapp.com",projectId,storageBucket:"hub-central-56cc9.firebasestorage.app",messagingSenderId:"1013039604578",appId:"1:1013039604578:web:dc6322f4b1877eb350823b"},'hub-account');
 const auth=initializeAuth(app,{persistence:browserLocalPersistence}), db=getFirestore(app);
@@ -13,6 +13,27 @@ function clean(p){const name=String(p.name||'').trim(), profession=p.profession,
  if(name.length<2||name.length>120||!['medico','residente','estudante'].includes(profession))throw Error('Confira nome e categoria.');
  if(medical&&(!specialty||specialty.length>100||!/^[0-9]{1,10}$/.test(crm)||!states.includes(uf)||(rqe&&!/^[0-9]{1,12}$/.test(rqe))))throw Error('Confira especialidade, CRM, UF e RQE.');
  return {name,profession,specialty,crm,uf,rqe};}
+function cleanContact(input){
+ const value=key=>String(input?.[key]??'').trim();
+ let phone=value('phone').replace(/[\s().-]/g,'');
+ if(/^\+55/.test(phone))phone=phone.slice(3);
+ if(!/^[1-9][0-9][2-9][0-9]{7,8}$/.test(phone))throw Error('Informe um telefone brasileiro com DDD.');
+ const postalCode=value('postalCode').replace(/^(\d{5})-(\d{3})$/,'$1$2');
+ if(!/^\d{8}$/.test(postalCode))throw Error('Informe o CEP com oito dígitos.');
+ const contact={phone,postalCode,addressState:value('addressState')};
+ if(!states.includes(contact.addressState))throw Error('Selecione o estado do endereço.');
+ for(const [key,label,limit,required] of [
+   ['street','logradouro',150,true],['streetNumber','número ou s/n',20,true],
+   ['district','bairro',90,true],['city','município',100,true],
+   ['complement','complemento',100,false],['institution','instituição',120,false]
+ ]){
+   const text=value(key);
+   if((required&&!text)||text.length>limit)throw Error('Confira o campo '+label+'.');
+   contact[key]=text;
+ }
+ return contact;
+}
+const contactRef=u=>doc(profileRef(u),'contact','professional');
 export function watch(callback){
  return onAuthStateChanged(auth,async user=>{
    if(!user){callback(null);return;}
@@ -52,8 +73,27 @@ export async function closeSession(){
  if(!r.ok)throw Error('Não foi possível encerrar a sessão. Verifique sua conexão e tente novamente.');
 }
 export async function logout(){await closeSession();await signOut(auth);}
-export async function profile(){const p=await getDoc(profileRef(verified()));return p.exists()?p.data():null;}
-export async function saveProfile(p,termsVersion){const u=verified(),ref=profileRef(u),record=clean(p),existing=await getDoc(ref);if(existing.exists()){await updateDoc(ref,record);}else{if(!p.accepted||termsVersion!==pilotTerms)throw Error('Leia e aceite os termos do piloto.');await setDoc(ref,{...record,termsVersion,acceptedAt:serverTimestamp(),createdAt:serverTimestamp()});}}
+export async function profile(){
+ const user=verified();
+ const [profile,contact]=await Promise.all([getDoc(profileRef(user)),getDoc(contactRef(user))]);
+ if(!profile.exists())return null;
+ const data=contact.data();
+ return {...profile.data(),contact:data?.noticeVersion===contactNotice && data.acceptedAt?data:null};
+}
+export async function saveProfile(p){
+ const user=verified(),ref=profileRef(user),details=contactRef(user);
+ const record=clean(p),contact=cleanContact(p.contact);
+ await runTransaction(db,async tx=>{
+   const [previous,savedContact]=await Promise.all([tx.get(ref),tx.get(details)]);
+   if(auth.currentUser!==user)throw Error('A conta mudou.');
+   const needsConsent=!previous.exists() || savedContact.data()?.noticeVersion!==contactNotice;
+   if(needsConsent && !p.accepted)throw Error('Leia e aceite os termos do cadastro.');
+   if(previous.exists())tx.update(ref,record);
+   else tx.set(ref,{...record,termsVersion:pilotTerms,acceptedAt:serverTimestamp(),createdAt:serverTimestamp()});
+   if(needsConsent)tx.set(details,{...contact,noticeVersion:contactNotice,acceptedAt:serverTimestamp()});
+   else tx.update(details,contact);
+ });
+}
 function favoriteCollection(uid=verified().uid){if(verified().uid!==uid)throw Error('A conta mudou.');return collection(db,'hub_accounts',uid,'hubs','alergista','favorites');}
 function favoriteRef(key,uid){if(typeof key!=='string'||!(/^[a-f0-9]{64}$/.test(key)))throw Error('Identificador inválido.');return doc(favoriteCollection(uid),key);}
 export async function favorites(uid){return (await getDocs(favoriteCollection(uid))).docs.map(d=>d.data().itemKey).filter(k=>typeof k==='string'&&/^[a-f0-9]{64}$/.test(k));}

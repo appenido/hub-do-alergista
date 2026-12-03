@@ -16,10 +16,10 @@ async function page(hasProfile=false){
   const document=Object.assign(new EventTarget(),{hidden:false,getElementById:id=>nodes.get(id),querySelectorAll:()=>[logout]});
   const window=new EventTarget(),timers=new Map(),visits=[];
   let nextTimer=0,watch;
-  const user={uid:'piloto',emailVerified:false};
+  const user={uid:'piloto',emailVerified:false,email:'teste@example.test'};
   const api={
     watch:fn=>{watch=fn;},closeSession:async()=>{},refresh:async u=>u.emailVerified?u:null,
-    profile:async()=>hasProfile?{name:'Piloto'}:null,saveProfile:async()=>{hasProfile=true;},
+    profile:async()=>hasProfile?{name:'Piloto',contact:hasProfile===true?{phone:'31999999999'}:null}:null,saveProfile:async()=>{hasProfile=true;},
     openSession:async()=>{assert.ok(user.emailVerified && hasProfile);},
     logout:()=>watch(null)
   };
@@ -81,4 +81,16 @@ test('sair durante uma consulta impede o avanço tardio e cancela novas consulta
   p.window.dispatchEvent(new Event('online'));await p.tick();
   assert.equal(p.nodes.get('login').hidden,false);
   assert.equal(calls,1);assert.deepEqual(p.visits,[]);
+});
+
+test('perfil antigo conserva dados e pede contato antes de abrir a Home',async()=>{
+  const p=await page('antigo');
+  p.user.emailVerified=true;await p.tick();
+  assert.equal(p.nodes.get('profile').hidden,false);
+  assert.equal(p.nodes.get('name').value,'Piloto');
+  assert.equal(p.nodes.get('profile-email').value,p.user.email);
+  assert.equal(p.nodes.get('accepted').required,true);
+  assert.deepEqual(p.visits,[]);
+  p.nodes.get('profile').onsubmit({preventDefault(){}});
+  await settle();assert.deepEqual(p.visits,['/']);
 });

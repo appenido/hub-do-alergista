@@ -1,7 +1,8 @@
+import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {test,before,after} from 'node:test';
 import {initializeTestEnvironment,assertSucceeds,assertFails} from '@firebase/rules-unit-testing';
-import {doc,setDoc,getDoc,updateDoc,deleteDoc,getDocs,collection,serverTimestamp} from 'firebase/firestore';
+import {doc,setDoc,getDoc,updateDoc,deleteDoc,getDocs,collection,writeBatch,serverTimestamp} from 'firebase/firestore';
 let env;
 const projectId='demo-hub-accounts';
 const profile=(extra={})=>({name:'Profissional Teste',profession:'medico',specialty:'Alergia',crm:'12345',uf:'MG',rqe:'',termsVersion:'pilot-2026-12-01',acceptedAt:serverTimestamp(),createdAt:serverTimestamp(),...extra});
@@ -23,4 +24,37 @@ test('aceite e identificador do favorito correspondem ao contrato do aplicativo'
  await assertSucceeds(setDoc(ref(a,'termos'),profile()));
  await assertFails(setDoc(fav(a,'termos'),{itemKey:'texto livre',createdAt:serverTimestamp()}));
  await assertFails(setDoc(fav(a,'termos'),{itemKey:'b'.repeat(64),createdAt:serverTimestamp()}));
+});
+
+const contact=(extra={})=>({phone:'3133334444',postalCode:'30000000',street:'Rua de Teste',streetNumber:'s/n',
+ district:'Centro',city:'Belo Horizonte',addressState:'MG',institution:'',complement:'',
+ noticeVersion:'contato-2026-12-02',acceptedAt:serverTimestamp(),...extra});
+const passwordDb=(uid,verified=true,provider='password')=>env.authenticatedContext(uid,{
+ email_verified:verified,firebase:{sign_in_provider:provider}
+}).firestore();
+const contactRef=(store,uid)=>doc(ref(store,uid),'contact','professional');
+test('cadastro exige contato válido e grava perfil e endereço de forma atômica',async()=>{
+ const store=passwordDb('primeiro'),p=ref(store,'primeiro'),c=contactRef(store,'primeiro');
+ const incomplete=writeBatch(store);
+ incomplete.set(p,profile());incomplete.set(c,contact({street:'   '}));
+ await assertFails(incomplete.commit());assert.equal((await getDoc(p)).exists(),false);
+ const valid=writeBatch(store);valid.set(p,profile());valid.set(c,contact());
+ await assertSucceeds(valid.commit());
+ for(const patch of [{phone:'123'},{postalCode:'abc'},{streetNumber:''},{district:' '},{city:''},
+                     {addressState:'XX'},{noticeVersion:'antiga'},{acceptedAt:serverTimestamp()},{extra:true}]){
+   await assertFails(updateDoc(c,patch));
+ }
+ await assertSucceeds(updateDoc(c,{street:'Rua Nova',streetNumber:'15A',complement:'Sala 2'}));
+ await assertFails(getDocs(collection(p,'contact')));
+ for(const other of [passwordDb('outra-conta'),passwordDb('primeiro',false),passwordDb('primeiro',true,'google.com'),env.unauthenticatedContext().firestore()]){
+   await assertFails(getDoc(contactRef(other,'primeiro')));
+   await assertFails(updateDoc(contactRef(other,'primeiro'),{city:'Outro município'}));
+ }
+});
+test('um perfil anterior pode completar o contato preservando o aceite original',async()=>{
+ const store=passwordDb('anterior'),p=ref(store,'anterior'),c=contactRef(store,'anterior');
+ await assertFails(setDoc(c,contact()));
+ await assertSucceeds(setDoc(p,profile()));const original=(await getDoc(p)).data();
+ await assertSucceeds(setDoc(c,contact()));
+ assert.deepEqual((await getDoc(p)).data(),original);
 });
