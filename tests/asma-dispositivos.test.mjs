@@ -11,13 +11,35 @@ const scope={window:{}};
 vm.runInNewContext(js,scope,{timeout:2000});
 const {products,devices}=scope.window.hubAsmaDataset;
 
+function product(name) {
+ const found=products.find(item=>item.brand.replaceAll('®','')===name);
+ assert.ok(found, 'Apresentação ausente: '+name);
+ return found;
+}
+
 test('Desenhos SVG de todos os dispositivos são vinculados às apresentações',()=>{
+ const slot={};
+ scope.window.hubAsmaRender(slot,'');
  assert.ok(Object.keys(devices).length>=8);
- for(const device of Object.keys(devices))assert.match(js,new RegExp("^\\s*"+device+":'",'m'));
- for(const product of products)assert.ok(devices[product.device],product.brand);
- assert.match(js,/svg role="img"/);
- assert.match(js,/aria-label/);
- assert.match(js,/iconSerial/);
+ for(const [device,label] of Object.entries(devices)){
+   const icon=slot.innerHTML.match(new RegExp('<svg role="img" aria-label="'+label.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'"[^>]*>([\\s\\S]*?)</svg>'));
+   assert.ok(icon,label);
+   assert.ok(icon[1].includes('asma-device-'+device+'-'),device);
+   assert.match(icon[1].split('</defs>')[1], /<(path|rect|circle)\b/);
+ }
+ for(const item of products)assert.ok(devices[item.device],item.brand);
+});
+
+test('Busca de inalador por marca e apresentação funciona com e sem ®',()=>{
+ const slot={};
+ for(const name of ['Symbicort Turbuhaler 6/200','Alenia 6/200']){
+   const item=product(name);
+   for(const query of [name,item.brand]){
+     scope.window.hubAsmaRender(slot,query);
+     assert.ok(slot.innerHTML.includes('>'+item.brand+'</span>'));
+     assert.match(slot.innerHTML,/1 apresentações/);
+   }
+ }
 });
 test('Todas as apresentações de asma têm dose, limite, idade, origem e MART informados',()=>{
  assert.ok(products.length>=30);
@@ -28,19 +50,18 @@ test('Todas as apresentações de asma têm dose, limite, idade, origem e MART i
  }
 });
 test('MART exclusivo para formulações aplicáveis, sem extrapolar marca ou dose alta',()=>{
- const get=needle=>products.find(x=>x.brand===needle);
- assert.equal(get('Symbicort Turbuhaler 6/200').mart,'sim');
- assert.equal(get('Fostair 100/6 spray').mart,'sim');
- assert.equal(get('Fostair DPI 100/6 Next').mart,'sim');
+ assert.equal(product('Symbicort Turbuhaler 6/200').mart,'sim');
+ assert.equal(product('Fostair 100/6 spray').mart,'sim');
+ assert.equal(product('Fostair DPI 100/6 Next').mart,'sim');
  for(const name of ['Fostair 200/6 spray','Fostair DPI 200/6 Next','Symbicort Turbuhaler 12/400','Alenia 12/400','Vannair 6/200','Seretide Diskus','Relvar Ellipta','Foraseq 12 + 200 / 400','Trimbow spray'])
-   assert.equal(get(name).mart,'nao',name);
+   assert.equal(product(name).mart,'nao',name);
  for(const name of ['Alenia 6/100','Alenia 6/200'])
-   assert.equal(get(name).mart,'adicional');
+   assert.equal(product(name).mart,'adicional');
 });
 test('Limites MART estão vinculados a cada produto e diferenciam GINA de bula',()=>{
- assert.match(products.find(x=>x.brand==='Symbicort Turbuhaler 6/200').max,/12/);
- assert.match(products.find(x=>x.brand==='Symbicort Turbuhaler 6/100').max,/8/);
- assert.match(products.find(x=>x.brand==='Fostair 100\/6 spray').max,/8/);
+ assert.match(product('Symbicort Turbuhaler 6/200').max,/12/);
+ assert.match(product('Symbicort Turbuhaler 6/100').max,/8/);
+ assert.match(product('Fostair 100\/6 spray').max,/8/);
  assert.match(js,/GINA 2026/);
  assert.match(js,/Tabelas 6 e 7/);
 });

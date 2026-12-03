@@ -545,3 +545,30 @@
   // Aguarda os catálogos e painéis dinâmicos antes de restaurar uma URL profunda.
   if (d.readyState === 'complete') start(); else d.addEventListener('DOMContentLoaded', start, {once: true});
 })();
+
+/* Acesso à conta — homologação; não modifica a navegação nem os scores públicos. */
+(function(){
+  const add=()=>{
+    const page=document.getElementById('page-perfil');
+    if(!page||document.getElementById('hubAccountPilotCard'))return;
+    const box=document.createElement('section');box.id='hubAccountPilotCard';
+    box.style.cssText='margin:8px 16px 12px;background:#fff;border:1px solid var(--gray-100);border-radius:13px;padding:16px';
+    box.innerHTML='<div style="display:flex;gap:12px;align-items:center"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="10" fill="#0d1f2d"/><circle cx="20" cy="14" r="5" stroke="#c9a84c" stroke-width="2"/><path d="M10 30v-2a10 10 0 0 1 20 0v2" stroke="#c9a84c" stroke-width="2" stroke-linecap="round"/></svg><div><div style="font-size:14px;font-weight:800;color:var(--navy)">Minha conta</div><div style="font-size:12px;color:var(--gray-500)">Login e perfil profissional · homologação</div></div></div><a href="/conta-preview.html" style="display:block;text-align:center;text-decoration:none;margin-top:12px;padding:12px;border-radius:10px;background:var(--navy);color:white;font-size:13px;font-weight:700">Acessar minha conta</a>';
+    page.insertBefore(box,page.children[1]||null);
+  };
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',add,{once:true});else add();
+})();
+
+/* Sincronização de favoritos — somente na branch de homologação. */
+(function(){
+  function start(){
+    import('/hub-professional-session.mjs').catch(()=>location.replace('/conta-preview?entrar=1'+location.hash));
+    const page=document.getElementById('page-favoritos');
+    if(!page||!window.HUBFAV||document.getElementById('hubFavoriteSyncStatus'))return;
+    const s=document.createElement('p');s.id='hubFavoriteSyncStatus';s.setAttribute('role','status');
+    s.style.cssText='font-size:12px;color:var(--gray-500);margin:8px 16px;line-height:1.5';
+    s.textContent='Verificando sessão para sincronização de favoritos…';page.insertBefore(s,page.firstChild);
+    import('/hub-favorites-firebase.mjs').catch(()=>{s.textContent='Sincronização indisponível. Favoritos locais preservados.';});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+})();

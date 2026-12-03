@@ -10,7 +10,15 @@
   Cache-Control: no-store
   X-Robots-Tag: noindex, nofollow
 
+/snot22-paciente
+  Cache-Control: no-store
+  X-Robots-Tag: noindex, nofollow
+
 /uct-paciente.html
+  Cache-Control: no-store
+  X-Robots-Tag: noindex, nofollow
+
+/uct-paciente
   Cache-Control: no-store
   X-Robots-Tag: noindex, nofollow
 
@@ -18,7 +26,14 @@
   Cache-Control: no-store
   X-Robots-Tag: noindex, nofollow
 
+/uas7-paciente
+  Cache-Control: no-store
+  X-Robots-Tag: noindex, nofollow
+
 /privacidade.html
+  Cache-Control: no-store
+
+/privacidade
   Cache-Control: no-store
 
 # Evita que a instalação e o verificador de versões dependam de HTML desatualizado.
@@ -34,11 +49,25 @@
 /instalar.html
   Cache-Control: no-cache, max-age=0, must-revalidate
 
+/instalar
+  Cache-Control: no-cache, max-age=0, must-revalidate
+
 /score-paciente.html
   Cache-Control: no-store, max-age=0
   X-Robots-Tag: noindex, nofollow
 
+/score-paciente
+  Cache-Control: no-store, max-age=0
+  X-Robots-Tag: noindex, nofollow
+
 /central-hub.html
+  Cache-Control: no-store
+  Referrer-Policy: no-referrer
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Cross-Origin-Opener-Policy: same-origin
+  Content-Security-Policy: default-src 'none'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; img-src 'self' data: https://tile.openstreetmap.org https://cdn.jsdelivr.net; connect-src 'self' https://jpdtqtenlivxgjkyizcg.supabase.co; font-src 'self' data:; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'self'
+
+/central-hub
   Cache-Control: no-store
   Referrer-Policy: no-referrer
   X-Robots-Tag: noindex, nofollow, noarchive
@@ -103,4 +132,28 @@
   Cache-Control: no-cache, max-age=0, must-revalidate
 
 /hub-atualizacoes.css
+  Cache-Control: no-cache, max-age=0, must-revalidate
+
+# Conta em homologação; nunca persistir a página no cache HTTP.
+/conta-preview.html
+  Cache-Control: no-store, private, max-age=0
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Cross-Origin-Opener-Policy: same-origin
+
+/conta-preview
+  Cache-Control: no-store, private, max-age=0
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Cross-Origin-Opener-Policy: same-origin
+
+/conta-piloto-termos.html
+  Cache-Control: no-store
+  X-Robots-Tag: noindex, nofollow, noarchive
+
+/conta-piloto-termos
+  Cache-Control: no-store
+  X-Robots-Tag: noindex, nofollow, noarchive
+
+/firebase-account-ui.mjs
+  Cache-Control: no-cache, max-age=0, must-revalidate
+/firebase-hub-account.mjs
   Cache-Control: no-cache, max-age=0, must-revalidate

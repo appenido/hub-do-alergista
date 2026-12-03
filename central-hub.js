@@ -15,6 +15,7 @@ function gravarAuth(data){
   expiresAt=Date.now()+Math.max(30,Number(data.expires_in))*1000;
 }
 function limpar(){
+  clearFirebaseReport();
   access=null;expiresAt=0;refreshPromise=null;
   admin=false;report=null;mapSessions=[];mapFiltered=[];mapGroups=[];
   delete window.hubCentralRequest;
@@ -481,7 +482,44 @@ function abas(){
     if(btn.dataset.tab==='mapa')requestAnimationFrame(desenharMapa);
   }));
 }
+
+// Contagem agregada de perfis. Não usa identificadores pessoais nem altera analytics.
+let firebaseReportEpoch=0;
+function clearFirebaseReport(){
+ firebaseReportEpoch++;
+ for(const id of ['fbProfiles','fbWeek','fbMonth','fbDoctors','fbResidents','fbStudents']){const n=el(id);if(n)n.textContent='—';}
+ const n=el('fbReportStatus');if(n)n.textContent='Aguardando consulta administrativa.';
+ const b=el('fbReportReload');if(b)b.disabled=false;
+}
+function initFirebaseReport(){
+ const root=el('homeMore');if(!root||el('fbReportPanel'))return;
+ const panel=d.createElement('article');panel.id='fbReportPanel';panel.className='panel';
+ panel.innerHTML='<div class="panel-head"><h2>Contas profissionais · Hub Central</h2><button type="button" id="fbReportReload">Consultar cadastros</button></div><p class="muted" id="fbReportStatus" role="status">Aguardando consulta administrativa.</p><div class="kpis">'+
+ [['fbProfiles','Perfis completos'],['fbWeek','Novos perfis · 7 dias'],['fbMonth','Novos perfis · 30 dias'],['fbDoctors','Médicos autodeclarados'],['fbResidents','Residentes autodeclarados'],['fbStudents','Estudantes autodeclarados']].map(([id,label])=>'<article class="kpi"><span>'+label+'</span><div id="'+id+'">—</div></article>').join('')+
+ '</div><p class="muted">Contagens de perfis do Hub Central, não de sessões ou usuários ativos. Incluem perfis de teste. Não equivalem à verificação de CRM. Retenção e origem dos cadastros ainda não são medidas.</p>';
+ root.before(panel);el('fbReportReload').addEventListener('click',loadFirebaseReport);
+}
+async function loadFirebaseReport(){
+ if(!admin)return;
+ const n=++firebaseReportEpoch,btn=el('fbReportReload');btn.disabled=true;
+ for(const id of ['fbProfiles','fbWeek','fbMonth','fbDoctors','fbResidents','fbStudents'])el(id).textContent='—';
+ el('fbReportStatus').textContent='Consultando…';
+ try{
+  const jwt=await token();if(n!==firebaseReportEpoch||!admin)return;
+  const r=await fetch('/central-firebase-report',{method:'POST',cache:'no-store',credentials:'same-origin',headers:{Authorization:'Bearer '+jwt,'Content-Type':'application/json'},body:'{}'});
+  const result=await r.json();if(n!==firebaseReportEpoch||!admin)return;
+  if(!r.ok)throw Error(r.status===503?'Relatório ainda indisponível ou não configurado.':'Acesso não autorizado.');
+  for(const [id,k] of [['fbProfiles','total'],['fbWeek','week'],['fbMonth','month'],['fbDoctors','medicos'],['fbResidents','residentes'],['fbStudents','estudantes']]){
+   if(!Number.isSafeInteger(result[k])||result[k]<0)throw Error('Resposta inválida.');
+  }
+  for(const [id,k] of [['fbProfiles','total'],['fbWeek','week'],['fbMonth','month'],['fbDoctors','medicos'],['fbResidents','residentes'],['fbStudents','estudantes']])el(id).textContent=fmt(result[k]);
+  el('fbReportStatus').textContent='Consulta concluída · '+dataFormat(result.generatedAt);
+ }catch(e){if(n===firebaseReportEpoch&&admin)el('fbReportStatus').textContent=e.message||'Consulta indisponível.';}
+ finally{if(n===firebaseReportEpoch)btn.disabled=false;}
+}
+
 function init(){
+  initFirebaseReport();
   // Apaga tokens antigos gravados em versões anteriores. O novo login nunca os utiliza.
   try{sessionStorage.removeItem('hub_secure_auth');}catch(_){}
   el('loginForm').addEventListener('submit',login);

@@ -59,7 +59,8 @@ test('tradução clínica rejeita alterações de números ou doses',async()=>{
 });
 
 test('tradução no navegador carrega somente os catálogos estáticos, sem enviar conteúdo de campos',()=>{
-  assert.match(script,/fetch\('\/data\/hub-i18n-'\+next/);
+  assert.ok(script.includes("publicPage?'/data/public-':'/data/hub-i18n-'"));
+  assert.match(script,/fetch\(prefix\+next/);
   assert.doesNotMatch(script,/api\/traduzir|method:\s*['"]POST/);
   assert.match(script,/\[data-hub-i18n-skip\]/);
   assert.match(script,/contenteditable/);
