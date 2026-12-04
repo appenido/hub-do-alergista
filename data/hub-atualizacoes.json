@@ -5,6 +5,16 @@
   "items": [
     {
       "kind": "content",
+      "id": "ea285a13ae67",
+      "date": "2026-12-04",
+      "publishedAt": "2026-12-04T16:40:25.000Z",
+      "type": "Melhoria",
+      "category": "Imunizações",
+      "section": "imunizacoes",
+      "title": "Exibe vacinas e esquemas por condição no calendário SBIm de pacientes especiais"
+    },
+    {
+      "kind": "content",
       "id": "0d79c2758492",
       "date": "2026-12-04",
       "publishedAt": "2026-12-04T14:50:50.000Z",
