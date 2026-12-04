@@ -1,11 +1,11 @@
 {
- "ultimaTentativa": "2026-12-03T13:03:58.031Z",
- "atualizadoEm": "2026-12-03T13:03:58.031Z",
+ "ultimaTentativa": "2026-12-04T19:33:34.948Z",
+ "atualizadoEm": "2026-12-04T19:33:34.948Z",
  "status": "ok",
  "totalCandidatos": 60,
- "totalVerificados": 9,
- "totalPendentes": 9,
- "totalExcluidos": 42,
+ "totalVerificados": 4,
+ "totalPendentes": 7,
+ "totalExcluidos": 49,
  "falhasFonte": [],
  "itens": [
   {
@@ -29,7 +29,7 @@
    "titulo": "Por que alimentos já conhecidos pelo corpo podem disparar reações alérgicas?",
    "fonte": "Estadão",
    "data": "2026-12-02T19:39:00.000Z",
-   "url": "https://www.estadao.com.br/amp/pulsa/nutricao/por-que-alimentos-ja-conhecidos-pelo-corpo-podem-disparar-reacoes-alergicas/",
+   "url": "https://www.estadao.com.br/pulsa/nutricao/por-que-alimentos-ja-conhecidos-pelo-corpo-podem-disparar-reacoes-alergicas/",
    "verificado": true
   },
   {
@@ -100,6 +100,13 @@
  "pendentes": [
   {
    "status": "pendente",
+   "titulo": "É asma ou bronquite? Entender a diferença salva vidas",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/em-alta/pulsa/medicina-e-estudos/e-asma-ou-bronquite-entender-a-diferenca-salva-vidas/",
+   "motivo": "data de publicação não encontrada na página (meta tags ausentes)"
+  },
+  {
+   "status": "pendente",
    "titulo": "Tempestades provocadas pelo El Niño podem desencadear crises de asma",
    "fonte": "Band",
    "url": "https://www.band.com.br/saude/tempestades-provocadas-pelo-el-nino-podem-desencadear-crises-de-asma",
@@ -139,36 +146,85 @@
    "fonte": "O GLOBO",
    "url": "https://oglobo.globo.com/saude/noticia/2026/11/05/apresentadora-janaina-barbosa-morreu-apos-choque-anafilatico-entenda-a-reacao-alergica.ghtml",
    "motivo": "data de publicação não encontrada na página (meta tags ausentes)"
-  },
-  {
-   "status": "pendente",
-   "titulo": "Brasileira com alergia a camarão morre após comer lula durante lua de mel em Portugal",
-   "fonte": "O GLOBO",
-   "url": "https://oglobo.globo.com/brasil/noticia/2026/10/23/brasileira-com-alergia-a-camarao-morre-apos-comer-lula-durante-lua-de-mel-em-portugal.ghtml",
-   "motivo": "data de publicação não encontrada na página (meta tags ausentes)"
-  },
-  {
-   "status": "pendente",
-   "titulo": "Morte de enfermeira em lua de mel acende alerta para alergia alimentar",
-   "fonte": "Band",
-   "url": "https://www.band.com.br/saude/morte-de-enfermeira-em-lua-de-mel-acende-alerta-para-alergia-alimentar",
-   "motivo": "página retornou HTTP 403"
-  },
-  {
-   "status": "pendente",
-   "titulo": "Brasil firma acordo com China para ampliar produção de imunoglobulina no SUS",
-   "fonte": "Band",
-   "url": "https://www.band.com.br/saude/brasil-firma-acordo-com-china-para-ampliar-producao-de-imunoglobulina-no-sus",
-   "motivo": "página retornou HTTP 403"
   }
  ],
  "excluidos": [
   {
    "status": "excluido",
-   "motivo": "conteúdo de saúde animal/veterinária, fora do escopo humano",
-   "titulo": "Coceira em cachorro é normal? Veja quando pode ser sintoma de dermatite atópica",
-   "fonte": "Tribuna Online",
-   "url": "https://tribunaonline.com.br/pernambuco/entretenimento/pets/coceira-em-cachorro-e-normal-veja-quando-pode-ser-sintoma-de-dermatite-atopica/"
+   "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "El Niño: tempestades podem desencadear crises de asma",
+   "fonte": "Guia da Farmácia",
+   "url": "https://guiadafarmacia.com.br/el-nino-tempestades-podem-desencadear-crises-de-asma/"
+  },
+  {
+   "status": "excluido",
+   "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "Campanha cobra medicamentos para dermatite atópica no SUS",
+   "fonte": "Senado Federal",
+   "url": "https://www12.senado.leg.br/radio/1/conexao-senado/2026/12/04/campanha-cobra-medicamentos-para-dermatite-atopica-no-sus"
+  },
+  {
+   "status": "excluido",
+   "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "04/12/2026 | Sarampo congênito, urticária e cirurgia bariátrica",
+   "fonte": "Afya | Home",
+   "url": "https://portal.afya.com.br/podcasts/afya-news/04-12-2026"
+  },
+  {
+   "status": "excluido",
+   "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "Com asma e bronquite, funcionária de hospital é uma das vítimas de incêndio em BH",
+   "fonte": "O Tempo",
+   "url": "https://www.otempo.com.br/cidades/2026/12/3/com-asma-e-bronquite-funcionaria-de-hospital-e-uma-das-vitimas-de-incendio-em-bh"
+  },
+  {
+   "status": "excluido",
+   "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "Picada de carrapato pode fazer uma pessoa desenvolver alergia à carne vermelha",
+   "fonte": "Catraca Livre",
+   "url": "https://catracalivre.com.br/saude-bem-estar/picada-de-carrapato-pode-fazer-uma-pessoa-desenvolver-alergia-a-carne-vermelha/"
+  },
+  {
+   "status": "excluido",
+   "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "Diretriz dos EUA de urticária crônica inclui novas terapias",
+   "fonte": "Afya | Home",
+   "url": "https://portal.afya.com.br/dermatologia/diretriz-dos-eua-de-urticaria-cronica-inclui-novas-terapias"
+  },
+  {
+   "status": "excluido",
+   "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "Campanha cobra compra de medicamentos para crianças e adolescentes com dermatite atópica pelo SUS",
+   "fonte": "BNews RN",
+   "url": "https://www.bnewsrn.com.br/noticias/geral/campanha-cobra-compra-de-medicamentos-para-criancas-e-adolescentes-com-dermatite-atopica-pelo-sus.html"
+  },
+  {
+   "status": "excluido",
+   "motivo": "veículo estrangeiro",
+   "titulo": "Joana Patrício tem duas canetas de adrenalina para o caso de uma reacção alérgica grave",
+   "fonte": "O Mirante",
+   "url": "https://omirante.pt/sociedade/2026-12-03-joana-patricio-tem-duas-canetas-de-adrenalina-para-o-caso-de-uma-reaccao-alergica-grave-9d9c3e2f"
+  },
+  {
+   "status": "excluido",
+   "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "Campanha cobra remédios de dermatite atópica parados há 1 ano no SUS",
+   "fonte": "TV Sim Brasil",
+   "url": "https://tvsimbrasil.com.br/brasil/saude/noticia/2026/12/03/campanha-cobra-remedios-dermatite-atopica-parados-1-ano-sus"
+  },
+  {
+   "status": "excluido",
+   "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "Intolerância à lactose ou alergia ao leite? Entenda as diferenças e os riscos do diagnóstico errado - UNESC",
+   "fonte": "UNESC - Universidade do Extremo Sul Catarinense",
+   "url": "https://www.unesc.net/es/noticias/categoria/geral/intolerancia-a-lactose-ou-alergia-ao-leite-entenda-as-diferencas-e-os-riscos-do-diagnostico-errado"
+  },
+  {
+   "status": "excluido",
+   "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "Vozes do Advocacy apresenta a campanha sobre Dermatite Atópica e faz apelo para disponibilização da medicação no SUS",
+   "fonte": "Consumidor RS",
+   "url": "http://consumidorrs.com.br/2026/site/noticia.php?id=71289"
   },
   {
    "status": "excluido",
@@ -186,10 +242,10 @@
   },
   {
    "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Asma fora de controle pode evoluir sem sinais claros e exige acompanhamento médico.",
-   "fonte": "Tv Gru Web",
-   "url": "https://www.tvgruweb.com.br/noticias/saude/1688082"
+   "motivo": "veículo estrangeiro",
+   "titulo": "Pharvaris avança com plano duplo para angioedema hereditário - Investing.com Brasil",
+   "fonte": "Investing.com Brasil - Finanças, Câmbio e Investimentos",
+   "url": "https://br.investing.com/news/transcripts/pharvaris-avanca-com-plano-duplo-para-angioedema-hereditario-93CH-2143183"
   },
   {
    "status": "excluido",
@@ -215,37 +271,16 @@
   {
    "status": "excluido",
    "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Campanha cobra Ministério da Saúde por falta de remédios contra dermatite atópica no SUS - Amazonas",
-   "fonte": "Portal do Holanda",
-   "url": "https://www.portaldoholanda.com.br/amazonas/campanha-cobra-ministerio-da-saude-por-falta-de-remedios-contra-dermatite-atopica-no-sus"
+   "titulo": "Campanha cobra do Ministério da Saúde compra de remédios contra dermatite atópica aprovados há um ano",
+   "fonte": "istoae.com.br",
+   "url": "https://istoae.com.br/noticia/6267/campanha-cobra-do-ministerio-da-saude-compra-de-remedios-contra-dermatite-atopica-aprovados-ha-um-ano"
   },
   {
    "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Lesão miocárdica aguda com disfunção ventricular esquerda reversível após administração de imunoglobulina intravenosa em paciente com miastenia gravis: relato de caso",
-   "fonte": "Revista Sociedade Científica",
-   "url": "https://www.scientificsociety.net/2026/12/lesao-miocardica-aguda-com-disfuncao-ventricular-esquerda-reversivel-apos-administracao-de-imunoglobulina-intravenosa-em-paciente-com-miastenia-gravis-relato-de-caso/"
-  },
-  {
-   "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Campanha nacional oferece nesta quarta (2) serviços gratuitos e orientação sobre asma na Praça Getúlio Vargas, em Patos",
-   "fonte": "Polêmica Patos",
-   "url": "https://polemicapatos.com.br/saude/2026/12/01/campanha-nacional-oferece-nesta-quarta-2-servicos-gratuitos-e-orientacao-sobre-asma-na-praca-getulio-vargas-em-patos/"
-  },
-  {
-   "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "“Saúde e Fé” esclarece dúvidas sobre o tratamento de alergias",
-   "fonte": "Portal A12",
-   "url": "https://a12.com/tv/comportamento/saude-e-fe-esclarece-duvidas-sobre-o-tratamento-de-alergias/"
-  },
-  {
-   "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Campanha Respira + Brasil leva orientação sobre asma à Praça Getúlio Vargas, em Patos",
-   "fonte": "Folha Patoense",
-   "url": "https://folhapatoense.com/2026/11/30/campanha-respira-brasil-leva-orientacao-sobre-asma-a-praca-getulio-vargas-em-patos/"
+   "motivo": "veículo estrangeiro",
+   "titulo": "JNJ-7528 da J&J atinge endpoint primário em estudo de dermatite atópica - Investing.com Brasil",
+   "fonte": "Investing.com Brasil - Finanças, Câmbio e Investimentos",
+   "url": "https://br.investing.com/news/company-news/jnj7528-da-jj-atinge-endpoint-primario-em-estudo-de-dermatite-atopica-93CH-2140183"
   },
   {
    "status": "excluido",
@@ -253,55 +288,6 @@
    "titulo": "Entenda a diferença entre asma e bronquite",
    "fonte": "Portal A12",
    "url": "https://a12.com/tv/comportamento/entenda-a-diferenca-entre-asma-e-bronquite-29-06-2023-07-43-20/"
-  },
-  {
-   "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Calorão de MS agrava dermatite atópica, que pode ser confundida com sarna",
-   "fonte": "Campo Grande News",
-   "url": "https://www.campograndenews.com.br/saude-e-bem-estar/calorao-de-ms-agrava-dermatite-atopica-que-pode-ser-confundida-com-sarna"
-  },
-  {
-   "status": "excluido",
-   "motivo": "veículo estrangeiro",
-   "titulo": "Anafilaxia: reconhecer os sinais e agir pode salvar vidas",
-   "fonte": "HealthNews",
-   "url": "https://healthnews.pt/2026/11/21/anafilaxia-reconhecer-os-sinais-e-agir-pode-salvar-vidas/"
-  },
-  {
-   "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Quando a garganta parece fechar: anafilaxia é um sinal de alergia que pode colocar sua vida em risco",
-   "fonte": "Rede D'Or",
-   "url": "https://www.rededorsaoluiz.com.br/noticias/artigo/quando-a-garganta-parece-fechar-anafilaxia-e-um-sinal-de-alergia-que-pode-colocar-sua-vida-em-risco"
-  },
-  {
-   "status": "excluido",
-   "motivo": "publicação fora da janela de 7 dias",
-   "titulo": "Mãe de jovem que teve reação alérgica grave após cheirar pimenta revela que nem sempre consegue ser forte: 'Mantendo viva a esperança'",
-   "fonte": "G1",
-   "url": "https://g1.globo.com/go/goias/noticia/2026/11/13/mae-de-jovem-que-teve-reacao-alergica-grave-apos-cheirar-pimenta-revela-que-nem-sempre-consegue-ser-forte-mantendo-viva-a-esperanca.ghtml"
-  },
-  {
-   "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Vice-presidente da AMB fala sobre doenças inflamatórias intestinais em pediatria no 53º Congresso Brasileiro de Alergia e Imunologia – AMB",
-   "fonte": "Associação Médica Brasileira (AMB)",
-   "url": "https://amb.org.br/vice-presidente-da-amb-fala-sobre-doencas-inflamatorias-intestinais-em-pediatria-no-53o-congresso-brasileiro-de-alergia-e-imunologia/"
-  },
-  {
-   "status": "excluido",
-   "motivo": "fonte institucional/científica, não jornalística",
-   "titulo": "Instituto Nacional de Alergia e Doenças Infecciosas realiza sessão para pesquisadores em início de carreira",
-   "fonte": "www.gov.br",
-   "url": "https://www.gov.br/cnpq/pt-br/assuntos/noticias/oportunidades-externas/niaid-fara-sessao-satelite-para-o-fortalecimento-da-colaboracao-entre-investigadores-em-inicio-de-carreira-durante-evento-de-arbovirose-em-abril"
-  },
-  {
-   "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Alergia a camarão: cuidados antes de comer frutos do mar nas férias",
-   "fonte": "João Bidu",
-   "url": "https://altoastral.joaobidu.com.br/saude/alergia-a-camarao-cuidados-antes-de-comer-frutos-do-mar-nas-ferias.phtml"
   }
  ]
 }
