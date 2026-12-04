@@ -99,17 +99,778 @@
     ['Veterinários e manejo animal','Raiva pré-exposição e reforços baseados na avaliação de risco','Avaliar necessidade de controle sorológico.'],
     ['Exposição a material biológico','Hepatite B e manejo pós-exposição','Protocolos específicos de acidente ocupacional prevalecem.']
   ];
-  var ESPECIAIS=[
-    ['Imunodeficiências primárias','Calendário definido pelo defeito imunológico e pela imunidade celular','Vacinas vivas podem ser contraindicadas; consultar capítulos específicos.'],
-    ['Uso de imunossupressores e biológicos','Atualizar vacinas antes do início quando possível','O momento de aplicação e a resposta variam por medicamento.'],
-    ['Asplenia e disfunção esplênica','Ampliar proteção antipneumocócica, meningocócica e Hib','Esquemas e reforços variam conforme história vacinal.'],
-    ['Deficiências do complemento','Priorizar meningocócicas ACWY e B','Reforços e antibióticos profiláticos podem ser necessários.'],
-    ['Transplante de órgão sólido','Planejamento pré e pós-transplante','Interrupção e reinício dependem de órgão, tempo e imunossupressão.'],
-    ['Transplante de células-tronco hematopoéticas','Revacinação conforme protocolo específico','Pode exigir reconstrução integral da imunização.'],
-    ['Imunoglobulina humana','Avaliar interferência com vacinas vivas e resposta humoral','Intervalos variam segundo dose, indicação e produto; não usar regra única.'],
-    ['HIV','Individualizar segundo CD4, controle virológico e idade','Vacinas vivas dependem de critérios imunológicos.'],
-    ['Pneumocócica VPC20 — lista de comorbidades','Asma moderada/grave; outras pneumopatias crônicas; cardiopatia; diabetes; nefropatia; hepatopatia; asplenia; imunodeficiência; imunossupressão; transplante; câncer; HIV e demais condições da NT MS 52/2026','Abrir esta ficha para consultar as 21 indicações completas, esquemas por idade e diferenças de acesso SUS/RIE × SBIm.']
-  ];
+  var ESPECIAIS_GRUPOS=[
+  [
+    "Erros inatos da imunidade (imunodeficiências primárias) · p. 20–21",
+    [
+      [
+        "Influenza",
+        "Anual a partir dos 6 meses; duas doses na primovacinação de menores de 9 anos, com 4 semanas de intervalo.",
+        "Em imunossupressão grave, SBIm também recomenda alta dose abaixo de 60 anos (off-label), sem dose adicional se usada alta dose. SUS: trivalente."
+      ],
+      [
+        "COVID-19",
+        "Grupos de risco não imunossuprimidos: dose anual; imunocomprometidos: dose semestral após esquema inicial.",
+        "A partir de 6 meses, esquema inicial e volume dependem da idade e produto; veja a seção COVID-19 do Hub e critérios do PNI."
+      ],
+      [
+        "Pneumocócica conjugada VPC20",
+        "Crianças: iniciar aos 2 meses (2, 4, 6 e 12–15 meses); adolescentes/adultos/idosos não vacinados: uma dose.",
+        "Histórico: após VPP23, 1 ano; após VPC13/15, pelo menos 2 meses. Esquema sequencial completo: dose adicional a critério médico. SUS/RIE possui critérios próprios; ver ficha abaixo."
+      ],
+      [
+        "Haemophilus influenzae b (Hib)",
+        "Não vacinados maiores de 1 ano, adolescentes e adultos: 2 doses, intervalo de 2 meses.",
+        "Na infância, considerar esquema por idade e doses prévias; acesso na RIE conforme indicação."
+      ],
+      [
+        "Meningocócica ACWY",
+        "Não vacinados maiores de 1 ano: 2 doses, intervalo de 2 meses; reforço a cada 5 anos.",
+        "Lactentes: esquema por idade e produto. Preferir ACWY à MenC. Acesso público conforme RIE."
+      ],
+      [
+        "Meningocócica B",
+        "Adultos: Bexsero, 2 doses com intervalo mínimo de 1 mês (licenciada até 50 anos).",
+        "Crianças/adolescentes: esquema por idade e produto. Não disponível de rotina no SUS."
+      ],
+      [
+        "Hepatite A",
+        "Suscetíveis: 2 doses, 0 e 6 meses (a partir de 12 meses).",
+        "Acesso RIE depende da condição; rotina infantil SUS tem esquema próprio."
+      ],
+      [
+        "Hepatite B",
+        "4 doses: 0, 1, 2 e 6 meses, com o dobro da dose para a faixa etária.",
+        "Anti-HBs 30–60 dias após série; se inferior a 10 mUI/mL, repetir a série uma vez. RIE conforme indicação."
+      ],
+      [
+        "HPV",
+        "Imunossuprimidos a partir de 9 anos: 3 doses (HPV9: 0, 2 e 6 meses).",
+        "SBIm prefere HPV9; acima de 45 anos, recomendação off-label na imunossupressão. SUS: HPV4, 9–45 anos nos grupos especiais elegíveis, esquema 0, 2 e 6 meses."
+      ],
+      [
+        "Poliomielite inativada (VIP)",
+        "Completar esquema por idade; na infância, doses aos 2, 4 e 6 meses e reforços.",
+        "Utilizar vacina inativada; considerar combinações acelulares e critérios do PNI."
+      ],
+      [
+        "Herpes-zóster recombinante (VZR)",
+        "A partir de 18 anos: 2 doses, 0 e 2 meses.",
+        "Em imunossupressão, planejar antes do tratamento; intervalo mínimo de 1 mês quando necessário nos grupos em que a SBIm permite. Não oferecida de rotina pelo SUS."
+      ],
+      [
+        "VSR",
+        "A partir de 18 anos, na imunodeficiência moderada/grave: 1 dose IM.",
+        "Considerar risco clínico e indicação licenciada do produto. Sem reforço estabelecido; não disponível de rotina para esta indicação no SUS."
+      ],
+      [
+        "Vacinas vivas (BCG, rotavírus, febre amarela, tríplice viral, varicela e dengue)",
+        "Contraindicadas na imunossupressão grave; avaliar especificamente na moderada.",
+        "Não aplicar automaticamente em erros inatos da imunidade; considerar defeito celular, combinado, imunidade humoral e reposição de Ig. Vacinar conviventes suscetíveis."
+      ]
+    ],
+    22
+  ],
+  [
+    "Uso de imunossupressores e biológicos · p. 26–27",
+    [
+      [
+        "Influenza",
+        "Anual a partir dos 6 meses; duas doses na primovacinação de menores de 9 anos, com 4 semanas de intervalo.",
+        "Em imunossupressão grave, SBIm também recomenda alta dose abaixo de 60 anos (off-label), sem dose adicional se usada alta dose. SUS: trivalente."
+      ],
+      [
+        "COVID-19",
+        "Grupos de risco não imunossuprimidos: dose anual; imunocomprometidos: dose semestral após esquema inicial.",
+        "A partir de 6 meses, esquema inicial e volume dependem da idade e produto; veja a seção COVID-19 do Hub e critérios do PNI."
+      ],
+      [
+        "Pneumocócica conjugada VPC20",
+        "Crianças: iniciar aos 2 meses (2, 4, 6 e 12–15 meses); adolescentes/adultos/idosos não vacinados: uma dose.",
+        "Histórico: após VPP23, 1 ano; após VPC13/15, pelo menos 2 meses. Esquema sequencial completo: dose adicional a critério médico. SUS/RIE possui critérios próprios; ver ficha abaixo."
+      ],
+      [
+        "Herpes-zóster recombinante (VZR)",
+        "A partir de 18 anos: 2 doses, 0 e 2 meses.",
+        "Em imunossupressão, planejar antes do tratamento; intervalo mínimo de 1 mês quando necessário nos grupos em que a SBIm permite. Não oferecida de rotina pelo SUS."
+      ],
+      [
+        "Meningocócica ACWY",
+        "Adultos nunca vacinados: 1 dose se imunocompetentes; imunossuprimidos: 2 doses com 2 meses de intervalo e reforço a cada 5 anos enquanto persistir imunossupressão.",
+        "Crianças e adolescentes: esquema por idade. RIE: produto e critérios conforme condição."
+      ],
+      [
+        "Meningocócica B",
+        "Adultos: Bexsero, 2 doses com intervalo mínimo de 1 mês (licenciada até 50 anos).",
+        "Crianças/adolescentes: esquema por idade e produto. Não disponível de rotina no SUS."
+      ],
+      [
+        "Hepatite A",
+        "Suscetíveis: 2 doses, 0 e 6 meses (a partir de 12 meses).",
+        "Acesso RIE depende da condição; rotina infantil SUS tem esquema próprio."
+      ],
+      [
+        "Hepatite B",
+        "4 doses: 0, 1, 2 e 6 meses, com o dobro da dose para a faixa etária.",
+        "Anti-HBs 30–60 dias após série; se inferior a 10 mUI/mL, repetir a série uma vez. RIE conforme indicação."
+      ],
+      [
+        "HPV",
+        "Imunossuprimidos a partir de 9 anos: 3 doses (HPV9: 0, 2 e 6 meses).",
+        "SBIm prefere HPV9; acima de 45 anos, recomendação off-label na imunossupressão. SUS: HPV4, 9–45 anos nos grupos especiais elegíveis, esquema 0, 2 e 6 meses."
+      ],
+      [
+        "Haemophilus influenzae b (Hib)",
+        "Não vacinados maiores de 1 ano, adolescentes e adultos: 2 doses, intervalo de 2 meses.",
+        "Na infância, considerar esquema por idade e doses prévias; acesso na RIE conforme indicação."
+      ],
+      [
+        "VSR",
+        "A partir de 18 anos, na imunodeficiência moderada/grave: 1 dose IM.",
+        "Considerar risco clínico e indicação licenciada do produto. Sem reforço estabelecido; não disponível de rotina para esta indicação no SUS."
+      ],
+      [
+        "Vacinas vivas (BCG, rotavírus, febre amarela, tríplice viral, varicela e dengue)",
+        "Contraindicadas na imunossupressão grave; avaliar especificamente na moderada.",
+        "Não aplicar automaticamente em erros inatos da imunidade; considerar defeito celular, combinado, imunidade humoral e reposição de Ig. Vacinar conviventes suscetíveis."
+      ],
+      [
+        "Momento da vacinação",
+        "Planejar antes do início da imunossupressão; vacinas inativadas podem ser usadas durante o tratamento, com menor resposta.",
+        "Não classificar todos os biológicos como imunossupressores. Para anti-CD20, individualizar o momento; para VZR, aplicar pelo menos 4 semanas antes da próxima dose, quando possível. Inibidores do complemento: ver grupo específico."
+      ]
+    ],
+    28
+  ],
+  [
+    "Asplenia anatômica ou funcional, hemoglobinopatias e disfunção esplênica · p. 14–15",
+    [
+      [
+        "Influenza",
+        "Anual a partir dos 6 meses; duas doses na primovacinação de menores de 9 anos, com 4 semanas de intervalo.",
+        "SUS: formulação trivalente. SBIm: preferência pela alta dose a partir de 60 anos; considerar segunda dose em adultos de risco após 3 meses em situação epidemiológica que justifique."
+      ],
+      [
+        "COVID-19",
+        "Grupos de risco não imunossuprimidos: dose anual; imunocomprometidos: dose semestral após esquema inicial.",
+        "A partir de 6 meses, esquema inicial e volume dependem da idade e produto; veja a seção COVID-19 do Hub e critérios do PNI."
+      ],
+      [
+        "Pneumocócica conjugada VPC20",
+        "Crianças: iniciar aos 2 meses (2, 4, 6 e 12–15 meses); adolescentes/adultos/idosos não vacinados: uma dose.",
+        "Histórico: após VPP23, 1 ano; após VPC13/15, pelo menos 2 meses. Esquema sequencial completo: dose adicional a critério médico. SUS/RIE possui critérios próprios; ver ficha abaixo."
+      ],
+      [
+        "Haemophilus influenzae b (Hib)",
+        "Não vacinados maiores de 1 ano, adolescentes e adultos: 2 doses, intervalo de 2 meses.",
+        "Na infância, considerar esquema por idade e doses prévias; acesso na RIE conforme indicação."
+      ],
+      [
+        "Meningocócica ACWY",
+        "Não vacinados maiores de 1 ano: 2 doses, intervalo de 2 meses; reforço a cada 5 anos.",
+        "Lactentes: esquema por idade e produto. Preferir ACWY à MenC. Acesso público conforme RIE."
+      ],
+      [
+        "Meningocócica B",
+        "Menores de 2 anos: 3 doses com intervalos de 2 meses + reforço 6 meses após D3; a partir de 2 anos até 50 anos: 0, 1–2 e 6 meses.",
+        "Reforço 1 ano após série inicial, depois a cada 3 anos. Não disponível de rotina no SUS."
+      ],
+      [
+        "Hepatite A",
+        "Suscetíveis: 2 doses, 0 e 6 meses (a partir de 12 meses).",
+        "Acesso RIE depende da condição; rotina infantil SUS tem esquema próprio."
+      ],
+      [
+        "VSR",
+        "A partir de 50 anos com a condição de risco: 1 dose IM; entre 18 e 49 anos, a critério médico.",
+        "Arexvy ou Abrysvo conforme indicação licenciada; não há reforço estabelecido. Sem oferta de rotina para esta indicação no SUS."
+      ]
+    ],
+    16
+  ],
+  [
+    "Deficiências do complemento e inibidores do complemento · p. 20 e 26",
+    [
+      [
+        "Meningocócica ACWY",
+        "Não vacinados maiores de 1 ano: 2 doses, intervalo de 2 meses; reforço a cada 5 anos.",
+        "Lactentes: esquema por idade e produto. Preferir ACWY à MenC. Acesso público conforme RIE."
+      ],
+      [
+        "Meningocócica B — deficiência do complemento",
+        "Esquema por idade; em adultos, 2 doses de Bexsero com intervalo mínimo de 1 mês.",
+        "Reforço 1 ano após série básica e depois a cada 3 anos."
+      ],
+      [
+        "Meningocócica ACWY — inibidores do complemento",
+        "2 doses, idealmente concluir ao menos 2 semanas antes do tratamento; SBIm: reforços a cada 3 anos durante o uso.",
+        "A RIE tem periodicidade própria (5 anos). Não atrasar tratamento urgente quando o risco da demora superar o risco infeccioso."
+      ],
+      [
+        "Meningocócica B — inibidores do complemento",
+        "Menores de 2 anos: 3 doses com intervalos de 2 meses + reforço 6 meses após D3; a partir de 2 anos até 50 anos: 0, 1–2 e 6 meses.",
+        "Idealmente completar antes do tratamento; reforço após 1 ano e depois a cada 3 anos. Vacinação não elimina risco de doença meningocócica; avaliar profilaxia e orientação de urgência."
+      ]
+    ],
+    28
+  ],
+  [
+    "Cardiopatias e pneumopatias crônicas (inclui asma moderada/grave) · p. 8–9",
+    [
+      [
+        "Influenza",
+        "Anual a partir dos 6 meses; duas doses na primovacinação de menores de 9 anos, com 4 semanas de intervalo.",
+        "SUS: formulação trivalente. SBIm: preferência pela alta dose a partir de 60 anos; considerar segunda dose em adultos de risco após 3 meses em situação epidemiológica que justifique."
+      ],
+      [
+        "COVID-19",
+        "Grupos de risco não imunossuprimidos: dose anual; imunocomprometidos: dose semestral após esquema inicial.",
+        "A partir de 6 meses, esquema inicial e volume dependem da idade e produto; veja a seção COVID-19 do Hub e critérios do PNI."
+      ],
+      [
+        "Pneumocócica conjugada VPC20",
+        "Crianças: iniciar aos 2 meses (2, 4, 6 e 12–15 meses); adolescentes/adultos/idosos não vacinados: uma dose.",
+        "Histórico: após VPP23, 1 ano; após VPC13/15, pelo menos 2 meses. Esquema sequencial completo: dose adicional a critério médico. SUS/RIE possui critérios próprios; ver ficha abaixo."
+      ],
+      [
+        "DTPa / dTpa / dT",
+        "Atualizar conforme idade; adultos com esquema completo: reforço a cada 10 anos.",
+        "Preferir formulação acelular em pacientes com risco de descompensação por febre."
+      ],
+      [
+        "Herpes-zóster recombinante (VZR)",
+        "A partir de 50 anos: 2 doses, 0 e 2 meses; considerar a partir de 18 anos pelo risco aumentado.",
+        "Recomendada mesmo após episódio prévio. Não oferecida de rotina pelo SUS."
+      ],
+      [
+        "VSR",
+        "A partir de 18 anos com doença cardiovascular ou respiratória crônica clinicamente relevante: 1 dose IM.",
+        "Priorizar insuficiência cardíaca, doença coronariana, DPOC e asma moderada/grave. Considerar licença do produto; sem reforço estabelecido."
+      ]
+    ],
+    10
+  ],
+  [
+    "Diabetes · p. 6–7",
+    [
+      [
+        "Influenza",
+        "Anual a partir dos 6 meses; duas doses na primovacinação de menores de 9 anos, com 4 semanas de intervalo.",
+        "SUS: formulação trivalente. SBIm: preferência pela alta dose a partir de 60 anos; considerar segunda dose em adultos de risco após 3 meses em situação epidemiológica que justifique."
+      ],
+      [
+        "COVID-19",
+        "Grupos de risco não imunossuprimidos: dose anual; imunocomprometidos: dose semestral após esquema inicial.",
+        "A partir de 6 meses, esquema inicial e volume dependem da idade e produto; veja a seção COVID-19 do Hub e critérios do PNI."
+      ],
+      [
+        "Pneumocócica conjugada VPC20",
+        "Crianças: iniciar aos 2 meses (2, 4, 6 e 12–15 meses); adolescentes/adultos/idosos não vacinados: uma dose.",
+        "Histórico: após VPP23, 1 ano; após VPC13/15, pelo menos 2 meses. Esquema sequencial completo: dose adicional a critério médico. SUS/RIE possui critérios próprios; ver ficha abaixo."
+      ],
+      [
+        "Hepatite B",
+        "3 doses: 0, 1 e 6 meses; quando indicado, anti-HBs 30–60 dias após a última.",
+        "Solicitar anti-HBs 1–2 meses após a última dose."
+      ],
+      [
+        "Herpes-zóster recombinante (VZR)",
+        "A partir de 50 anos: 2 doses, 0 e 2 meses; considerar a partir de 18 anos pelo risco aumentado.",
+        "Recomendada mesmo após episódio prévio. Não oferecida de rotina pelo SUS."
+      ],
+      [
+        "VSR",
+        "A partir de 50 anos com a condição de risco: 1 dose IM; entre 18 e 49 anos, a critério médico.",
+        "Arexvy ou Abrysvo conforme indicação licenciada; não há reforço estabelecido. Sem oferta de rotina para esta indicação no SUS."
+      ]
+    ],
+    8
+  ],
+  [
+    "Hepatopatias crônicas · p. 10–11",
+    [
+      [
+        "Influenza",
+        "Anual a partir dos 6 meses; duas doses na primovacinação de menores de 9 anos, com 4 semanas de intervalo.",
+        "SUS: formulação trivalente. SBIm: preferência pela alta dose a partir de 60 anos; considerar segunda dose em adultos de risco após 3 meses em situação epidemiológica que justifique."
+      ],
+      [
+        "COVID-19",
+        "Grupos de risco não imunossuprimidos: dose anual; imunocomprometidos: dose semestral após esquema inicial.",
+        "A partir de 6 meses, esquema inicial e volume dependem da idade e produto; veja a seção COVID-19 do Hub e critérios do PNI."
+      ],
+      [
+        "Pneumocócica conjugada VPC20",
+        "Crianças: iniciar aos 2 meses (2, 4, 6 e 12–15 meses); adolescentes/adultos/idosos não vacinados: uma dose.",
+        "Histórico: após VPP23, 1 ano; após VPC13/15, pelo menos 2 meses. Esquema sequencial completo: dose adicional a critério médico. SUS/RIE possui critérios próprios; ver ficha abaixo."
+      ],
+      [
+        "Meningocócica ACWY",
+        "Adultos nunca vacinados: 1 dose; crianças/adolescentes por idade.",
+        "Se houver imunossupressão, avaliar esquema especial."
+      ],
+      [
+        "Meningocócica B",
+        "Adultos até 50 anos com hepatopatia grave e imunocomprometimento; crianças/adolescentes por idade.",
+        "Adultos: Bexsero, 2 doses com intervalo mínimo de 1 mês (licenciada até 50 anos)."
+      ],
+      [
+        "Hepatite A",
+        "Suscetíveis: 2 doses, 0 e 6 meses (a partir de 12 meses).",
+        "Acesso RIE depende da condição; rotina infantil SUS tem esquema próprio."
+      ],
+      [
+        "Hepatite B",
+        "Habitual: 0, 1 e 6 meses; hepatopatia grave com imunocomprometimento, terminal ou transplante hepático: 4 doses dobradas (0, 1, 2 e 6 meses).",
+        "Anti-HBs 30–60 dias após série; se inferior a 10 mUI/mL, repetir a série uma vez. RIE conforme indicação."
+      ],
+      [
+        "VSR",
+        "A partir de 50 anos com a condição de risco: 1 dose IM; entre 18 e 49 anos, a critério médico.",
+        "Arexvy ou Abrysvo conforme indicação licenciada; não há reforço estabelecido. Sem oferta de rotina para esta indicação no SUS."
+      ]
+    ],
+    12
+  ],
+  [
+    "Doença renal crônica · p. 12–13",
+    [
+      [
+        "Influenza",
+        "Anual a partir dos 6 meses; duas doses na primovacinação de menores de 9 anos, com 4 semanas de intervalo.",
+        "SUS: formulação trivalente. SBIm: preferência pela alta dose a partir de 60 anos; considerar segunda dose em adultos de risco após 3 meses em situação epidemiológica que justifique."
+      ],
+      [
+        "COVID-19",
+        "Grupos de risco não imunossuprimidos: dose anual; imunocomprometidos: dose semestral após esquema inicial.",
+        "A partir de 6 meses, esquema inicial e volume dependem da idade e produto; veja a seção COVID-19 do Hub e critérios do PNI."
+      ],
+      [
+        "Pneumocócica conjugada VPC20",
+        "Crianças: iniciar aos 2 meses (2, 4, 6 e 12–15 meses); adolescentes/adultos/idosos não vacinados: uma dose.",
+        "Histórico: após VPP23, 1 ano; após VPC13/15, pelo menos 2 meses. Esquema sequencial completo: dose adicional a critério médico. SUS/RIE possui critérios próprios; ver ficha abaixo."
+      ],
+      [
+        "Hepatite A",
+        "Suscetíveis: 2 doses, 0 e 6 meses (a partir de 12 meses).",
+        "Acesso RIE depende da condição; rotina infantil SUS tem esquema próprio."
+      ],
+      [
+        "Hepatite B",
+        "4 doses: 0, 1, 2 e 6 meses, com o dobro da dose para a faixa etária.",
+        "Anti-HBs 30–60 dias após série; se inferior a 10 mUI/mL, repetir a série uma vez. RIE conforme indicação. Em hemodiálise: anti-HBs anual e reforço se inferior a 10 mUI/mL."
+      ],
+      [
+        "Herpes-zóster recombinante (VZR)",
+        "A partir de 50 anos: 2 doses, 0 e 2 meses; considerar a partir de 18 anos pelo risco aumentado.",
+        "Recomendada mesmo após episódio prévio. Não oferecida de rotina pelo SUS."
+      ],
+      [
+        "Varicela",
+        "Se suscetível e imunocompetente: 2 doses conforme idade.",
+        "RIE: 2 doses separadas por 3 meses, conforme critérios. Contraindicada na imunossupressão grave."
+      ],
+      [
+        "VSR",
+        "A partir de 50 anos com a condição de risco: 1 dose IM; entre 18 e 49 anos, a critério médico.",
+        "Arexvy ou Abrysvo conforme indicação licenciada; não há reforço estabelecido. Sem oferta de rotina para esta indicação no SUS."
+      ]
+    ],
+    14
+  ],
+  [
+    "HIV — crianças e adolescentes · p. 16–17",
+    [
+      [
+        "Influenza",
+        "Anual a partir dos 6 meses; duas doses na primovacinação de menores de 9 anos, com 4 semanas de intervalo.",
+        "SUS: formulação trivalente. SBIm: preferência pela alta dose a partir de 60 anos; considerar segunda dose em adultos de risco após 3 meses em situação epidemiológica que justifique."
+      ],
+      [
+        "COVID-19",
+        "Grupos de risco não imunossuprimidos: dose anual; imunocomprometidos: dose semestral após esquema inicial.",
+        "A partir de 6 meses, esquema inicial e volume dependem da idade e produto; veja a seção COVID-19 do Hub e critérios do PNI."
+      ],
+      [
+        "Pneumocócica conjugada VPC20",
+        "Crianças: iniciar aos 2 meses (2, 4, 6 e 12–15 meses); adolescentes/adultos/idosos não vacinados: uma dose.",
+        "Histórico: após VPP23, 1 ano; após VPC13/15, pelo menos 2 meses. Esquema sequencial completo: dose adicional a critério médico. SUS/RIE possui critérios próprios; ver ficha abaixo."
+      ],
+      [
+        "Haemophilus influenzae b (Hib)",
+        "Não vacinados maiores de 1 ano, adolescentes e adultos: 2 doses, intervalo de 2 meses.",
+        "Na infância, considerar esquema por idade e doses prévias; acesso na RIE conforme indicação."
+      ],
+      [
+        "Hepatite B",
+        "4 doses: 0, 1, 2 e 6 meses, com o dobro da dose para a faixa etária.",
+        "Anti-HBs 30–60 dias após série; se inferior a 10 mUI/mL, repetir a série uma vez. RIE conforme indicação."
+      ],
+      [
+        "Hepatite A",
+        "Suscetíveis: 2 doses, 0 e 6 meses (a partir de 12 meses).",
+        "Acesso RIE depende da condição; rotina infantil SUS tem esquema próprio."
+      ],
+      [
+        "Meningocócica ACWY",
+        "Aos 3 e 5 meses + reforço aos 15 meses; acima de 12 meses nunca vacinados: 2 doses com 8 semanas de intervalo.",
+        "Reforço a cada 5 anos."
+      ],
+      [
+        "Meningocócica B",
+        "Adultos: Bexsero, 2 doses com intervalo mínimo de 1 mês (licenciada até 50 anos).",
+        "Crianças/adolescentes: esquema por idade e produto. Não disponível de rotina no SUS."
+      ],
+      [
+        "HPV",
+        "Imunossuprimidos a partir de 9 anos: 3 doses (HPV9: 0, 2 e 6 meses).",
+        "SBIm prefere HPV9; acima de 45 anos, recomendação off-label na imunossupressão. SUS: HPV4, 9–45 anos nos grupos especiais elegíveis, esquema 0, 2 e 6 meses."
+      ],
+      [
+        "Vacinas vivas (BCG, rotavírus, febre amarela, tríplice viral, varicela e dengue)",
+        "Contraindicadas na imunossupressão grave; avaliar especificamente na moderada.",
+        "Não aplicar automaticamente em erros inatos da imunidade; considerar defeito celular, combinado, imunidade humoral e reposição de Ig. Vacinar conviventes suscetíveis."
+      ]
+    ],
+    18
+  ],
+  [
+    "HIV — adultos e idosos · p. 18–19",
+    [
+      [
+        "Influenza",
+        "Anual a partir dos 6 meses; duas doses na primovacinação de menores de 9 anos, com 4 semanas de intervalo.",
+        "Em imunossupressão grave, SBIm também recomenda alta dose abaixo de 60 anos (off-label), sem dose adicional se usada alta dose. SUS: trivalente."
+      ],
+      [
+        "COVID-19",
+        "Grupos de risco não imunossuprimidos: dose anual; imunocomprometidos: dose semestral após esquema inicial.",
+        "A partir de 6 meses, esquema inicial e volume dependem da idade e produto; veja a seção COVID-19 do Hub e critérios do PNI."
+      ],
+      [
+        "Pneumocócica conjugada VPC20",
+        "Crianças: iniciar aos 2 meses (2, 4, 6 e 12–15 meses); adolescentes/adultos/idosos não vacinados: uma dose.",
+        "Histórico: após VPP23, 1 ano; após VPC13/15, pelo menos 2 meses. Esquema sequencial completo: dose adicional a critério médico. SUS/RIE possui critérios próprios; ver ficha abaixo."
+      ],
+      [
+        "Haemophilus influenzae b (Hib)",
+        "Não vacinados maiores de 1 ano, adolescentes e adultos: 2 doses, intervalo de 2 meses.",
+        "Na infância, considerar esquema por idade e doses prévias; acesso na RIE conforme indicação."
+      ],
+      [
+        "Hepatite B",
+        "4 doses: 0, 1, 2 e 6 meses, com o dobro da dose para a faixa etária.",
+        "Anti-HBs 30–60 dias após série; se inferior a 10 mUI/mL, repetir a série uma vez. RIE conforme indicação."
+      ],
+      [
+        "Hepatite A",
+        "Suscetíveis: 2 doses, 0 e 6 meses (a partir de 12 meses).",
+        "Acesso RIE depende da condição; rotina infantil SUS tem esquema próprio."
+      ],
+      [
+        "HPV",
+        "Imunossuprimidos a partir de 9 anos: 3 doses (HPV9: 0, 2 e 6 meses).",
+        "SBIm prefere HPV9; acima de 45 anos, recomendação off-label na imunossupressão. SUS: HPV4, 9–45 anos nos grupos especiais elegíveis, esquema 0, 2 e 6 meses."
+      ],
+      [
+        "Meningocócica ACWY",
+        "Não vacinados maiores de 1 ano: 2 doses, intervalo de 2 meses; reforço a cada 5 anos.",
+        "Lactentes: esquema por idade e produto. Preferir ACWY à MenC. Acesso público conforme RIE."
+      ],
+      [
+        "Meningocócica B",
+        "Adultos: Bexsero, 2 doses com intervalo mínimo de 1 mês (licenciada até 50 anos).",
+        "Crianças/adolescentes: esquema por idade e produto. Não disponível de rotina no SUS."
+      ],
+      [
+        "Herpes-zóster recombinante (VZR)",
+        "A partir de 18 anos: 2 doses, 0 e 2 meses.",
+        "Em imunossupressão, planejar antes do tratamento; intervalo mínimo de 1 mês quando necessário nos grupos em que a SBIm permite. Não oferecida de rotina pelo SUS."
+      ],
+      [
+        "VSR",
+        "A partir de 18 anos, na imunodeficiência moderada/grave: 1 dose IM.",
+        "Considerar risco clínico e indicação licenciada do produto. Sem reforço estabelecido; não disponível de rotina para esta indicação no SUS."
+      ],
+      [
+        "Vacinas vivas (BCG, rotavírus, febre amarela, tríplice viral, varicela e dengue)",
+        "Contraindicadas na imunossupressão grave; avaliar especificamente na moderada.",
+        "Não aplicar automaticamente em erros inatos da imunidade; considerar defeito celular, combinado, imunidade humoral e reposição de Ig. Vacinar conviventes suscetíveis."
+      ]
+    ],
+    20
+  ],
+  [
+    "Doenças oncológicas em atividade · p. 22–23",
+    [
+      [
+        "Influenza",
+        "Anual a partir dos 6 meses; duas doses na primovacinação de menores de 9 anos, com 4 semanas de intervalo.",
+        "Em imunossupressão grave, SBIm também recomenda alta dose abaixo de 60 anos (off-label), sem dose adicional se usada alta dose. SUS: trivalente."
+      ],
+      [
+        "COVID-19",
+        "Grupos de risco não imunossuprimidos: dose anual; imunocomprometidos: dose semestral após esquema inicial.",
+        "A partir de 6 meses, esquema inicial e volume dependem da idade e produto; veja a seção COVID-19 do Hub e critérios do PNI."
+      ],
+      [
+        "Pneumocócica conjugada VPC20",
+        "Crianças: iniciar aos 2 meses (2, 4, 6 e 12–15 meses); adolescentes/adultos/idosos não vacinados: uma dose.",
+        "Histórico: após VPP23, 1 ano; após VPC13/15, pelo menos 2 meses. Esquema sequencial completo: dose adicional a critério médico. SUS/RIE possui critérios próprios; ver ficha abaixo."
+      ],
+      [
+        "Herpes-zóster recombinante (VZR)",
+        "A partir de 18 anos: 2 doses, 0 e 2 meses.",
+        "Em imunossupressão, planejar antes do tratamento; intervalo mínimo de 1 mês quando necessário nos grupos em que a SBIm permite. Não oferecida de rotina pelo SUS."
+      ],
+      [
+        "Meningocócica ACWY",
+        "Adultos nunca vacinados: 1 dose se imunocompetentes; imunossuprimidos: 2 doses com 2 meses de intervalo e reforço a cada 5 anos enquanto persistir imunossupressão.",
+        "Crianças e adolescentes: esquema por idade. RIE: produto e critérios conforme condição."
+      ],
+      [
+        "Meningocócica B",
+        "Adultos: Bexsero, 2 doses com intervalo mínimo de 1 mês (licenciada até 50 anos).",
+        "Crianças/adolescentes: esquema por idade e produto. Não disponível de rotina no SUS."
+      ],
+      [
+        "Hepatite A",
+        "Suscetíveis: 2 doses, 0 e 6 meses (a partir de 12 meses).",
+        "Acesso RIE depende da condição; rotina infantil SUS tem esquema próprio."
+      ],
+      [
+        "Hepatite B",
+        "4 doses: 0, 1, 2 e 6 meses, com o dobro da dose para a faixa etária.",
+        "Anti-HBs 30–60 dias após série; se inferior a 10 mUI/mL, repetir a série uma vez. RIE conforme indicação."
+      ],
+      [
+        "HPV",
+        "Imunossuprimidos a partir de 9 anos: 3 doses (HPV9: 0, 2 e 6 meses).",
+        "SBIm prefere HPV9; acima de 45 anos, recomendação off-label na imunossupressão. SUS: HPV4, 9–45 anos nos grupos especiais elegíveis, esquema 0, 2 e 6 meses."
+      ],
+      [
+        "Haemophilus influenzae b (Hib)",
+        "Não vacinados maiores de 1 ano, adolescentes e adultos: 2 doses, intervalo de 2 meses.",
+        "Na infância, considerar esquema por idade e doses prévias; acesso na RIE conforme indicação."
+      ],
+      [
+        "VSR",
+        "A partir de 18 anos, na imunodeficiência moderada/grave: 1 dose IM.",
+        "Considerar risco clínico e indicação licenciada do produto. Sem reforço estabelecido; não disponível de rotina para esta indicação no SUS."
+      ],
+      [
+        "Vacinas vivas (BCG, rotavírus, febre amarela, tríplice viral, varicela e dengue)",
+        "Contraindicadas na imunossupressão grave; avaliar especificamente na moderada.",
+        "Não aplicar automaticamente em erros inatos da imunidade; considerar defeito celular, combinado, imunidade humoral e reposição de Ig. Vacinar conviventes suscetíveis."
+      ]
+    ],
+    24
+  ],
+  [
+    "Doenças autoimunes com imunossupressão · p. 24–25",
+    [
+      [
+        "Influenza",
+        "Anual a partir dos 6 meses; duas doses na primovacinação de menores de 9 anos, com 4 semanas de intervalo.",
+        "Em imunossupressão grave, SBIm também recomenda alta dose abaixo de 60 anos (off-label), sem dose adicional se usada alta dose. SUS: trivalente."
+      ],
+      [
+        "COVID-19",
+        "Grupos de risco não imunossuprimidos: dose anual; imunocomprometidos: dose semestral após esquema inicial.",
+        "A partir de 6 meses, esquema inicial e volume dependem da idade e produto; veja a seção COVID-19 do Hub e critérios do PNI."
+      ],
+      [
+        "Pneumocócica conjugada VPC20",
+        "Crianças: iniciar aos 2 meses (2, 4, 6 e 12–15 meses); adolescentes/adultos/idosos não vacinados: uma dose.",
+        "Histórico: após VPP23, 1 ano; após VPC13/15, pelo menos 2 meses. Esquema sequencial completo: dose adicional a critério médico. SUS/RIE possui critérios próprios; ver ficha abaixo."
+      ],
+      [
+        "Meningocócica ACWY",
+        "Adultos nunca vacinados: 1 dose se imunocompetentes; imunossuprimidos: 2 doses com 2 meses de intervalo e reforço a cada 5 anos enquanto persistir imunossupressão.",
+        "Crianças e adolescentes: esquema por idade. RIE: produto e critérios conforme condição."
+      ],
+      [
+        "Meningocócica B",
+        "Adultos: Bexsero, 2 doses com intervalo mínimo de 1 mês (licenciada até 50 anos).",
+        "Crianças/adolescentes: esquema por idade e produto. Não disponível de rotina no SUS."
+      ],
+      [
+        "Poliomielite inativada (VIP)",
+        "Completar esquema por idade; na infância, doses aos 2, 4 e 6 meses e reforços.",
+        "Utilizar vacina inativada; considerar combinações acelulares e critérios do PNI."
+      ],
+      [
+        "Hepatite A",
+        "Suscetíveis: 2 doses, 0 e 6 meses (a partir de 12 meses).",
+        "Acesso RIE depende da condição; rotina infantil SUS tem esquema próprio."
+      ],
+      [
+        "Hepatite B",
+        "Imunocompetente: 3 doses (0, 1, 6 meses); imunossuprimido: 4 doses dobradas (0, 1, 2, 6 meses).",
+        "Anti-HBs 30–60 dias após série; se inferior a 10 mUI/mL, repetir a série uma vez. RIE conforme indicação."
+      ],
+      [
+        "HPV",
+        "Imunossuprimidos a partir de 9 anos: 3 doses (HPV9: 0, 2 e 6 meses).",
+        "SBIm prefere HPV9; acima de 45 anos, recomendação off-label na imunossupressão. SUS: HPV4, 9–45 anos nos grupos especiais elegíveis, esquema 0, 2 e 6 meses."
+      ],
+      [
+        "Herpes-zóster recombinante (VZR)",
+        "A partir de 18 anos: 2 doses, 0 e 2 meses.",
+        "Em imunossupressão, planejar antes do tratamento; intervalo mínimo de 1 mês quando necessário nos grupos em que a SBIm permite. Não oferecida de rotina pelo SUS."
+      ],
+      [
+        "VSR",
+        "A partir de 18 anos, na imunodeficiência moderada/grave: 1 dose IM.",
+        "Considerar risco clínico e indicação licenciada do produto. Sem reforço estabelecido; não disponível de rotina para esta indicação no SUS."
+      ],
+      [
+        "Vacinas vivas (BCG, rotavírus, febre amarela, tríplice viral, varicela e dengue)",
+        "Contraindicadas na imunossupressão grave; avaliar especificamente na moderada.",
+        "Não aplicar automaticamente em erros inatos da imunidade; considerar defeito celular, combinado, imunidade humoral e reposição de Ig. Vacinar conviventes suscetíveis."
+      ]
+    ],
+    26
+  ],
+  [
+    "Transplante de órgão sólido (pré e pós) · p. 28–29",
+    [
+      [
+        "Influenza",
+        "Anual a partir dos 6 meses; duas doses na primovacinação de menores de 9 anos, com 4 semanas de intervalo.",
+        "Em imunossupressão grave, SBIm também recomenda alta dose abaixo de 60 anos (off-label), sem dose adicional se usada alta dose. SUS: trivalente."
+      ],
+      [
+        "COVID-19",
+        "Grupos de risco não imunossuprimidos: dose anual; imunocomprometidos: dose semestral após esquema inicial.",
+        "A partir de 6 meses, esquema inicial e volume dependem da idade e produto; veja a seção COVID-19 do Hub e critérios do PNI."
+      ],
+      [
+        "Pneumocócica conjugada VPC20",
+        "Crianças: iniciar aos 2 meses (2, 4, 6 e 12–15 meses); adolescentes/adultos/idosos não vacinados: uma dose.",
+        "Histórico: após VPP23, 1 ano; após VPC13/15, pelo menos 2 meses. Esquema sequencial completo: dose adicional a critério médico. SUS/RIE possui critérios próprios; ver ficha abaixo."
+      ],
+      [
+        "Herpes-zóster recombinante (VZR)",
+        "A partir de 18 anos: 2 doses, 0 e 2 meses.",
+        "Preferir pré-transplante. Se não realizada antes, SBIm sugere 6–12 meses após o procedimento, com imunossupressão de manutenção baixa."
+      ],
+      [
+        "Haemophilus influenzae b (Hib)",
+        "Não vacinados maiores de 1 ano, adolescentes e adultos: 2 doses, intervalo de 2 meses.",
+        "Na infância, considerar esquema por idade e doses prévias; acesso na RIE conforme indicação."
+      ],
+      [
+        "Meningocócica ACWY",
+        "Adultos nunca vacinados pré-transplante: 1 dose; pós-transplante: 2 doses com intervalo de 2 meses.",
+        "Reforço a cada 5 anos enquanto persistir indicação."
+      ],
+      [
+        "Meningocócica B",
+        "Adultos: Bexsero, 2 doses com intervalo mínimo de 1 mês (licenciada até 50 anos).",
+        "Crianças/adolescentes: esquema por idade e produto. Não disponível de rotina no SUS."
+      ],
+      [
+        "Hepatite A",
+        "Suscetíveis: 2 doses, 0 e 6 meses (a partir de 12 meses).",
+        "Acesso RIE depende da condição; rotina infantil SUS tem esquema próprio."
+      ],
+      [
+        "Hepatite B",
+        "4 doses: 0, 1, 2 e 6 meses, com o dobro da dose para a faixa etária.",
+        "Anti-HBs 30–60 dias após série; se inferior a 10 mUI/mL, repetir a série uma vez. RIE conforme indicação."
+      ],
+      [
+        "HPV",
+        "Imunossuprimidos a partir de 9 anos: 3 doses (HPV9: 0, 2 e 6 meses).",
+        "SBIm prefere HPV9; acima de 45 anos, recomendação off-label na imunossupressão. SUS: HPV4, 9–45 anos nos grupos especiais elegíveis, esquema 0, 2 e 6 meses."
+      ],
+      [
+        "VSR",
+        "A partir de 18 anos, na imunodeficiência moderada/grave: 1 dose IM.",
+        "Considerar risco clínico e indicação licenciada do produto. Sem reforço estabelecido; não disponível de rotina para esta indicação no SUS."
+      ],
+      [
+        "Vacinas vivas (BCG, rotavírus, febre amarela, tríplice viral, varicela e dengue)",
+        "Contraindicadas na imunossupressão grave; avaliar especificamente na moderada.",
+        "Não aplicar automaticamente em erros inatos da imunidade; considerar defeito celular, combinado, imunidade humoral e reposição de Ig. Vacinar conviventes suscetíveis."
+      ],
+      [
+        "Momento da vacinação",
+        "Inativadas: aguardar ao menos 2 meses após o transplante.",
+        "Vacinas vivas antes do transplante se elegíveis; imunossupressão grave contraindica as vacinas vivas."
+      ]
+    ],
+    30
+  ],
+  [
+    "Transplante de células-tronco hematopoéticas (TCTH) · p. 30–36",
+    [
+      [
+        "Influenza",
+        "Início ideal aos 6 meses; mínimo de 3 meses após TCTH.",
+        "Na infância, 2 doses com intervalo de 1 mês; aplicar esquema adulto conforme idade e capítulo específico."
+      ],
+      [
+        "COVID-19",
+        "Reiniciar aos 6 meses após TCTH.",
+        "Esquema PNI para imunocomprometidos, considerando produto e idade."
+      ],
+      [
+        "Pneumocócica VPC20 — pós-TCTH",
+        "SBIm: 3 doses aos 6, 8 e 10 meses pós-TCTH + reforço 6 meses após D3.",
+        "Não acrescentar VPP23 após VPC20. A RIE possui esquemas próprios."
+      ],
+      [
+        "DTPa/dTpa + Hib + VIP + hepatite B",
+        "Reconstruir esquema a partir de 6 meses pós-TCTH; 3 doses aos 6, 8 e 10 meses na faixa de 1 a <7 anos.",
+        "Acima de 7 anos, usar esquema específico por componente e idade (p. 35). Anti-HBs após esquema."
+      ],
+      [
+        "Meningocócica ACWY",
+        "Iniciar aos 6 meses; doses aos 7 e 9 meses no esquema proposto; reforço após 5 anos.",
+        "MenB: doses aos 7 e 9 meses; reforço adicional em crianças de 12–23 meses."
+      ],
+      [
+        "Hepatite A",
+        "Duas doses aos 7 e 13 meses pós-TCTH no calendário de 1 a <7 anos.",
+        "Adaptar por idade e histórico."
+      ],
+      [
+        "HPV",
+        "Revacinar conforme idade e calendário pós-TCTH.",
+        "Esquema de 3 doses."
+      ],
+      [
+        "Herpes-zóster recombinante (VZR)",
+        "Autólogo: entre 2 e 6 meses; alogênico: entre 6 e 12 meses sem DECH.",
+        "A partir de 18 anos, duas doses; individualizar conforme reconstituição imunológica."
+      ],
+      [
+        "Tríplice viral e varicela",
+        "Em geral, somente após 24 meses, sem DECH, sem imunossupressão e com reconstituição imunológica adequada.",
+        "SCR pode ser antecipada após 12 meses em situações específicas. Avaliar imunoglobulina recente e equipe de transplante."
+      ]
+    ],
+    34
+  ],
+  [
+    "Reposição de imunoglobulina humana — orientação complementar",
+    [
+      [
+        "Vacinas não vivas (influenza, COVID-19, VPC20, Hib, meningocócicas, hepatites, HPV, VZR, VSR)",
+        "Avaliar indicação individual conforme diagnóstico de base e idade; reposição não é contraindicação de segurança para vacinas não vivas.",
+        "Resposta pode ser reduzida em deficiência humoral importante. Não presumir eficácia; interpretar sorologias com cautela pela transferência passiva de anticorpos."
+      ],
+      [
+        "Tríplice viral e varicela",
+        "Imunoglobulina pode interferir na resposta; intervalo depende da dose e do produto.",
+        "Em reposição contínua e imunodeficiência significativa, discutir indicação com imunologista. Não aplicar intervalo único."
+      ]
+    ],
+    22
+  ]
+];
   var PNI_CHILD=[
     ['Ao nascer','BCG e hepatite B','Dose inicial preferencialmente na maternidade.'],
     ['2 meses','Pentavalente, VIP, VPC20 e rotavírus','VPC20: dose 1 aos 2 meses; dose 2 aos 4 meses; reforço aos 12 meses (PNI, esquema 2+1). Durante transição, considerar doses prévias de VPC10.'],
@@ -170,7 +931,7 @@
       idoso:[['Rotina dos idosos',IDOSO]],
       gestante:[['Proteção materna e do bebê',GESTANTE]],
       ocupacional:[['Exposição e riscos profissionais',OCUPACIONAL]],
-      especiais:[['Situações que exigem individualização',ESPECIAIS]],
+      especiais:ESPECIAIS_GRUPOS,
       'resumo-infantil':[['Nascimento até 10 anos',INFANTIL],['Adolescência',ADOLESCENTE]],
       'resumo-adulto':[['Adultos',ADULTO],['Idosos',IDOSO],['Gestantes',GESTANTE]],
       unico:[['Infância',INFANTIL],['Adolescência',ADOLESCENTE],['Adultos',ADULTO],['Idosos',IDOSO],['Gestantes',GESTANTE]],
@@ -480,7 +1241,7 @@
       :'Ministério da Saúde • PNI 2026';
     var groups=profiles[fonte][id]||[];
     var h='<div class="vac-nat-hint">Consulte cada ficha para saber quem deve vacinar, idade de início, número de doses, intervalos, contraindicações relevantes e eventuais critérios do SUS. SBIm é uma recomendação clínica; PNI/RIE define elegibilidade pública. Verifique histórico e medicações antes da prescrição.</div>';
-    groups.forEach(function(g){h+=viewGroup(g[0],g[1]);});
+    groups.forEach(function(g){h+=viewGroup(g[0],g[1]);if(fonte==='sbim'&&id==='especiais'&&g[2])h+='<div style="padding:5px 12px 14px;font-size:12px"><a class="vac-nat-source" href="'+esc(doc[5]+'#page='+g[2])+'" target="_blank" rel="noopener noreferrer">SBIm 2026/2027 — capítulo original e critérios RIE/UBS</a></div>';});
     h+=fonte==='pni'
       ?'<div class="vac-nat-hint">O PNI determina a oferta e os critérios na rede pública. Esquemas especiais e mudanças da Instrução Normativa 2026 devem ser conferidos antes da prescrição.</div>'
       :'<div class="vac-nat-hint">SBIm: recomendações clínicas para vacinação, inclusive quando não disponíveis na rotina do SUS. Para recuperação de esquemas, utilize o módulo específico da SBIm.</div>';
