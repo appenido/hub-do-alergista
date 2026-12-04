@@ -4011,8 +4011,10 @@ window._bloquearApp=function(){};
 
         <div class="ig-f-row"><label>Comorbidades / condições (marque as que se aplicam)</label>
           <div class="ig-chips" id="vacComorb">
-            <button type="button" class="ig-chip" data-c="asma">Asma (gravidade não informada / leve)</button>
-            <button type="button" class="ig-chip" data-c="asma_modgrave">Asma moderada/grave</button>
+            <button type="button" class="ig-chip" data-c="asma">Asma leve</button>
+            <button type="button" class="ig-chip" data-c="asma_moderada">Asma moderada persistente</button>
+            <button type="button" class="ig-chip" data-c="asma_grave">Asma grave</button>
+            <button type="button" class="ig-chip" data-c="asma_covid">Asma: corticoide sistêmico recorrente, internação por crise ou CI em dose alta + controlador no último ano (critério PNI COVID-19)</button>
             <button type="button" class="ig-chip" data-c="dpoc">DPOC / pneumopatia crônica</button>
             <button type="button" class="ig-chip" data-c="cardio">Cardiopatia crônica</button>
             <button type="button" class="ig-chip" data-c="dm">Diabetes mellitus</button>
@@ -4031,6 +4033,8 @@ window._bloquearApp=function(){};
             <button type="button" class="ig-chip" data-c="tabagismo">Tabagismo</button>
             <button type="button" class="ig-chip" data-c="prof_saude">Profissional de saúde</button>
             <button type="button" class="ig-chip" data-c="viajante">Viajante internacional</button>
+            <button type="button" class="ig-chip" data-c="lactante">Amamentação</button>
+            <button type="button" class="ig-chip" data-c="covid_prioritario">Outro grupo prioritário COVID-19 (PNI): comorbidade elegível, indígenas, quilombolas, ribeirinhos, deficiência permanente, institucionalizados ou demais grupos previstos</button>
             <button type="button" class="ig-chip" data-c="nenhuma">Nenhuma</button>
           </div></div>
 
@@ -5778,13 +5782,13 @@ function vacComorbSel(){
 
 function vacImunossup(c){return ['imunossup','transplante','onco','hiv','idp'].some(k=>c.includes(k));}
 
-/* Motor clínico revisado 24/11/2026 — SBIm 2026/27, PNI/RIE. */
+/* Motor clínico revisado 04/12/2026 — SBIm 2026/27, PNI/RIE NT 52 e 64/2026; Qdenga NT 4/2026. */
 function vacCalcular(idadeMeses,sexo,situacao,comorb){
  const m=Number(idadeMeses),A=m/12, rec=new Map(), alertas=[], c=new Set((comorb||[]).filter(k=>k!=='nenhuma')), has=k=>c.has(k), any=(...ks)=>ks.some(has);
  if(!Number.isFinite(m)||m<0||m>1560)return {rec:[],alertas:['Idade inválida.']};
  const gest=situacao==='gestante', puer=situacao==='puerpera', pre=situacao==='prematuro', imuno=vacImunossup([...c]), liveBlocked=gest||imuno;
  if((gest||puer)&&(sexo!=='f'||A<10||A>=65)||pre&&m>=24)return {rec:[],alertas:['Situação especial incompatível com os dados informados. Revise idade e situação.']};
- const severeAsthma=has('asma_modgrave'), asthma=has('asma')||severeAsthma, lung=asthma||has('dpoc'), chronic=lung||any('cardio','dm','renal','hepato','obesidade','tabagismo','autoimune'), risk=chronic||imuno||any('asplenia','complemento','fistula'), occ=has('prof_saude');
+ const severeAsthma=any('asma_modgrave','asma_moderada','asma_grave'), asthma=any('asma','asma_covid')||severeAsthma, lung=asthma||has('dpoc'), chronic=lung||any('cardio','dm','renal','hepato','obesidade','tabagismo','autoimune'), risk=chronic||imuno||any('asplenia','complemento','fistula'), occ=has('prof_saude');
  const priority={condicional:0,rotina:1,comorb:3,especial:4};
  function add(id,nome,quando,motivo,tag='rotina',live=false){
   if(live&&liveBlocked){return;}
@@ -5794,7 +5798,7 @@ function vacCalcular(idadeMeses,sexo,situacao,comorb){
   if(priority[tag]>priority[old.tag]){old.tag=tag;old.quando=quando;}
  }
  const pnc='Pneumocócica conjugada 20-valente (VPC20)';
- const pncDose=m<6?'Início aos 2 meses: SBIm 3 doses (2, 4, 6 meses) + reforço aos 12–15 meses; PNI 2, 4 e 12 meses.':m<12?'Se nunca vacinado: 2 doses separadas por 4–8 semanas e reforço aos 12–15 meses.':m<24?'Se nunca vacinado: 2 doses com intervalo de 2 meses.':m<72?'Se nunca vacinado: dose única; condições de alto risco podem exigir esquema adicional.':'Se nunca vacinado: dose única. Histórico de VPC/VPP23 e transplante de células-tronco alteram o esquema; não aplicar VPP23 após VPC20.';
+ const pncDose=(m<=6?'Sem doses anteriores: SBIm/RIE 3 doses (0, 2, 4 meses) + reforço aos 12–15 meses; PNI rotina infantil: 2, 4 e 12 meses.':m<12?'Sem doses anteriores: 2 doses (0 e 2 meses) + reforço aos 12–15 meses.':m<60?'RIE: sem doses anteriores, 2 doses (0 e 2 meses).':'Sem doses anteriores: 1 dose IM de 0,5 mL. RIE: a partir de 5 anos, sem limite superior.')+' RIE, esquema prévio completo com VPC10/13 sem VPP23: 1 VPC20 após ≥8 semanas (crianças menores de 5 anos: regras específicas de transição). Uma VPP23 prévia: 1 VPC20 após ≥1 ano e ≥8 semanas da última conjugada. Duas VPP23: RIE não indica dose adicional; SBIm possui critérios próprios. VPC20 prévia: não administrar VPP23. TCTH/CAR-T: revacinação específica.';
  const pneu=(motivo,tag='comorb')=>{if(m>=2)add('pnc',pnc,pncDose,motivo,tag);};
  const fluDose=A>=60?'1 dose anual, preferir trivalente de alta concentração (HD3V) quando disponível.':A<9?'Anual; primeira vacinação: 2 doses separadas por 4 semanas.':'1 dose anual da formulação da temporada.';
  const flu=(motivo,tag='comorb')=>{if(m>=6)add('flu','Influenza',fluDose,motivo,tag);};
@@ -5810,14 +5814,26 @@ function vacCalcular(idadeMeses,sexo,situacao,comorb){
  if(A>=6&&A<20)add('acwy','Meningocócica ACWY','Atualizar reforço aos 5–6 e aos 11–14 anos conforme histórico.','Rotina SBIm; PNI 11–14 anos.');
  if(A>=11&&A<20)add('menb','Meningocócica B','2 doses de acordo com o produto e histórico.','Rotina SBIm na adolescência.');
  flu('Rotina SBIm','rotina');
- if(m>=6&&(m<60||A>=60||gest||puer||imuno||risk||occ))add('covid','COVID-19',imuno?'Esquema conforme idade e produto; reforços a cada 6 meses enquanto imunocomprometido.':gest?'1 dose a cada gestação.':A>=60?'1 dose a cada 6 meses.':m<60?'Rotina infantil conforme produto (2 ou 3 doses).':'Dose conforme histórico e grupo de risco; grupos prioritários: anual.','PNI: idade, histórico e grupos prioritários',imuno||gest?'especial':m<60||A>=60?'rotina':puer?'especial':'condicional');
+ const covidRisk=any('asma_grave','asma_covid','dm','covid_prioritario')||occ;
+ if(m>=6){
+  if(m<60)add('covid','COVID-19',imuno?'Esquema primário de 3 doses de RNAm conforme apresentação pediátrica; reforço a cada 6 meses.':'Sem esquema prévio: Comirnaty pediátrica, 3 doses (0, 4 semanas, 8 semanas após D2); Spikevax pediátrica, 2 doses (0 e 4 semanas). Completar doses faltantes sem reiniciar.','PNI: rotina dos 6 meses aos 4 anos, 11 meses e 29 dias.',imuno?'especial':'rotina');
+  else if(imuno)add('covid','COVID-19','Se esquema primário incompleto: completar 3 doses de vacina RNAm com intervalos de 4 e 8 semanas; após esquema primário, 1 dose a cada 6 meses.','PNI: imunocomprometimento.','especial');
+  else if(gest)add('covid','COVID-19','1 dose a cada gestação, em qualquer idade gestacional.','PNI: gestação.','especial');
+  else if(A>=60)add('covid','COVID-19','1 dose a cada 6 meses.','PNI: idade ≥60 anos.','rotina');
+  else if(puer)add('covid','COVID-19','1 dose até 45 dias após o parto se não vacinada durante a gestação.','PNI: puerpério.','especial');
+  else if(covidRisk)add('covid','COVID-19','1 dose anual, respeitando pelo menos 6 meses desde a última dose.','PNI: grupo prioritário a partir de 5 anos; asma grave ou critério clínico PNI, diabetes, ocupação ou outro grupo elegível.','comorb');
+  else if(any('dpoc','cardio','renal','hepato','obesidade'))alertas.push('COVID-19: para idade de 5–59 anos, selecione Outro grupo prioritário se houver pneumopatia grave, cardiopatia elegível, DRC nos critérios do PNI, cirrose ou obesidade mórbida (IMC ≥40 kg/m²). Asma leve/moderada isolada não constitui indicação prioritária.');
+ }
  if(m>=9&&A<60)add('fa','Febre amarela',A<5?'9 meses e reforço aos 4 anos.':'Atualizar se suscetível; se primeira dose antes dos 5 anos, reforço conforme PNI.','Área de recomendação/rotina PNI','rotina',true);
  if(A>=60&&!liveBlocked)add('fa','Febre amarela','Avaliar risco epidemiológico e histórico antes de primovacinar.','Idade ≥60 anos','condicional',true);
  if(m>=12&&A<60)add('scr',scr,A<20?'2 doses aos 12 e 15 meses; resgate conforme histórico.':'SBIm: 2 doses separadas por 1 mês se suscetível; PNI: 2 doses até 29 anos e 1 dose dos 30 aos 59 anos.','Rotina SBIm','rotina',true);
  if(A>=60&&!liveBlocked)add('scr',scr,'Avaliar suscetibilidade e exposição; não é rotina universal.','Risco epidemiológico','condicional',true);
  if(m>=12)add('var',varic,A<13?'2 doses conforme idade (SBIm: 12 e 15 meses; PNI: 15 meses e 4 anos).':'2 doses, intervalo de 4–8 semanas se suscetível.','Atualizar apenas suscetíveis','rotina',true);
  if(m>=12&&!gest)add('ha','Hepatite A','2 doses (0 e 6 meses), se suscetível. PNI: dose única infantil aos 15 meses.','Rotina SBIm',A>=60?'condicional':'rotina');
- if(A>=4&&A<=60)add('dengue','Dengue (Qdenga/TAK-003)','2 doses (0 e 3 meses). PNI: elegibilidade e estratégia local próprias.','Faixa licenciada de 4 a 60 anos; avaliar risco epidemiológico.','condicional',true);
+ if(A>=4&&A<=60){
+  if(gest||imuno||has('lactante'))alertas.push('Qdenga: não administrar durante gestação, amamentação ou imunodeficiência/imunossupressão relevante; HIV sem comprometimento imune requer avaliação específica.');
+  else add('dengue','Dengue (Qdenga/TAK-003)','2 doses SC de 0,5 mL (0 e 3 meses), independentemente de dengue prévia. Após dengue, aguardar preferencialmente 6 meses. Não administrar se amamentando, imunossuprimido ou com anafilaxia a dose/componente anterior.',A>=10&&A<15?'SBIm e PNI: 10–14 anos, inclusive 14 anos e 11 meses; estratégia nacional.':'SBIm: 4 a 60 anos; rede privada fora da faixa PNI de 10–14 anos.','rotina',true);
+ }
  if(A>=5)add('dtpa','dTpa / dT',A<20?'Reforço aos 5–6 anos e na adolescência; completar esquema básico conforme histórico.':'Completar 3 doses se esquema básico incompleto; reforço a cada 10 anos, preferir dTpa.','Rotina SBIm');
  if(A>=9&&A<=45&&!gest)add('hpv','HPV nonavalente',A<15&&!imuno?'2 doses (0 e 6 meses).':'3 doses (0, 2, 6 meses).','SBIm; PNI HPV4 em faixas e condições específicas.',A<20?'rotina':'condicional');
  if(A>=50&&!gest){pneu('Rotina SBIm a partir de 50 anos','rotina');add('hz',hz,'2 doses (0 e 2 meses; janela 2–6 meses).','Rotina SBIm ≥50 anos');}
@@ -5840,7 +5856,7 @@ function vacCalcular(idadeMeses,sexo,situacao,comorb){
  if(puer){add('scr',scr,'Completar 2 doses se suscetível.','Pós-parto','especial',true);add('var',varic,'2 doses, 4–8 semanas se suscetível.','Pós-parto','especial',true);add('dtpa','dTpa / dT','Aplicar dTpa se não recebeu na gestação, conforme histórico.','Pós-parto','especial');}
  if(pre){if(m<6)add('nirse','Nirsevimabe (imunização passiva)','SUS: prematuro ≤36s6d e idade <6 meses, conforme temporada; 50 mg se <5 kg ou 100 mg se ≥5 kg.','Prematuridade','especial');alertas.push('Prematuro: idade cronológica; BCG após 2 kg. Hepatite B pode exigir 4 doses se peso <2 kg ou IG <33 semanas.');}
  if(m<24&&any('cardio','dpoc','idp','imunossup'))add('nirse','Nirsevimabe (imunização passiva)','Avaliar critérios específicos do SUS: cardiopatia congênita com repercussão, broncodisplasia ou imunocomprometimento grave; dose conforme peso e temporada.','Condição pediátrica de risco precisa ser confirmada.','condicional');
- if(lung){if(asthma)flu('Asma');if(has('dpoc'))flu('DPOC/pneumopatia crônica');if(severeAsthma||has('dpoc'))pneu(severeAsthma?'Asma moderada/grave — SBIm e RIE':'Pneumopatia crônica — SBIm e RIE');else pneu('Asma: avaliar gravidade; RIE exclui asma intermitente/persistente leve.','condicional');}
+ if(lung){if(asthma)flu('Asma — todas as gravidades');if(has('dpoc')){flu('DPOC/pneumopatia crônica');pneu('Pneumopatia crônica — SBIm e RIE');}if(severeAsthma)pneu('Asma persistente moderada ou grave — RIE, NT 52/2026 e 64/2026');}
  if(any('cardio','dm','hepato','renal')){pneu('Doença crônica de risco — SBIm/RIE');flu('Doença crônica de risco');}
  if(any('obesidade','tabagismo')){flu('Fator de risco respiratório');if(A>=18)pneu('Avaliar risco individual; não pressupõe acesso RIE por obesidade/tabagismo isolados.','condicional');}
  if(has('hepato')){add('ha','Hepatite A','2 doses (0 e 6 meses) se suscetível.','Hepatopatia crônica','comorb');add('hb',hb,'3 doses (0, 1, 6 meses) se suscetível; avaliar sorologia.','Hepatopatia crônica','comorb');}
@@ -5863,7 +5879,7 @@ function vacCalcular(idadeMeses,sexo,situacao,comorb){
  if(has('autoimune')&&!imuno)alertas.push('Doença autoimune isolada não implica imunossupressão; informar terapia e atividade antes de antecipar vacinas ou restringir vacinas vivas.');
  if(occ&&A>=14){
    flu('Profissional de saúde');add('hb',hb,'3 doses (0, 1, 6 meses) se incompleto; anti-HBs 1–2 meses após a última dose quando indicado.','Exposição ocupacional','comorb');
-   if(m>=6)add('covid','COVID-19',imuno?'Reforço a cada 6 meses.':gest?'1 dose a cada gestação.':A>=60?'1 dose a cada 6 meses.':'Dose anual, conforme PNI.','Profissional de saúde',imuno||gest?'especial':'comorb');
+   /* COVID-19 já calculada pelas regras de prioridade, sem sobrescrever o esquema por idade. */
    add('dtpa','dTpa / dT',gest?'1 dose em cada gestação a partir de 20 semanas.':'Completar esquema básico; reforço dTpa a cada 10 anos.','Profissional de saúde',gest?'especial':'comorb');
    add('scr',scr,'2 doses documentadas com intervalo mínimo de 30 dias, se suscetível.','Profissional de saúde','comorb',true);
    add('var',varic,'2 doses (4–8 semanas) se suscetível.','Profissional de saúde','comorb',true);
@@ -5909,14 +5925,14 @@ function vacGerarCalendario(){
   h+=bloco('Calendário de rotina para a idade',r.rec.filter(function(v){return v.tag==='rotina';}),'var(--teal-mid)');
   h+=bloco('Situação especial',r.rec.filter(function(v){return v.tag==='especial';}),'#d69e2e');
   h+=bloco('Indicações por comorbidade ou ocupação',r.rec.filter(function(v){return v.tag==='comorb';}),'var(--navy)');
-  h+=bloco('Considerar individualmente — não é indicação automática',r.rec.filter(function(v){return v.tag==='condicional';}),'#a06b19');
+  h+=bloco('Indicações dependentes de critérios adicionais',r.rec.filter(function(v){return v.tag==='condicional';}),'#a06b19');
 
   if(r.alertas.length){
     h+='<div class="ig-out"><h4>Alertas e contraindicações</h4>';
     r.alertas.forEach(function(a){ h+='<div class="ig-alert" style="background:#fff8e6;border:1px solid #f0d9a0;color:#7a5c00">⚠️ '+a+'</div>'; });
     h+='</div>';
   }
-  h+='<div style="font-size:11px;color:var(--gray-500);line-height:1.5;padding:0 2px 10px">Fonte: Calendários de Vacinação e Guias de Grupos Especiais da Sociedade Brasileira de Imunizações (SBIm). Apoio à decisão — não substitui a avaliação clínica individual.</div>'
+  h+='<div style="font-size:11px;color:var(--gray-500);line-height:1.5;padding:0 2px 10px">Fontes: SBIm 2026/2027; Ministério da Saúde — <a target="_blank" rel="noopener" href="https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/notas-tecnicas/2026/nota-tecnica-no-52-2026-cgici-dpni-svsa-ms.pdf/view">RIE NT 52/2026</a> e <a target="_blank" rel="noopener" href="https://www.gov.br/saude/pt-br/composicao/svsa/pni/notas-tecnicas/2026/nota-tecnica-no-64-2026-dpni-svsa-ms.pdf/view">NT 64/2026</a>; <a target="_blank" rel="noopener" href="https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/guias-e-manuais/2025/guia-rapido-de-vacinacao-contra-a-covid-19/view">COVID-19</a>; <a target="_blank" rel="noopener" href="https://familia.sbim.org.br/vacinas/vacinas-disponiveis/vacina-dengue">Qdenga</a>. Revisão 04/12/2026. Conferir doses já documentadas.</div>'
     +'<div style="display:flex;gap:8px">'
     +'<button class="ig-btn" style="flex:1;margin:0;background:var(--teal-mid)" onclick="vacCopiar()">📋 Copiar</button></div>';
 
