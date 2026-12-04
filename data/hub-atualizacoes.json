@@ -1,8 +1,18 @@
 {
   "version": 1,
   "scope": "clinical-content",
-  "updatedAt": "2026-12-01",
+  "updatedAt": "2026-12-04",
   "items": [
+    {
+      "kind": "content",
+      "id": "0d79c2758492",
+      "date": "2026-12-04",
+      "publishedAt": "2026-12-04T14:50:50.000Z",
+      "type": "Correção",
+      "category": "Imunizações",
+      "section": "imunizacoes",
+      "title": "Corrige critérios objetivos de vacinação na asma, COVID-19, Qdenga e VPC20 (PNI/RIE/SBIm)"
+    },
     {
       "kind": "content",
       "id": "cb7331d8be6b",
