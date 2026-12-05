@@ -1,36 +1,67 @@
-/* Os detalhes nativos mantêm cada orientação dentro do cartão selecionado. */
+/* Imunização anti-CD19/20: grade de medicamentos com ficha aberta logo abaixo da linha tocada. */
 (() => {
   const section = document.getElementById('vac-anti-cd19-20');
   if (!section) return;
-  const rail = section.querySelector('.cd-drugs');
-  const controls = section.querySelector('.cd-scroll-tools');
-  const [previous, next] = controls.querySelectorAll('button');
+  const grid = section.querySelector('.cd-grid');
+  const tiles = [...grid.querySelectorAll('.cd-tile')];
+  let active = null;
 
-  function updateControls() {
-    if (!section.open || !rail.clientWidth) return;
-    const limit = rail.scrollWidth - rail.clientWidth;
-    controls.hidden = limit <= 1;
-    previous.disabled = rail.scrollLeft <= 1;
-    next.disabled = rail.scrollLeft >= limit - 1;
+  function place(tile, detail) {
+    grid.appendChild(detail);
+    const top = tile.offsetTop;
+    const rowEnd = tiles.filter(t => t.offsetTop === top).pop() || tile;
+    rowEnd.after(detail);
   }
 
-  controls.addEventListener('click', event => {
-    const button = event.target.closest('[data-cd-scroll]');
-    if (!button) return;
-    const direction = Number(button.dataset.cdScroll);
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    rail.scrollBy({left: direction * rail.clientWidth * 0.85, behavior: reducedMotion ? 'instant' : 'smooth'});
+  function close() {
+    if (!active) return;
+    active.tile.setAttribute('aria-expanded', 'false');
+    active.detail.hidden = true;
+    grid.appendChild(active.detail);
+    active = null;
+  }
+
+  function open(tile) {
+    const detail = document.getElementById(tile.getAttribute('aria-controls'));
+    if (!detail) return;
+    close();
+    detail.hidden = false;
+    place(tile, detail);
+    tile.setAttribute('aria-expanded', 'true');
+    active = {tile, detail};
+    const rect = detail.getBoundingClientRect();
+    if (rect.top < 70 || rect.top > window.innerHeight * 0.75) {
+      const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      detail.scrollIntoView({block: 'start', behavior: smooth ? 'smooth' : 'auto'});
+    }
+  }
+
+  grid.addEventListener('click', event => {
+    const closer = event.target.closest('.cd-close');
+    if (closer) {
+      const tile = active && active.tile;
+      close();
+      if (tile) tile.focus({preventScroll: true});
+      return;
+    }
+    const tile = event.target.closest('.cd-tile');
+    if (!tile) return;
+    if (active && active.tile === tile) close();
+    else open(tile);
   });
 
-  section.addEventListener('toggle', event => {
-    const card = event.target;
-    if (card.matches('.cd-drug[open]')) {
-      const offset = card.getBoundingClientRect().left - rail.getBoundingClientRect().left;
-      rail.scrollLeft += offset - 1;
+  section.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && active) {
+      const tile = active.tile;
+      close();
+      tile.focus({preventScroll: true});
     }
-    updateControls();
-  }, true);
-  rail.addEventListener('scroll', updateControls, {passive:true});
-  new ResizeObserver(updateControls).observe(rail);
-  updateControls();
+  });
+
+  let lastWidth = grid.clientWidth;
+  new ResizeObserver(() => {
+    if (grid.clientWidth === lastWidth) return;
+    lastWidth = grid.clientWidth;
+    if (active) place(active.tile, active.detail);
+  }).observe(grid);
 })();
