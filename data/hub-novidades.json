@@ -1,7 +1,16 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-16",
+  "updatedAt": "2026-12-05",
   "items": [
+    {
+      "id": "2026-12-05-imunizacoes-078f9aa3718d",
+      "date": "2026-12-05",
+      "category": "Imunizações",
+      "icon": "💉",
+      "title": "Orientação de imunização anti-CD19/20 com os slides originais",
+      "description": "Novo conteúdo disponibilizado na seção Imunizações.",
+      "section": "imunizacoes"
+    },
     {
       "id": "2026-11-16-imunizacoes-00c67c704175",
       "date": "2026-11-16",
@@ -84,6 +93,6 @@
       "section": "antihistaminicos"
     }
   ],
-  "checkedAt": "2026-12-04",
-  "lastScannedCommit": "0f9d50bdf1560ec4b474084496ed1063b44d42a1"
+  "checkedAt": "2026-12-05",
+  "lastScannedCommit": "09d8266e86d19b4b125d1938269a1284976fbd8d"
 }
