@@ -583,9 +583,8 @@ body.hub-content-page #page-imunizacoes .vac-nat-item.hub-route-target > .vac-na
 #vac-anti-cd19-20 figure img {display:block; width:100%; height:auto; border-radius:9px;}
 #vac-anti-cd19-20 figure a > span {display:inline-block; padding:7px 0; font-size:.9rem;}
 #vac-anti-cd19-20 .cd-note {margin:.8em 0; padding:10px 14px; background:#edf6f7; border-inline-start:3px solid #277d88;}
-#vac-anti-cd19-20 .cd-drug,#vac-anti-cd19-20 .cd-refs {margin:8px 0; border:1px solid var(--vac-line); border-radius:10px;}
-#vac-anti-cd19-20 :is(.cd-drug,.cd-refs) > summary {padding:12px 14px; font-weight:750;}
-#vac-anti-cd19-20 .cd-drug summary small {margin-left:1.05rem;}
+#vac-anti-cd19-20 .cd-refs {margin:8px 0; border:1px solid var(--vac-line); border-radius:10px;}
+#vac-anti-cd19-20 .cd-refs > summary {padding:12px 14px; font-weight:750;}
 #vac-anti-cd19-20 .cd-columns {display:grid; gap:14px; padding:0 14px 14px;}
 #vac-anti-cd19-20 .cd-columns section {min-width:0;}
 #vac-anti-cd19-20 h4 {margin:0; padding:9px 12px; border-radius:6px; background:#e3f3ef; color:#145749; font-size:1rem;}
@@ -598,6 +597,59 @@ body.hub-content-page #page-imunizacoes .vac-nat-item.hub-route-target > .vac-na
 #vac-anti-cd19-20 dl {margin:0; padding:0 14px 14px;}
 #vac-anti-cd19-20 dt {font-weight:750; margin-top:12px;}
 #vac-anti-cd19-20 dd {margin:3px 0 0;}
-@media(min-width:740px) {
+@container cd-ficha (min-width:580px) {
   #vac-anti-cd19-20 .cd-columns {grid-template-columns:repeat(2,minmax(0,1fr));}
 }
+
+#vac-anti-cd19-20 .cd-toolbar {display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:10px;}
+#vac-anti-cd19-20 .cd-toolbar h3 {margin:0;}
+#vac-anti-cd19-20 .cd-scroll-tools:not([hidden]) {display:flex; gap:6px;}
+#vac-anti-cd19-20 .cd-scroll-tools button {
+  display:grid; place-content:center; width:42px; height:42px; min-width:42px!important;
+  padding:0!important; border:1px solid var(--vac-line); border-radius:12px;
+  background:#fff; color:var(--vac-accent); font:600 24px/1 system-ui; cursor:pointer;
+}
+#vac-anti-cd19-20 .cd-scroll-tools button:disabled {color:#a0afb5; cursor:default;}
+#vac-anti-cd19-20 .cd-drugs {
+  display:flex; align-items:flex-start; gap:10px; max-width:100%; overflow-x:auto;
+  box-sizing:border-box; padding:4px 1px 10px; scrollbar-color:#7dabb6 #edf3f5; scrollbar-width:thin;
+  overscroll-behavior-x:contain;
+}
+#vac-anti-cd19-20 .cd-drug {
+  --chip-light:#367b91; --chip-dark:#163e55;
+  box-sizing:border-box; flex:1 0 max(188px,calc((100% - 40px)/5)); min-width:0;
+  border:1px solid #d9e6eb; border-radius:17px; background:#fff;
+  box-shadow:0 3px 13px rgba(16,55,78,.065); container:cd-ficha / inline-size;
+}
+#vac-anti-cd19-20 .cd-ocrevus {--chip-light:#7967a3; --chip-dark:#463160;}
+#vac-anti-cd19-20 .cd-kesimpta {--chip-light:#337ca8; --chip-dark:#184879;}
+#vac-anti-cd19-20 .cd-briumvi {--chip-light:#378078; --chip-dark:#1c534d;}
+#vac-anti-cd19-20 .cd-uplizna {--chip-light:#a57a39; --chip-dark:#6c471a;}
+#vac-anti-cd19-20 .cd-drug[open] {flex:0 0 min(100%,44rem); border-color:#24849b; box-shadow:0 4px 13px rgba(16,73,95,.13);}
+#vac-anti-cd19-20 .cd-drug > summary {
+  display:grid; grid-template-columns:55px minmax(0,1fr); align-items:center;
+  gap:10px; min-height:131px; align-content:start; padding:12px;
+  box-sizing:border-box; border-radius:16px; list-style:none; cursor:pointer;
+}
+#vac-anti-cd19-20 .cd-drug > summary::-webkit-details-marker {display:none;}
+#vac-anti-cd19-20 .cd-drug[open] > summary {border-radius:16px 16px 0 0; background:linear-gradient(115deg,#f2fafb,#fff); border-bottom:1px solid var(--vac-line);}
+#vac-anti-cd19-20 .cd-target {
+  display:grid; align-content:center; justify-items:center; flex:0 0 55px; height:51px; box-sizing:border-box;
+  border:1px solid rgba(255,255,255,.42); border-radius:13px; color:#fff; font-size:.69rem;
+  line-height:1.3; font-weight:800; white-space:nowrap!important;
+  background:linear-gradient(150deg,var(--chip-light),var(--chip-dark));
+  box-shadow:inset 0 1px 2px rgba(255,255,255,.4),0 3px 8px rgba(17,48,65,.18);
+}
+#vac-anti-cd19-20 .cd-target::after {content:''; width:20px; height:2px; margin-top:6px; border-radius:2px; background:#c7dce6;}
+#vac-anti-cd19-20 .cd-short {grid-column:1/-1; border-top:1px solid var(--vac-line); padding-top:6px; color:#415f70; font-size:.86rem; line-height:1.35;}
+#vac-anti-cd19-20 .cd-identity {min-width:0; display:grid; gap:3px;}
+#vac-anti-cd19-20 .cd-brand {font-size:1.03rem; line-height:1.3; font-weight:800; color:var(--vac-ink);}
+#vac-anti-cd19-20 .cd-substance {color:var(--vac-muted); font-size:.88rem; line-height:1.4;}
+#vac-anti-cd19-20 .cd-mechanism {margin:14px; padding:12px 14px; background:var(--vac-soft); border-radius:10px;}
+#vac-anti-cd19-20 .cd-mechanism h4 {padding:0; background:none; color:var(--vac-ink);}
+#vac-anti-cd19-20 .cd-mechanism p {margin:6px 0;}
+#vac-anti-cd19-20 .cd-mechanism dl {display:flex; gap:8px 24px; flex-wrap:wrap; margin:10px 0; padding:0;}
+#vac-anti-cd19-20 .cd-mechanism dt {margin:0; font-size:.81rem; color:var(--vac-muted);}
+#vac-anti-cd19-20 .cd-mechanism dd {font-size:.92rem;}
+#vac-anti-cd19-20 .cd-mechanism a {font-size:.86rem;}
+#vac-anti-cd19-20 .cd-slides figure + figure {margin-top:14px;}

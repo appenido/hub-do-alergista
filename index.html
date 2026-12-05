@@ -1739,7 +1739,7 @@ _marcarGuiasPagas();
 #page-guidelines .gc-original{display:none!important}
 </style>
 <link rel="stylesheet" href="/desktop-layout-coerente.css?v=20261118-compact-home-3">
-<link rel="stylesheet" href="/hub-paginas.css?v=20261205-anti-cd19-20">
+<link rel="stylesheet" href="/hub-paginas.css?v=20261205-anti-cd-cards2">
 <link rel="stylesheet" href="/formulas-infantis.css?v=20261125-catalogo1">
 <link rel="stylesheet" href="/home-premium.css?v=20261124-home-sem-cortes2">
 </head>
@@ -3928,199 +3928,255 @@ window._bloquearApp=function(){};
             <span class="cd-chevron" aria-hidden="true"></span>
           </summary>
           <div class="cd-content" data-hub-i18n-skip>
-            <h3>Quando vacinar? O intervalo depende do fármaco e da evidência</h3>
-            <figure><a href="assets/imunizacao-anti-cd19-20/intervalos.webp" target="_blank" rel="noopener"><img src="assets/imunizacao-anti-cd19-20/intervalos.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Quando vacinar? O intervalo depende do fármaco e da evidência"><span>Ampliar tabela de intervalos <span aria-hidden="true">⤢</span></span></a></figure>
+            <div class="cd-toolbar">
+              <h3>Consultar por medicamento</h3>
+              <div class="cd-scroll-tools" hidden>
+                <button type="button" data-cd-scroll="-1" aria-controls="vac-cd-medicamentos" aria-label="Rolar medicamentos para a esquerda"><span aria-hidden="true">‹</span></button>
+                <button type="button" data-cd-scroll="1" aria-controls="vac-cd-medicamentos" aria-label="Rolar medicamentos para a direita"><span aria-hidden="true">›</span></button>
+              </div>
+            </div>
+            <div class="cd-drugs" id="vac-cd-medicamentos" role="region" aria-label="Medicamentos anti-CD19 e anti-CD20">
+              <details class="cd-drug cd-mabthera" name="vac-depletores-b">
+                <summary>
+                  <span class="cd-target">Anti-CD20</span>
+                  <span class="cd-identity"><span class="cd-brand">MabThera®</span><span class="cd-substance">Rituximabe</span></span>
+                  <span class="cd-short">Complemento e citotoxicidade celular</span>
+                </summary>
+                <section class="cd-mechanism">
+                  <h4>Mecanismo de ação</h4>
+                  <p>Anticorpo monoclonal quimérico. Liga-se ao CD20 dos linfócitos B. A depleção pode envolver ativação do complemento, citotoxicidade celular dependente de anticorpos e apoptose.</p>
+                  <dl><div><dt>Ciclo descrito no slide</dt><dd>~6 meses (variável)</dd></div><div><dt>Laboratório</dt><dd>Roche</dd></div></dl>
+                  <a href="https://www.ema.europa.eu/en/documents/product-information/mabthera-epar-product-information_en.pdf" target="_blank" rel="noopener">Fonte do mecanismo · EMA, seção 5.1</a>
+                </section>
+                <div class="cd-columns">
+                  <section>
+                    <h4>Vacinas não vivas <small>resposta pode ser menor</small></h4>
+                    <h5>Antes de iniciar</h5>
+                    <ul>
+                      <li><b>Bula BR¹</b> ≥4 sem</li>
+                      <li><b>Becker 2021</b> ≥2 sem (extrap.)</li>
+                      <li><b>ECTRIMS 2023</b> ≥2 sem</li>
+                      <li><b>Schraad 2025</b> ≥4 sem</li>
+                    </ul>
+                    <h5>Durante o tratamento</h5>
+                    <ul>
+                      <li><b>Bula BR¹</b> concluir ≥4 sem antes do próximo ciclo</li>
+                      <li><b>Becker 2021</b> 3º–5º mês (extrap.)</li>
+                      <li><b>ECTRIMS 2023</b> ≥3 meses após; 4–6 sem antes²</li>
+                      <li><b>Schraad 2025</b> resposta humoral reduzida</li>
+                      <li><b>Smith 2022</b> &gt;6 meses: menor hospitalização por COVID (ORa 0,22)</li>
+                    </ul>
+                  </section>
+                  <section>
+                    <h4>Vacinas vivas atenuadas <small>risco de infecção</small></h4>
+                    <h5>Antes de iniciar</h5>
+                    <ul>
+                      <li><b>Bula BR¹</b> ≥4 sem</li>
+                      <li><b>Becker 2021</b> ≥4 sem (extrap.)</li>
+                      <li><b>ECTRIMS 2023</b> ≥4 sem</li>
+                      <li><b>Schraad 2025</b> ≥4 sem</li>
+                    </ul>
+                    <h5>Durante / após suspensão</h5>
+                    <ul>
+                      <li><b>Bula BR¹</b> evitar durante a terapia e depleção de B</li>
+                      <li><b>Becker 2021</b> extrapola ocrelizumabe³</li>
+                      <li><b>ECTRIMS 2023</b> repleção de B (&gt;12 meses)</li>
+                      <li><b>Schraad 2025</b> até repopulação de B</li>
+                    </ul>
+                  </section>
+                </div>
+              </details>
+              <details class="cd-drug cd-ocrevus" name="vac-depletores-b">
+                <summary>
+                  <span class="cd-target">Anti-CD20</span>
+                  <span class="cd-identity"><span class="cd-brand">Ocrevus®</span><span class="cd-substance">Ocrelizumabe</span></span>
+                  <span class="cd-short">Fagocitose e citotoxicidade</span>
+                </summary>
+                <section class="cd-mechanism">
+                  <h4>Mecanismo de ação</h4>
+                  <p>Anticorpo monoclonal humanizado. A ligação ao CD20 promove depleção de células B por fagocitose e citotoxicidade celular dependentes de anticorpos, ativação do complemento e apoptose.</p>
+                  <dl><div><dt>Ciclo descrito no slide</dt><dd>6 meses</dd></div><div><dt>Laboratório</dt><dd>Roche</dd></div></dl>
+                  <a href="https://www.ema.europa.eu/en/documents/product-information/ocrevus-epar-product-information_en.pdf" target="_blank" rel="noopener">Fonte do mecanismo · EMA, seção 5.1</a>
+                </section>
+                <div class="cd-columns">
+                  <section>
+                    <h4>Vacinas não vivas <small>resposta pode ser menor</small></h4>
+                    <h5>Antes de iniciar</h5>
+                    <ul>
+                      <li><b>Bula BR</b> ≥2 sem*</li>
+                      <li><b>Becker 2021</b> ≥2 sem</li>
+                      <li><b>ECTRIMS 2023</b> ≥2 sem</li>
+                      <li><b>Schraad 2025</b> ≥4 sem</li>
+                    </ul>
+                    <h5>Durante o tratamento</h5>
+                    <ul>
+                      <li><b>Bula BR</b> sem janela definida; resposta pode diminuir</li>
+                      <li><b>Becker 2021</b> 3º–5º mês (opinião de especialistas)</li>
+                      <li><b>ECTRIMS 2023</b> ≥3 meses após; 4–6 sem antes²</li>
+                      <li><b>Schraad 2025</b> resposta humoral reduzida</li>
+                      <li><b>VELOCE 2020</b> 12ª sem: resposta humoral reduzida</li>
+                    </ul>
+                  </section>
+                  <section>
+                    <h4>Vacinas vivas atenuadas <small>risco de infecção</small></h4>
+                    <h5>Antes de iniciar</h5>
+                    <ul>
+                      <li><b>Bula BR</b> ≥4 sem</li>
+                      <li><b>Becker 2021</b> ≥4 sem</li>
+                      <li><b>ECTRIMS 2023</b> ≥6 sem</li>
+                      <li><b>Schraad 2025</b> ≥4 sem</li>
+                    </ul>
+                    <h5>Durante / após suspensão</h5>
+                    <ul>
+                      <li><b>Bula BR</b> evitar até repleção de B</li>
+                      <li><b>Becker 2021</b> cita AAN: até 6 meses³</li>
+                      <li><b>ECTRIMS 2023</b> repleção de B (&gt;18 meses)</li>
+                      <li><b>Schraad 2025</b> até repopulação de B</li>
+                    </ul>
+                  </section>
+                </div>
+              </details>
+              <details class="cd-drug cd-kesimpta" name="vac-depletores-b">
+                <summary>
+                  <span class="cd-target">Anti-CD20</span>
+                  <span class="cd-identity"><span class="cd-brand">Kesimpta®</span><span class="cd-substance">Ofatumumabe</span></span>
+                  <span class="cd-short">Predomínio do complemento</span>
+                </summary>
+                <section class="cd-mechanism">
+                  <h4>Mecanismo de ação</h4>
+                  <p>Anticorpo monoclonal totalmente humano. A ligação ao CD20 induz lise das células B principalmente pela ativação do complemento e, em menor grau, por citotoxicidade celular dependente de anticorpos.</p>
+                  <dl><div><dt>Ciclo descrito no slide</dt><dd>4 semanas</dd></div><div><dt>Laboratório</dt><dd>Novartis</dd></div></dl>
+                  <a href="https://www.ema.europa.eu/en/documents/product-information/kesimpta-epar-product-information_en.pdf" target="_blank" rel="noopener">Fonte do mecanismo · EMA, seção 5.1</a>
+                </section>
+                <div class="cd-columns">
+                  <section>
+                    <h4>Vacinas não vivas <small>resposta pode ser menor</small></h4>
+                    <h5>Antes de iniciar</h5>
+                    <ul>
+                      <li><b>Bula BR</b> ≥2 sem*</li>
+                      <li><b>Becker 2021</b> ≥2 sem (extrap.)</li>
+                      <li><b>ECTRIMS 2023</b> ≥2 sem</li>
+                      <li><b>Schraad 2025</b> ≥4 sem</li>
+                    </ul>
+                    <h5>Durante o tratamento</h5>
+                    <ul>
+                      <li><b>Bula BR</b> sem janela intraciclo definida</li>
+                      <li><b>Becker 2021</b> extrapola Ocrevus; sem janela mensal</li>
+                      <li><b>ECTRIMS 2023</b> não define janela mensal</li>
+                      <li><b>Schraad 2025</b> resposta T relativamente preservada</li>
+                      <li><b>KYRIOS 2022</b> resposta humoral menor; resposta T detectável</li>
+                    </ul>
+                  </section>
+                  <section>
+                    <h4>Vacinas vivas atenuadas <small>risco de infecção</small></h4>
+                    <h5>Antes de iniciar</h5>
+                    <ul>
+                      <li><b>Bula BR</b> ≥4 sem</li>
+                      <li><b>Becker 2021</b> ≥4 sem (extrap.)</li>
+                      <li><b>ECTRIMS 2023</b> ≥4 sem</li>
+                      <li><b>Schraad 2025</b> ≥4 sem</li>
+                    </ul>
+                    <h5>Durante / após suspensão</h5>
+                    <ul>
+                      <li><b>Bula BR</b> evitar até repleção de B</li>
+                      <li><b>Becker 2021</b> extrapola ocrelizumabe³</li>
+                      <li><b>ECTRIMS 2023</b> repleção de B (~40 sem)</li>
+                      <li><b>Schraad 2025</b> até repopulação de B</li>
+                    </ul>
+                  </section>
+                </div>
+              </details>
+              <details class="cd-drug cd-briumvi" name="vac-depletores-b">
+                <summary>
+                  <span class="cd-target">Anti-CD20</span>
+                  <span class="cd-identity"><span class="cd-brand">Briumvi®</span><span class="cd-substance">Ublituximabe</span></span>
+                  <span class="cd-short">Predomínio de citotoxicidade celular</span>
+                </summary>
+                <section class="cd-mechanism">
+                  <h4>Mecanismo de ação</h4>
+                  <p>Anticorpo monoclonal quimérico. A ligação ao CD20 promove lise das células B principalmente por citotoxicidade celular dependente de anticorpos. A citotoxicidade mediada pelo complemento também contribui.</p>
+                  <dl><div><dt>Ciclo descrito no slide</dt><dd>24 semanas</dd></div><div><dt>Bula brasileira</dt><dd>Não verificada no slide.</dd></div></dl>
+                  <a href="https://www.ema.europa.eu/en/documents/product-information/briumvi-epar-product-information_en.pdf" target="_blank" rel="noopener">Fonte do mecanismo · EMA, seção 5.1</a>
+                </section>
+                <div class="cd-columns">
+                  <section>
+                    <h4>Vacinas não vivas <small>resposta pode ser menor</small></h4>
+                    <h5>Antes de iniciar</h5>
+                    <ul>
+                      <li><b>Bula BR</b> não localizada / não confirmada</li>
+                      <li><b>Schraad 2025</b> ≥4 sem (classe)</li>
+                    </ul>
+                    <h5>Durante o tratamento</h5>
+                    <ul>
+                      <li><b>Bula BR</b> não verificada</li>
+                      <li><b>Becker 2021</b> não abordado</li>
+                      <li><b>ECTRIMS 2023</b> sem recomendação específica</li>
+                      <li><b>Schraad 2025</b> sem estudo vacinal específico; janela semestral extrapolada</li>
+                    </ul>
+                  </section>
+                  <section>
+                    <h4>Vacinas vivas atenuadas <small>risco de infecção</small></h4>
+                    <h5>Antes de iniciar</h5>
+                    <ul>
+                      <li><b>Bula BR</b> não verificada</li>
+                      <li><b>Schraad 2025</b> ≥4 sem (classe)</li>
+                    </ul>
+                    <h5>Durante / após suspensão</h5>
+                    <ul>
+                      <li><b>Bula BR</b> não verificada</li>
+                      <li><b>Schraad 2025</b> evitar durante e até repopulação de B (classe)</li>
+                    </ul>
+                  </section>
+                </div>
+              </details>
+              <details class="cd-drug cd-uplizna" name="vac-depletores-b">
+                <summary>
+                  <span class="cd-target">Anti-CD19</span>
+                  <span class="cd-identity"><span class="cd-brand">Uplizna®</span><span class="cd-substance">Inebilizumabe</span></span>
+                  <span class="cd-short">Depleção de células B CD19+</span>
+                </summary>
+                <section class="cd-mechanism">
+                  <h4>Mecanismo de ação</h4>
+                  <p>Anticorpo monoclonal humanizado. Liga-se ao CD19 expresso em células pré-B, linfócitos B maduros, plasmablastos e parte dos plasmócitos. A depleção ocorre por citotoxicidade e fagocitose dependentes de anticorpos.</p>
+                  <dl><div><dt>Ciclo descrito no slide</dt><dd>6 meses</dd></div><div><dt>Laboratório</dt><dd>Amgen</dd></div></dl>
+                  <a href="https://www.ema.europa.eu/en/documents/product-information/uplizna-epar-product-information_en.pdf" target="_blank" rel="noopener">Fonte do mecanismo · EMA, seção 5.1</a>
+                </section>
+                <div class="cd-columns">
+                  <section>
+                    <h4>Vacinas não vivas <small>resposta pode ser menor</small></h4>
+                    <h5>Antes de iniciar</h5>
+                    <ul>
+                      <li><b>Bula BR</b> ≥4 sem</li>
+                      <li><b>Becker 2021</b> ≥2 sem (extrap.)</li>
+                      <li><b>Schraad 2025</b> ≥4 sem</li>
+                    </ul>
+                    <h5>Durante o tratamento</h5>
+                    <ul>
+                      <li><b>Bula BR</b> sem janela específica definida</li>
+                      <li><b>Becker 2021</b> 3º–5º mês (extrap./opinião)</li>
+                      <li><b>ECTRIMS 2023</b> não abordado</li>
+                      <li><b>Schraad 2025</b> dados vacinais insuficientes; sem janela validada</li>
+                    </ul>
+                  </section>
+                  <section>
+                    <h4>Vacinas vivas atenuadas <small>risco de infecção</small></h4>
+                    <h5>Antes de iniciar</h5>
+                    <ul>
+                      <li><b>Bula BR</b> ≥4 sem</li>
+                      <li><b>Becker 2021</b> ≥4 sem (extrap.)</li>
+                      <li><b>Schraad 2025</b> ≥4 sem</li>
+                    </ul>
+                    <h5>Durante / após suspensão</h5>
+                    <ul>
+                      <li><b>Bula BR</b> evitar até repleção de B</li>
+                      <li><b>Becker 2021</b> extrapola ocrelizumabe³</li>
+                      <li><b>Schraad 2025</b> até repopulação de B</li>
+                    </ul>
+                  </section>
+                </div>
+              </details>
+            </div>
             <p class="cd-note">Não vivas: não adiar vacinação necessária apenas pela janela ideal.</p>
-            <h3>Consultar por medicamento</h3>
-            <details class="cd-drug">
-              <summary>Rituximabe <small>MabThera® | anti-CD20 · ~6 meses (variável)</small></summary>
-              <div class="cd-columns">
-                <section>
-                  <h4>Vacinas não vivas <small>resposta pode ser menor</small></h4>
-                  <h5>Antes de iniciar</h5>
-                  <ul>
-                    <li><b>Bula BR¹</b> ≥4 sem</li>
-                    <li><b>Becker 2021</b> ≥2 sem (extrap.)</li>
-                    <li><b>ECTRIMS 2023</b> ≥2 sem</li>
-                    <li><b>Schraad 2025</b> ≥4 sem</li>
-                  </ul>
-                  <h5>Durante o tratamento</h5>
-                  <ul>
-                    <li><b>Bula BR¹</b> concluir ≥4 sem antes do próximo ciclo</li>
-                    <li><b>Becker 2021</b> 3º–5º mês (extrap.)</li>
-                    <li><b>ECTRIMS 2023</b> ≥3 meses após; 4–6 sem antes²</li>
-                    <li><b>Schraad 2025</b> resposta humoral reduzida</li>
-                    <li><b>Smith 2022</b> &gt;6 meses: menor hospitalização por COVID (ORa 0,22)</li>
-                  </ul>
-                </section>
-                <section>
-                  <h4>Vacinas vivas atenuadas <small>risco de infecção</small></h4>
-                  <h5>Antes de iniciar</h5>
-                  <ul>
-                    <li><b>Bula BR¹</b> ≥4 sem</li>
-                    <li><b>Becker 2021</b> ≥4 sem (extrap.)</li>
-                    <li><b>ECTRIMS 2023</b> ≥4 sem</li>
-                    <li><b>Schraad 2025</b> ≥4 sem</li>
-                  </ul>
-                  <h5>Durante / após suspensão</h5>
-                  <ul>
-                    <li><b>Bula BR¹</b> evitar durante a terapia e depleção de B</li>
-                    <li><b>Becker 2021</b> extrapola ocrelizumabe³</li>
-                    <li><b>ECTRIMS 2023</b> repleção de B (&gt;12 meses)</li>
-                    <li><b>Schraad 2025</b> até repopulação de B</li>
-                  </ul>
-                </section>
-              </div>
-            </details>
-            <details class="cd-drug">
-              <summary>Ocrelizumabe <small>Ocrevus® | anti-CD20 · 6 meses</small></summary>
-              <div class="cd-columns">
-                <section>
-                  <h4>Vacinas não vivas <small>resposta pode ser menor</small></h4>
-                  <h5>Antes de iniciar</h5>
-                  <ul>
-                    <li><b>Bula BR</b> ≥2 sem*</li>
-                    <li><b>Becker 2021</b> ≥2 sem</li>
-                    <li><b>ECTRIMS 2023</b> ≥2 sem</li>
-                    <li><b>Schraad 2025</b> ≥4 sem</li>
-                  </ul>
-                  <h5>Durante o tratamento</h5>
-                  <ul>
-                    <li><b>Bula BR</b> sem janela definida; resposta pode diminuir</li>
-                    <li><b>Becker 2021</b> 3º–5º mês (opinião de especialistas)</li>
-                    <li><b>ECTRIMS 2023</b> ≥3 meses após; 4–6 sem antes²</li>
-                    <li><b>Schraad 2025</b> resposta humoral reduzida</li>
-                    <li><b>VELOCE 2020</b> 12ª sem: resposta humoral reduzida</li>
-                  </ul>
-                </section>
-                <section>
-                  <h4>Vacinas vivas atenuadas <small>risco de infecção</small></h4>
-                  <h5>Antes de iniciar</h5>
-                  <ul>
-                    <li><b>Bula BR</b> ≥4 sem</li>
-                    <li><b>Becker 2021</b> ≥4 sem</li>
-                    <li><b>ECTRIMS 2023</b> ≥6 sem</li>
-                    <li><b>Schraad 2025</b> ≥4 sem</li>
-                  </ul>
-                  <h5>Durante / após suspensão</h5>
-                  <ul>
-                    <li><b>Bula BR</b> evitar até repleção de B</li>
-                    <li><b>Becker 2021</b> cita AAN: até 6 meses³</li>
-                    <li><b>ECTRIMS 2023</b> repleção de B (&gt;18 meses)</li>
-                    <li><b>Schraad 2025</b> até repopulação de B</li>
-                  </ul>
-                </section>
-              </div>
-            </details>
-            <details class="cd-drug">
-              <summary>Ofatumumabe <small>Kesimpta® | anti-CD20 · 4 semanas</small></summary>
-              <div class="cd-columns">
-                <section>
-                  <h4>Vacinas não vivas <small>resposta pode ser menor</small></h4>
-                  <h5>Antes de iniciar</h5>
-                  <ul>
-                    <li><b>Bula BR</b> ≥2 sem*</li>
-                    <li><b>Becker 2021</b> ≥2 sem (extrap.)</li>
-                    <li><b>ECTRIMS 2023</b> ≥2 sem</li>
-                    <li><b>Schraad 2025</b> ≥4 sem</li>
-                  </ul>
-                  <h5>Durante o tratamento</h5>
-                  <ul>
-                    <li><b>Bula BR</b> sem janela intraciclo definida</li>
-                    <li><b>Becker 2021</b> extrapola Ocrevus; sem janela mensal</li>
-                    <li><b>ECTRIMS 2023</b> não define janela mensal</li>
-                    <li><b>Schraad 2025</b> resposta T relativamente preservada</li>
-                    <li><b>KYRIOS 2022</b> resposta humoral menor; resposta T detectável</li>
-                  </ul>
-                </section>
-                <section>
-                  <h4>Vacinas vivas atenuadas <small>risco de infecção</small></h4>
-                  <h5>Antes de iniciar</h5>
-                  <ul>
-                    <li><b>Bula BR</b> ≥4 sem</li>
-                    <li><b>Becker 2021</b> ≥4 sem (extrap.)</li>
-                    <li><b>ECTRIMS 2023</b> ≥4 sem</li>
-                    <li><b>Schraad 2025</b> ≥4 sem</li>
-                  </ul>
-                  <h5>Durante / após suspensão</h5>
-                  <ul>
-                    <li><b>Bula BR</b> evitar até repleção de B</li>
-                    <li><b>Becker 2021</b> extrapola ocrelizumabe³</li>
-                    <li><b>ECTRIMS 2023</b> repleção de B (~40 sem)</li>
-                    <li><b>Schraad 2025</b> até repopulação de B</li>
-                  </ul>
-                </section>
-              </div>
-            </details>
-            <details class="cd-drug">
-              <summary>Ublituximabe <small>Briumvi® | anti-CD20 · 24 semanas</small></summary>
-              <div class="cd-columns">
-                <section>
-                  <h4>Vacinas não vivas <small>resposta pode ser menor</small></h4>
-                  <h5>Antes de iniciar</h5>
-                  <ul>
-                    <li><b>Bula BR</b> não localizada / não confirmada</li>
-                    <li><b>Schraad 2025</b> ≥4 sem (classe)</li>
-                  </ul>
-                  <h5>Durante o tratamento</h5>
-                  <ul>
-                    <li><b>Bula BR</b> não verificada</li>
-                    <li><b>Becker 2021</b> não abordado</li>
-                    <li><b>ECTRIMS 2023</b> sem recomendação específica</li>
-                    <li><b>Schraad 2025</b> sem estudo vacinal específico; janela semestral extrapolada</li>
-                  </ul>
-                </section>
-                <section>
-                  <h4>Vacinas vivas atenuadas <small>risco de infecção</small></h4>
-                  <h5>Antes de iniciar</h5>
-                  <ul>
-                    <li><b>Bula BR</b> não verificada</li>
-                    <li><b>Schraad 2025</b> ≥4 sem (classe)</li>
-                  </ul>
-                  <h5>Durante / após suspensão</h5>
-                  <ul>
-                    <li><b>Bula BR</b> não verificada</li>
-                    <li><b>Schraad 2025</b> evitar durante e até repopulação de B (classe)</li>
-                  </ul>
-                </section>
-              </div>
-            </details>
-            <details class="cd-drug">
-              <summary>Inebilizumabe <small>Uplizna® | anti-CD19 · 6 meses</small></summary>
-              <div class="cd-columns">
-                <section>
-                  <h4>Vacinas não vivas <small>resposta pode ser menor</small></h4>
-                  <h5>Antes de iniciar</h5>
-                  <ul>
-                    <li><b>Bula BR</b> ≥4 sem</li>
-                    <li><b>Becker 2021</b> ≥2 sem (extrap.)</li>
-                    <li><b>Schraad 2025</b> ≥4 sem</li>
-                  </ul>
-                  <h5>Durante o tratamento</h5>
-                  <ul>
-                    <li><b>Bula BR</b> sem janela específica definida</li>
-                    <li><b>Becker 2021</b> 3º–5º mês (extrap./opinião)</li>
-                    <li><b>ECTRIMS 2023</b> não abordado</li>
-                    <li><b>Schraad 2025</b> dados vacinais insuficientes; sem janela validada</li>
-                  </ul>
-                </section>
-                <section>
-                  <h4>Vacinas vivas atenuadas <small>risco de infecção</small></h4>
-                  <h5>Antes de iniciar</h5>
-                  <ul>
-                    <li><b>Bula BR</b> ≥4 sem</li>
-                    <li><b>Becker 2021</b> ≥4 sem (extrap.)</li>
-                    <li><b>Schraad 2025</b> ≥4 sem</li>
-                  </ul>
-                  <h5>Durante / após suspensão</h5>
-                  <ul>
-                    <li><b>Bula BR</b> evitar até repleção de B</li>
-                    <li><b>Becker 2021</b> extrapola ocrelizumabe³</li>
-                    <li><b>Schraad 2025</b> até repopulação de B</li>
-                  </ul>
-                </section>
-              </div>
-            </details>
             <ul class="cd-footnotes">
               <li>* Sempre que possível.</li>
               <li>¹ MabThera: seção de doenças autoimunes.</li>
@@ -4128,7 +4184,6 @@ window._bloquearApp=function(){};
               <li>³ AAN citada em Becker: 6 meses não garantem recuperação imunológica.</li>
             </ul>
             <h3>Fontes utilizadas e limites de interpretação</h3>
-            <figure><a href="assets/imunizacao-anti-cd19-20/referencias.webp" target="_blank" rel="noopener"><img src="assets/imunizacao-anti-cd19-20/referencias.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Fontes utilizadas e limites de interpretação"><span>Ampliar referências <span aria-hidden="true">⤢</span></span></a></figure>
             <details class="cd-refs">
               <summary>Ler referências e limites de interpretação</summary>
               <dl>
@@ -4149,6 +4204,11 @@ window._bloquearApp=function(){};
               </dl>
             </details>
             <p class="cd-note">A ausência de estudo direto não comprova contraindicação nem valida uma janela. Vacinas vivas exigem avaliação de recuperação imunológica.</p>
+            <section class="cd-slides" aria-label="Slides originais">
+              <h3>Slides originais</h3>
+              <figure><a href="assets/imunizacao-anti-cd19-20/intervalos.webp" target="_blank" rel="noopener"><img src="assets/imunizacao-anti-cd19-20/intervalos.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Quando vacinar? O intervalo depende do fármaco e da evidência"><span>Ampliar tabela de intervalos <span aria-hidden="true">⤢</span></span></a></figure>
+              <figure><a href="assets/imunizacao-anti-cd19-20/referencias.webp" target="_blank" rel="noopener"><img src="assets/imunizacao-anti-cd19-20/referencias.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Fontes utilizadas e limites de interpretação"><span>Ampliar referências <span aria-hidden="true">⤢</span></span></a></figure>
+            </section>
           </div>
         </details>
         <button type="button" onclick="vacShowSub('novo')" class="vac-vaccine-finder" aria-label="Saiba aqui quais vacinas seu paciente deve tomar" style="width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:9px;margin-top:12px;padding:22px 18px;border:2px solid #2d8fa8;border-radius:18px;background:linear-gradient(135deg,#e8f7f9 0%,#fff 72%);box-shadow:0 6px 22px rgba(31,105,128,.12);color:#0d1f2d;cursor:pointer;font-family:Manrope,sans-serif">
@@ -11352,6 +11412,7 @@ function chatToggle(){
 <link rel="stylesheet" href="/fisiopatologia.css?v=20261126-fisiopatologia1">
 <script src="/fisiopatologia.js?v=20261130-ige2" defer></script>
 <script src="/hub-paginas.js?v=20261205-anti-cd19-20" defer></script>
+<script src="/imunizacao-anti-cd.js?v=20261205-cards1" defer></script>
 <script src="/buscas-antiautofill.js?v=20261123-buscas1" defer></script>
 <script src="/formulas-infantis-portfolio.js?v=20261125-portfolio1" defer></script>
 <script src="/formulas-infantis.js?v=20261125-completo1" defer></script>
