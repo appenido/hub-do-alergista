@@ -1,13 +1,21 @@
 {
- "ultimaTentativa": "2026-12-05T19:01:39.842Z",
- "atualizadoEm": "2026-12-05T19:01:39.842Z",
+ "ultimaTentativa": "2026-12-06T18:59:49.333Z",
+ "atualizadoEm": "2026-12-06T18:59:49.333Z",
  "status": "ok",
  "totalCandidatos": 60,
- "totalVerificados": 2,
- "totalPendentes": 15,
- "totalExcluidos": 43,
+ "totalVerificados": 4,
+ "totalPendentes": 8,
+ "totalExcluidos": 48,
  "falhasFonte": [],
  "itens": [
+  {
+   "status": "verificado",
+   "titulo": "Gripe, alergia ou dengue? Como diferenciar os sintomas no verão",
+   "fonte": "VEJA SÃO PAULO",
+   "data": "2026-12-06T11:00:16.000Z",
+   "url": "https://vejasp.abril.com.br/saude/gripe-alergia-ou-dengue-como-diferenciar-os-sintomas-no-verao/",
+   "verificado": true
+  },
   {
    "status": "verificado",
    "titulo": "Excesso de histamina em alimentos pode provocar sintomas semelhantes aos de uma alergia",
@@ -87,14 +95,6 @@
    "data": "2026-11-27T00:50:38.000Z",
    "url": "https://www.cnnbrasil.com.br/nacional/sudeste/sp/infestacao-de-mariposas-e-suspeita-de-causar-alergia-em-cidade-de-sp/",
    "verificado": true
-  },
-  {
-   "status": "verificado",
-   "titulo": "Lábios inchados surpreendem Ana Castela, que reage com comparação inusitada: “Parece preenchimento”",
-   "fonte": "InMagazine",
-   "data": "2026-11-26T23:43:59.000Z",
-   "url": "https://inmagazine.ig.com.br/celebridades/ana-castela-labio-inchado-alergia",
-   "verificado": true
   }
  ],
  "pendentes": [
@@ -107,52 +107,10 @@
   },
   {
    "status": "pendente",
-   "titulo": "Campanha cobra medicamentos para dermatite atópica no SUS",
-   "fonte": "Senado Federal",
-   "linkGoogle": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOTkppb0xBb2FUblFwRVhIUVNYaTlpWk9SUl9DUW0teW8tY2kwTjJnMUlvV3NSMVJqS1p1d1d6TTRyRl92RldaZnBUaDQyeFF1ZmFDaGYyQ1RkRm1aekRoMlZTN01EdXQzM25HM2pBNENOY3hESWJYRWgwTjg3SDI0RW94RHdUV2g5Y0hjTC14THR6cXIwQ2VfaFVIc0dPUGk1RmxJdmswcGFuM0UxXzFmZW1aWnB2ZWVjWnk4?oc=5",
-   "motivo": "Google Notícias não forneceu assinatura de resolução para este link"
-  },
-  {
-   "status": "pendente",
-   "titulo": "Intolerância à lactose ou alergia ao leite? Entenda as diferenças e os riscos do diagnóstico errado - UNESC",
-   "fonte": "UNESC - Universidade do Extremo Sul Catarinense",
-   "linkGoogle": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxNemx5YzFBQWlEM0VBXzUtU3BWRmdwVTdjQmw3dkR3TG85enlPSkhBLTBKVGNFbWNmLW9QblprTWNZcnRJU1ZieTRYTHg2cGhkNEdzWEFCVE9qYUF2S0Y4cnZqVHlFRjQtY3lVaVdaVDhRUjNSNlY4Slc0eTItajhmNU91ckJTb1dmVlVCdmE3Q1E5dnptWC04aTJQdTE5R1JqY01aek9jaUlLdEtzMWhYSVM3RFNaZEgwQW5rWVJyeVoyZTBUM2ZMbG1zNmFLY0xuak1LcFIzSU45YkZtbm13dDFR?oc=5",
-   "motivo": "Google Notícias não forneceu assinatura de resolução para este link"
-  },
-  {
-   "status": "pendente",
-   "titulo": "Calor, ar-condicionado e baixa umidade podem agravar rinite alérgica; veja como evitar crises",
-   "fonte": "Jornal Correio",
-   "linkGoogle": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNMjNEV1RQVzdaVzVEYXBKQ1lUX1RqU3hscWY0VE1uYV94cHlMYThyTGJBNkgxM1ZvYUhiWU5xZTdRUlJXSi1RRkZRYkUxWElxNV9GVWRMTjFlWVhwdjVEY0haNHljWEkxckM2TmJDSWJaNUxHQU9mc2RnN3Q0VnNfOXZLVTFGdUJfYy15a3VvX19YVFpCNmZSX2lnYUpMcElCY3FqdGpIOVV2akpSZV9pOC1YdS0xRmFRQ28yY0NjUG9UNklQSEc4MUZKYlpWNEhIanc?oc=5",
-   "motivo": "Google Notícias não forneceu assinatura de resolução para este link"
-  },
-  {
-   "status": "pendente",
-   "titulo": "Rondônia é destaque em encontro nacional sobre preceptoria em Alergia à Proteína do Leite de Vaca",
-   "fonte": "ro.gov.br",
-   "linkGoogle": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPZWpIQXlYVWhJazh5NDl3empRRTBNekgzNnl1VWtYNW5mSWhGWlZKbWxzU05BRmF2d2ZJSlNfZVp3aldQVlQ5LUs1XzRlQTlwdU1KeklLSWRBYUQwOTY5cC1RemxUZ1BjX19lM212ai1YWVBJX1ljb19tZWJ0VHExa296QXRDTzZBLXdDRHhLTlJUYURZSFd4bUV0dFNwSmdvblJWdzYxdXY5NjdzTDFJYVJXcTFTUEF2LWdIRzJFTkl3RUE?oc=5",
-   "motivo": "Google Notícias não forneceu assinatura de resolução para este link"
-  },
-  {
-   "status": "pendente",
    "titulo": "Tempestades provocadas pelo El Niño podem desencadear crises de asma",
    "fonte": "Band",
    "url": "https://www.band.com.br/saude/tempestades-provocadas-pelo-el-nino-podem-desencadear-crises-de-asma",
    "motivo": "página retornou HTTP 403"
-  },
-  {
-   "status": "pendente",
-   "titulo": "Campanha cobra do Ministério da Saúde compra de remédios contra dermatite atópica aprovados há um ano",
-   "fonte": "istoae.com.br",
-   "linkGoogle": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxONzVoTDJpZTdpYzRRNXNrVnV1WHVGR3U1dkxVdzFfekFXZldiUEoxVG50dm8wU0FBQk1kbThuci14a1hMLUVNcE9fN0k3OHVmWnBwR2M4empLYmttYVpZNnQzOHN1cWxIdk1QXzIxTmY5ejVjVkk5RVBLaEtsQVFUcFdzTDJMSHF0VW9oaGh3bVlYWTFTeF9vZTBfczRxWENBRWYteXRYakNFa252cmVvak1kWUdiMmtuMUhIVmFWWGFpYWhodEFHOG93SXdLUlZ1b1E?oc=5",
-   "motivo": "Google Notícias não forneceu assinatura de resolução para este link"
-  },
-  {
-   "status": "pendente",
-   "titulo": "JNJ-7528 da J&J atinge endpoint primário em estudo de dermatite atópica - Investing.com Brasil",
-   "fonte": "Investing.com Brasil - Finanças, Câmbio e Investimentos",
-   "linkGoogle": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQOXhkNjJfYjF0Z0J2YXdlYXdiRjd3bFhLRGdDcGZnWUVkU0JEOTNKVU81dXJnWWl2UzVkRGQ5c2MwNjBSNmFBTlI3b0FWQXliOWVpcHpReFRKTU5ENjN4bGxONlZxcEF0T3JlWFNDV0dwQ0V2aVhBMWYxWXNMdUxNMjVpV1RrNGs2Yjd4d1JiY1hvV2xhVXJSVlo3c1d2dTlHSjg4WXhGX1ljVFgtS014Z0tiOEU3ZXY2SnNYRXZheDhUcWc?oc=5",
-   "motivo": "Google Notícias não forneceu assinatura de resolução para este link"
   },
   {
    "status": "pendente",
@@ -163,20 +121,6 @@
   },
   {
    "status": "pendente",
-   "titulo": "Surto de alergia afeta 112 pessoas e pode estar relacionado a mariposas no interior de SP",
-   "fonte": "G1",
-   "linkGoogle": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxNejRCU21EVFFrVEVNMmFmajJsdzZpT0ZnUTk2cjZLWUtFcm85RzNCUUJDQXQtV3Bha0NGLWo2Tl9MUEg5XzI4eW1PZ3VYMTNtZldtOGFaZDJlT2hVSFhPcHA3NmtHSXR4YWEtQ0x4U0lUVXB0cFNNZ0E1Umt5S2dXTG5qREJpd2VqMkVaM0d5Y1Rsc3Nlc3BfYUlfdnFTbDZ6NU8weVJKX3cxelNWM3pPNHBYcXJTbkg0OVV0UkU0TTMyTTNQMUNlLWl6M1hwMlgzaWJHWFpGTFJtOU1QczhrN0dmeVBUX1lVS21QatIB-wFBVV95cUxPLTJGdGx5aXE2RFB1RWRUTE5PdG4wX1Vqdjl4bnVyWktpZGkyejlXNTVSckFhdThNSUdzMUpfb2FKMkkzWktYYmR1MENPZkdZbU9hNjlrTno5XzVQdnI4RlFsRkdRc3ludVNlTHVNN1BtU1V5QS1zRkx6NUl1a2RJdjhaRVozbFRkWkMyUVNYLWszX3V6QUdKekQwSXNTX0cyeGt4N2dhUEVDMjgydXRoSmdCX3FsQW8wbDdUY01rUi1jRVkwYWtWcFRoUnAwWHBzLTE1X19Wb0dYejVMVnhNdGZicVdjVEN1MEc3ZFZtcEcwdlNVc2VNSlNOTQ?oc=5",
-   "motivo": "Google Notícias não forneceu assinatura de resolução para este link"
-  },
-  {
-   "status": "pendente",
-   "titulo": "O que muda no tratamento da dermatite atópica com os novos medicamentos tópicos",
-   "fonte": "Medscape",
-   "linkGoogle": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOeWNSd2lyb04wOUVEcnV0eEZYUHZGQW5MZzNNZC1sTWM3RndUMW1kSWh3YUtFekZqSmN4WG9kbG12UVQ3ZGNPTVhsNkFCNGVIcFNDSlRnc0lrN1RTVlZNNVI2YkdoaU5ZUG1fRHZoMVQ3WWpLLXlSb3doU3hNMnFvLVowRGtmMFRGQWJGTmhGbEM5czNYR2NJU2xJTUV1c0Uzcms4Q21aN1BGc1czN0dNdDhHQQ?oc=5",
-   "motivo": "Google Notícias não forneceu assinatura de resolução para este link"
-  },
-  {
-   "status": "pendente",
    "titulo": "Ex-BBB Cacau Colucci: é possível ter alergia ao abacaxi só tocando nele?",
    "fonte": "O GLOBO",
    "url": "https://oglobo.globo.com/saude/noticia/2026/11/11/ex-bbb-cacau-colucci-e-possivel-ter-alergia-com-abacaxi-so-tocando-nele.ghtml",
@@ -184,40 +128,61 @@
   },
   {
    "status": "pendente",
-   "titulo": "Estudo aponta que um em cada três bebês diagnosticados com alergia a amendoim não tem a condição",
-   "fonte": "O GLOBO",
-   "linkGoogle": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxQNlcwLVlwVzJIS3lBU1pDcDJyUElYTXdvbWpBVjdDRV9TOHhhT081akZJVGFUM2tjSUZPQ1JlOFlyeTJKVjNOeFJDcGtxNXRBbHZrNFBjWGM2TnF5Mi11MTdzVlJxRHpSVlNFTjRnS2ttMkw1LW9zbk1oLXZPRmZwT3hwM0pkOHRWQjU3WlJfa1E5YmZSeTdfbUswQ3hEYkt6UnlVNVQwOUlmS1lSOHRDcWg0S0JkbUNHTGQ2YnctbDBhNUdhQ2VPbjNVRUdiOExwal9mRTFaOHJQMzhVSzlfQmZnUW5HajDSAfYBQVVfeXFMTUl0TjlJa1NwWmt2a28wLVFHeWM4TzFYbEtDYzVma19QcDV0bXowTnVIUXV4cndkYnZqeVpINGk2U0hMcjFHZGhXNWxMQ1JDWlh3Z1BRNzBsX3NBdjhCa0pMektZeGVrcXh0SnhJT21JbjlCajNVSzlSaXY5VjdjOWlsdGZ6Q3gwRmltSXFPUkktUHNVNTlCaU55azBqNmNQdVRlYWJ6TjZoTjZOVmNQbUo1SGRMbFA4cDlvaU5QNERYTUg2U0RMQXZkTmlYUE1yb3BIRlR6M2NiNkd0dmN5N0gyUkRBc25UVEhFVXVvTEEyRmFIMEl3?oc=5",
-   "motivo": "Google Notícias não forneceu assinatura de resolução para este link"
-  },
-  {
-   "status": "pendente",
    "titulo": "Apresentadora Janaína Barbosa morreu após choque anafilático; entenda a reação alérgica",
    "fonte": "O GLOBO",
-   "linkGoogle": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQUnZnWV83SFplVURkcHdxb0ctOWsxalVvTVdpa1ozSHUtUzRxZ1FkZ1N0ZGFTX0hzazFfN0NaMkxLdjdNX0E3dFdDUWhPejhRMkhHQUZBLThFT0lVSWg0RmFTdVVPMkNGMElLTmQ5VDllYnd6eV9ZQ1F0TDFPWEJfcWpSY1l5OUFaYlVZZWdVSFg0dy1GQVJUeUxMWmZubGt2dnpsS1R1a1Q0azA2cU13TkpVSVpZaU10WWJ1a3o3d1ZaVUlITERxekdqQjZTMEt6aEpWbHFyN3lfUdIB6AFBVV95cUxNanpWbUFEOTRiOFBSTkJXNl92RC1QT3VBSV84WFBNZEVPYTNXbWR3ZTRvQXBGREJpdXRJdmE1dGM3Wmh0X2JhYUxTZWhJY3RRcEJwb2JIZVNndVhjcjB1NVlpME1JQTMzYWo0eTF4anQ4dk5pT3pwcDhoQW9iU3lpYWg2UHVIc1drcnk2b3JXaFlUOFdBbkVRZ0FrMVVtdmpJdzB5SEo2dWRNYmdmV2dWNVNmbWtMbnZmcDJKeVpCdjBkd0JycEhfUFd5R0JhSmI3VDQ1RTRKTVJQSVFSZTJpdU5SMnhNdDRI?oc=5",
-   "motivo": "Google Notícias não forneceu assinatura de resolução para este link"
+   "url": "https://oglobo.globo.com/saude/noticia/2026/11/05/apresentadora-janaina-barbosa-morreu-apos-choque-anafilatico-entenda-a-reacao-alergica.ghtml",
+   "motivo": "data de publicação não encontrada na página (meta tags ausentes)"
   },
   {
    "status": "pendente",
-   "titulo": "Janaína Barbosa: o que é o choque anafilático que teria causado a morte da ex-apresentadora?",
-   "fonte": "Exame",
-   "linkGoogle": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQOXBxbDBBamFUMHF6Vy1MTHN0NGtQelR4S0FUSVZDeVRKU0dDMlBqVmRLVGhhYWI2Sm0xZV9iUnpwZy1qWlMwRHhQamhramZaM01MZkdSRVFsX2hOaHdISDVSMkdtZ2xCS3FMZmV0SjN1cjFmbmpNUUhBWWJoOWRRclNXanA3OF83czlNLWNidkJWWWV5Y0JaZzRQNVlBRktKVTdGUkppRlBYUVVkLUZCMERSeTJTX1BI?oc=5",
-   "motivo": "Google Notícias não forneceu assinatura de resolução para este link"
+   "titulo": "O que é choque anafilático, apontado como causa da morte de Janaína Barbosa",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/em-alta/pulsa/medicina-e-estudos/o-que-e-choque-anafilatico-apontado-como-causa-da-morte-de-janaina-barbosa/",
+   "motivo": "data de publicação não encontrada na página (meta tags ausentes)"
+  },
+  {
+   "status": "pendente",
+   "titulo": "Janaína Barbosa morreu após choque anafilático, diz amiga",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/em-alta/emais/gente/janaina-barbosa-morreu-apos-choque-anafilatico-revela-amiga-nprec/",
+   "motivo": "data de publicação não encontrada na página (meta tags ausentes)"
+  },
+  {
+   "status": "pendente",
+   "titulo": "O que é choque anafilático? Entenda causas, riscos e quem é mais afetado",
+   "fonte": "Band",
+   "url": "https://www.band.com.br/saude/o-que-e-choque-anafilatico-entenda-causas-riscos-e-quem-e-mais-afetado",
+   "motivo": "página retornou HTTP 403"
   }
  ],
  "excluidos": [
+  {
+   "status": "excluido",
+   "motivo": "veículo estrangeiro",
+   "titulo": "Uma morte após o jantar levanta suspeitas sobre alergia que pode passar despercebida",
+   "fonte": "ZAP Notícias",
+   "url": "https://zap.aeiou.pt/uma-morte-apos-o-jantar-levanta-suspeitas-sobre-alergia-que-pode-passar-despercebida-779381"
+  },
+  {
+   "status": "excluido",
+   "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "Como você pode desenvolver alergias depois de adulto",
+   "fonte": "BBC",
+   "url": "https://www.bbc.com/portuguese/articles/cwm25jv1r3vdo"
+  },
+  {
+   "status": "excluido",
+   "motivo": "fonte institucional/científica, não jornalística",
+   "titulo": "Boletim: Prevenção à asma no inverno / Consulta pública para o Rodoanel Norte / Cemig vai enviar fatura por e-mail",
+   "fonte": "Agência Minas",
+   "url": "https://www.agenciaminas.mg.gov.br/multimidia/audio/boletim-prevencao-a-asma-no-inverno-consulta-publica-para-o-rodoanel-norte-cemig-vai-enviar-fatura-por-e-mail-80524"
+  },
   {
    "status": "excluido",
    "motivo": "domínio fora da lista de mídia brasileira",
    "titulo": "Sarna ou alergia? Entenda como diferenciar as doenças e evitar transmissão",
    "fonte": "Midiamax",
    "url": "https://midiamax.com.br/cotidiano/2026/sarna-alergia-entenda-diferenciar-doencas-evitar-transmissao/"
-  },
-  {
-   "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "DR. MARCELLO BOSSOIS E DRA. PATRÍCIA SCHLINKERT: DO TRABALHO VOLUNTÁRIO NA BAIXADA FLUMINENSE A MAIS DE 700 MIL ATENDIMENTOS PELO PROJETO BRASIL SEM ALERGIA",
-   "fonte": "Ultima Hora Online",
-   "url": "https://www.ultimahoraonline.com.br/noticia/dr-marcello-bossois-e-dra-patricia-schlinkert-do-trabalho-voluntario-na-baixada-fluminense-a-mais-de-700-mil-atendimentos-pelo-projeto-brasil-sem-alergia"
   },
   {
    "status": "excluido",
@@ -229,9 +194,9 @@
   {
    "status": "excluido",
    "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "04/12/2026 | Sarampo congênito, urticária e cirurgia bariátrica",
-   "fonte": "Afya | Home",
-   "url": "https://portal.afya.com.br/podcasts/afya-news/04-12-2026"
+   "titulo": "Campanha cobra medicamentos para dermatite atópica no SUS",
+   "fonte": "Senado Federal",
+   "url": "https://www12.senado.leg.br/radio/1/conexao-senado/2026/12/04/campanha-cobra-medicamentos-para-dermatite-atopica-no-sus"
   },
   {
    "status": "excluido",
@@ -239,20 +204,6 @@
    "titulo": "Com asma e bronquite, funcionária de hospital é uma das vítimas de incêndio em BH",
    "fonte": "O Tempo",
    "url": "https://www.otempo.com.br/cidades/2026/12/3/com-asma-e-bronquite-funcionaria-de-hospital-e-uma-das-vitimas-de-incendio-em-bh"
-  },
-  {
-   "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Calor intenso pode agravar crises de rinite alérgica: saiba como prevenir os sintomas",
-   "fonte": "Gazeta da Semana",
-   "url": "https://gazetadasemana.com.br/noticia/311749/calor-intenso-pode-agravar-crises-de-rinite-alergica-saiba-como-prevenir-os-sintomas/amp"
-  },
-  {
-   "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Picada de carrapato pode fazer uma pessoa desenvolver alergia à carne vermelha",
-   "fonte": "Catraca Livre",
-   "url": "https://catracalivre.com.br/saude-bem-estar/picada-de-carrapato-pode-fazer-uma-pessoa-desenvolver-alergia-a-carne-vermelha/?utm_source=catracalivre.com.br_internal&utm_medium=internal&utm_campaign=catracalivre.com.br_internal&utm_content=1554285957&utm_term=1486976"
   },
   {
    "status": "excluido",
@@ -278,6 +229,13 @@
   {
    "status": "excluido",
    "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "Intolerância à lactose ou alergia ao leite? Entenda as diferenças e os riscos do diagnóstico errado - UNESC",
+   "fonte": "UNESC - Universidade do Extremo Sul Catarinense",
+   "url": "https://www.unesc.net/es/noticias/categoria/geral/intolerancia-a-lactose-ou-alergia-ao-leite-entenda-as-diferencas-e-os-riscos-do-diagnostico-errado"
+  },
+  {
+   "status": "excluido",
+   "motivo": "domínio fora da lista de mídia brasileira",
    "titulo": "Vozes do Advocacy apresenta a campanha sobre Dermatite Atópica e faz apelo para disponibilização da medicação no SUS",
    "fonte": "Consumidor RS",
    "url": "http://consumidorrs.com.br/2026/site/noticia.php?id=71289"
@@ -291,10 +249,10 @@
   },
   {
    "status": "excluido",
-   "motivo": "veículo estrangeiro",
-   "titulo": "Pharvaris avança com plano duplo para angioedema hereditário - Investing.com Brasil",
-   "fonte": "Investing.com Brasil - Finanças, Câmbio e Investimentos",
-   "url": "https://br.investing.com/news/transcripts/pharvaris-avanca-com-plano-duplo-para-angioedema-hereditario-93CH-2143183"
+   "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "Calor, ar-condicionado e baixa umidade podem agravar rinite alérgica; veja como evitar crises",
+   "fonte": "Jornal Correio",
+   "url": "https://www.correio24horas.com.br/saude/calor-ar-condicionado-e-baixa-umidade-podem-agravar-rinite-alergica-veja-como-evitar-crises-1226"
   },
   {
    "status": "excluido",
@@ -305,10 +263,17 @@
   },
   {
    "status": "excluido",
+   "motivo": "fonte institucional/científica, não jornalística",
+   "titulo": "Rondônia é destaque em encontro nacional sobre preceptoria em Alergia à Proteína do Leite de Vaca",
+   "fonte": "ro.gov.br",
+   "url": "https://rondonia.ro.gov.br/rondonia-e-destaque-em-encontro-nacional-sobre-preceptoria-em-alergia-a-proteina-do-leite-de-vaca/"
+  },
+  {
+   "status": "excluido",
    "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Lesão miocárdica aguda com disfunção ventricular esquerda reversível após administração de imunoglobulina intravenosa em paciente com miastenia gravis: relato de caso",
-   "fonte": "Revista Sociedade Científica",
-   "url": "https://www.scientificsociety.net/2026/12/lesao-miocardica-aguda-com-disfuncao-ventricular-esquerda-reversivel-apos-administracao-de-imunoglobulina-intravenosa-em-paciente-com-miastenia-gravis-relato-de-caso/"
+   "titulo": "Campanha cobra do Ministério da Saúde compra de remédios contra dermatite atópica aprovados há um ano",
+   "fonte": "istoae.com.br",
+   "url": "https://istoae.com.br/noticia/6267/campanha-cobra-do-ministerio-da-saude-compra-de-remedios-contra-dermatite-atopica-aprovados-ha-um-ano"
   },
   {
    "status": "excluido",
@@ -330,20 +295,6 @@
    "titulo": "Dermatite atópica no verão: por que calor e suor agravam a pele idosa",
    "fonte": "viva.com.br",
    "url": "https://viva.com.br/saude-e-bem-estar/dermatite-atopica-no-verao-por-que-calor-e-suor-agravam-a-pele-idosa.html"
-  },
-  {
-   "status": "excluido",
-   "motivo": "publicação fora da janela de 7 dias",
-   "titulo": "Infestação de mariposas é suspeita de causar alergia em cidade de SP",
-   "fonte": "CNN Brasil",
-   "url": "https://www.cnnbrasil.com.br/nacional/sudeste/sp/infestacao-de-mariposas-e-suspeita-de-causar-alergia-em-cidade-de-sp/"
-  },
-  {
-   "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Choque anafilático: entenda como um medicamento já utilizado pode provocar reação grave",
-   "fonte": "Jornal Correio",
-   "url": "https://www.correio24horas.com.br/saude/choque-anafilatico-entenda-como-um-medicamento-ja-utilizado-pode-provocar-reacao-grave-1126"
   }
  ]
 }
