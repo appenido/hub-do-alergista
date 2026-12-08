@@ -1,13 +1,21 @@
 {
- "ultimaTentativa": "2026-12-06T18:59:49.333Z",
- "atualizadoEm": "2026-12-06T18:59:49.333Z",
+ "ultimaTentativa": "2026-12-08T00:15:59.617Z",
+ "atualizadoEm": "2026-12-08T00:15:59.617Z",
  "status": "ok",
  "totalCandidatos": 60,
  "totalVerificados": 4,
- "totalPendentes": 8,
- "totalExcluidos": 48,
+ "totalPendentes": 7,
+ "totalExcluidos": 49,
  "falhasFonte": [],
  "itens": [
+  {
+   "status": "verificado",
+   "titulo": "Maratonista confunde coceira com alergia e descobre ter linfoma de Hodgkin",
+   "fonte": "Metrópoles",
+   "data": "2026-12-07T16:16:00.000Z",
+   "url": "https://www.metropoles.com/saude/maratonista-confunde-coceira-com-alergia-e-descobre-ter-linfoma-de-hodgkin",
+   "verificado": true
+  },
   {
    "status": "verificado",
    "titulo": "Gripe, alergia ou dengue? Como diferenciar os sintomas no verão",
@@ -87,14 +95,6 @@
    "data": "2026-11-27T12:22:59.000Z",
    "url": "https://g1.globo.com/sp/sao-carlos-regiao/videos-bom-dia-cidade/video/boa-esperanca-do-sul-registra-112-atendimentos-por-alergia-causada-por-inseto-15286286.ghtml",
    "verificado": true
-  },
-  {
-   "status": "verificado",
-   "titulo": "Infestação de mariposas é suspeita de causar alergia em cidade de SP",
-   "fonte": "CNN Brasil",
-   "data": "2026-11-27T00:50:38.000Z",
-   "url": "https://www.cnnbrasil.com.br/nacional/sudeste/sp/infestacao-de-mariposas-e-suspeita-de-causar-alergia-em-cidade-de-sp/",
-   "verificado": true
   }
  ],
  "pendentes": [
@@ -114,6 +114,13 @@
   },
   {
    "status": "pendente",
+   "titulo": "Entenda a diferença entre asma e bronquite",
+   "fonte": "Portal A12",
+   "linkGoogle": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPa2RFWE1QSWhwU0E3SmtvVlJHX2NTVTlHSVVxNFpNajZFMndFWW43SllENlpiaGdER3l0bzExNHl4eDBUc1oyeTR1M25TNjJvZ1lpZm4xYWJFd3Fubi1Wd0tPOTdTeVdtX2R2M3d5blJ1STBoVVByQVRUOUFqcE1vZ1p4NC1aazdiZzBUT2d0Yk5BLUpsai1oVTZ3TkY?oc=5",
+   "motivo": "Google Notícias não forneceu assinatura de resolução para este link"
+  },
+  {
+   "status": "pendente",
    "titulo": "Ana Castela aparece com lábios inchados; alergia pode ser confundida com preenchimento?",
    "fonte": "O GLOBO",
    "url": "https://oglobo.globo.com/ela/noticia/2026/11/27/ana-castela-aparece-com-labios-inchados-alergia-pode-ser-confundida-com-preenchimento.ghtml",
@@ -128,40 +135,54 @@
   },
   {
    "status": "pendente",
+   "titulo": "Estudo aponta que um em cada três bebês diagnosticados com alergia a amendoim não tem a condição",
+   "fonte": "O GLOBO",
+   "url": "https://oglobo.globo.com/saude/noticia/2026/11/06/estudo-aponta-que-um-em-cada-tres-bebes-diagnosticados-com-alergia-a-amendoim-nao-tem-a-condicao.ghtml",
+   "motivo": "data de publicação não encontrada na página (meta tags ausentes)"
+  },
+  {
+   "status": "pendente",
    "titulo": "Apresentadora Janaína Barbosa morreu após choque anafilático; entenda a reação alérgica",
    "fonte": "O GLOBO",
    "url": "https://oglobo.globo.com/saude/noticia/2026/11/05/apresentadora-janaina-barbosa-morreu-apos-choque-anafilatico-entenda-a-reacao-alergica.ghtml",
    "motivo": "data de publicação não encontrada na página (meta tags ausentes)"
-  },
-  {
-   "status": "pendente",
-   "titulo": "O que é choque anafilático, apontado como causa da morte de Janaína Barbosa",
-   "fonte": "Estadão",
-   "url": "https://www.estadao.com.br/em-alta/pulsa/medicina-e-estudos/o-que-e-choque-anafilatico-apontado-como-causa-da-morte-de-janaina-barbosa/",
-   "motivo": "data de publicação não encontrada na página (meta tags ausentes)"
-  },
-  {
-   "status": "pendente",
-   "titulo": "Janaína Barbosa morreu após choque anafilático, diz amiga",
-   "fonte": "Estadão",
-   "url": "https://www.estadao.com.br/em-alta/emais/gente/janaina-barbosa-morreu-apos-choque-anafilatico-revela-amiga-nprec/",
-   "motivo": "data de publicação não encontrada na página (meta tags ausentes)"
-  },
-  {
-   "status": "pendente",
-   "titulo": "O que é choque anafilático? Entenda causas, riscos e quem é mais afetado",
-   "fonte": "Band",
-   "url": "https://www.band.com.br/saude/o-que-e-choque-anafilatico-entenda-causas-riscos-e-quem-e-mais-afetado",
-   "motivo": "página retornou HTTP 403"
   }
  ],
  "excluidos": [
   {
    "status": "excluido",
-   "motivo": "veículo estrangeiro",
-   "titulo": "Uma morte após o jantar levanta suspeitas sobre alergia que pode passar despercebida",
-   "fonte": "ZAP Notícias",
-   "url": "https://zap.aeiou.pt/uma-morte-apos-o-jantar-levanta-suspeitas-sobre-alergia-que-pode-passar-despercebida-779381"
+   "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "Rinite e asma: como evitar crises dentro de casa",
+   "fonte": "www.guairanews.com",
+   "url": "https://www.guairanews.com/2026/12/07/rinite-e-asma-como-evitar-crises-dentro-de-casa/"
+  },
+  {
+   "status": "excluido",
+   "motivo": "fonte institucional/científica, não jornalística",
+   "titulo": "Cuidados com a dermatite atópica é tema do Alô Alece dessa terça-feira",
+   "fonte": "ALECE",
+   "url": "https://www.al.ce.gov.br/noticias/54585-cuidados-com-a-dermatite-atopica-e-tema-do-alo-alece-dessa-terca-feira"
+  },
+  {
+   "status": "excluido",
+   "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "Campanha conscientiza sobre Dermatite Atópica e faz apelo para disponibilização da medicação no SUS",
+   "fonte": "niddedigital.com",
+   "url": "https://niddedigital.com/campanha-conscientiza-sobre-dermatite-atopica-e-faz-apelo-para-disponibilizacao-da-medicacao-no-sus/"
+  },
+  {
+   "status": "excluido",
+   "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "Eupraxia Pharmaceuticals atinge objetivo primário em estudo de Fase 2b contra esofagite eosinofílica",
+   "fonte": "ADVFN",
+   "url": "https://br.advfn.com/jornal/2026/12/eupraxia-pharmaceuticals-estudo-fase-2b-esofagite-eosinofilica"
+  },
+  {
+   "status": "excluido",
+   "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "Anafilaxia: os primeiros minutos da reação alérgica grave e os sinais que pedem socorro imediato",
+   "fonte": "Tua Saúde",
+   "url": "https://www.tuasaude.com/news/2026/12/06/anafilaxia-os-primeiros-minutos-da-reacao-alergica-grave-e-os-sinais-que-pedem-socorro-imediato/"
   },
   {
    "status": "excluido",
@@ -229,20 +250,6 @@
   {
    "status": "excluido",
    "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Intolerância à lactose ou alergia ao leite? Entenda as diferenças e os riscos do diagnóstico errado - UNESC",
-   "fonte": "UNESC - Universidade do Extremo Sul Catarinense",
-   "url": "https://www.unesc.net/es/noticias/categoria/geral/intolerancia-a-lactose-ou-alergia-ao-leite-entenda-as-diferencas-e-os-riscos-do-diagnostico-errado"
-  },
-  {
-   "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Vozes do Advocacy apresenta a campanha sobre Dermatite Atópica e faz apelo para disponibilização da medicação no SUS",
-   "fonte": "Consumidor RS",
-   "url": "http://consumidorrs.com.br/2026/site/noticia.php?id=71289"
-  },
-  {
-   "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
    "titulo": "Campanha nacional pede ao Ministério da Saúde compra de remédios para dermatite atópica",
    "fonte": "Agora RN",
    "url": "https://agorarn.com.br/saude/campanha-dermatite-atopica-ministerio-saude/"
@@ -277,24 +284,10 @@
   },
   {
    "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Entenda a diferença entre asma e bronquite",
-   "fonte": "Portal A12",
-   "url": "https://a12.com/tv/comportamento/entenda-a-diferenca-entre-asma-e-bronquite-29-06-2023-07-43-20/"
-  },
-  {
-   "status": "excluido",
-   "motivo": "veículo estrangeiro",
-   "titulo": "Dermatite atópica: 84% dos tutores notam melhoria do bem-estar do cão",
-   "fonte": "Veterinaria Atual",
-   "url": "https://www.veterinaria-atual.pt/na-pratica/dermatite-atopica/"
-  },
-  {
-   "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Dermatite atópica no verão: por que calor e suor agravam a pele idosa",
-   "fonte": "viva.com.br",
-   "url": "https://viva.com.br/saude-e-bem-estar/dermatite-atopica-no-verao-por-que-calor-e-suor-agravam-a-pele-idosa.html"
+   "motivo": "publicação fora da janela de 7 dias",
+   "titulo": "Proteína pode explicar crises de asma desencadeadas por resfriados",
+   "fonte": "Metrópoles",
+   "url": "https://www.metropoles.com/saude/proteina-pode-explicar-crises-de-asma-desencadeadas-por-resfriados"
   }
  ]
 }
