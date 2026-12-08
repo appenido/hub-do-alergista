@@ -1,13 +1,21 @@
 {
- "ultimaTentativa": "2026-12-08T00:15:59.617Z",
- "atualizadoEm": "2026-12-08T00:15:59.617Z",
+ "ultimaTentativa": "2026-12-08T22:11:14.225Z",
+ "atualizadoEm": "2026-12-08T22:11:14.225Z",
  "status": "ok",
  "totalCandidatos": 60,
- "totalVerificados": 4,
+ "totalVerificados": 5,
  "totalPendentes": 7,
- "totalExcluidos": 49,
+ "totalExcluidos": 48,
  "falhasFonte": [],
  "itens": [
+  {
+   "status": "verificado",
+   "titulo": "Após comer um sanduíche, homem morre de alergia rara à carne desencadeada por picadas de carrapato no Missouri",
+   "fonte": "R7",
+   "data": "2026-12-08T19:06:28.362Z",
+   "url": "https://noticias.r7.com/internacional/apos-comer-um-sanduiche-homem-morre-de-alergia-rara-a-carne-desencadeada-por-picadas-de-carrapato-no-missouri-08122026/",
+   "verificado": true
+  },
   {
    "status": "verificado",
    "titulo": "Maratonista confunde coceira com alergia e descobre ter linfoma de Hodgkin",
@@ -87,14 +95,6 @@
    "data": "2026-11-29T13:00:00.000Z",
    "url": "https://www.estadao.com.br/pulsa/nutricao/por-que-o-camarao-muitas-vezes-esta-envolvido-em-alergias-fatais/",
    "verificado": true
-  },
-  {
-   "status": "verificado",
-   "titulo": "Boa Esperança do Sul registra 112 atendimentos por alergia causada por inseto",
-   "fonte": "G1",
-   "data": "2026-11-27T12:22:59.000Z",
-   "url": "https://g1.globo.com/sp/sao-carlos-regiao/videos-bom-dia-cidade/video/boa-esperanca-do-sul-registra-112-atendimentos-por-alergia-causada-por-inseto-15286286.ghtml",
-   "verificado": true
   }
  ],
  "pendentes": [
@@ -107,17 +107,17 @@
   },
   {
    "status": "pendente",
+   "titulo": "Estudo identifica proteína G-CSF como possível alvo de novos tratamentos para crises de asma",
+   "fonte": "Agora RN",
+   "linkGoogle": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBxTldfWU93cDRaZ2gyM2NMbF9FcUI4X0d6SldfeTVkRTZLUVQxX0lSSVRwZHpkNDFndWRXbHJMMkRsbXA4ZVVxUXBKUHR2c28zSGNmTDlFVTFrS2lORjN4SldUWVQ3REVaLVdQTHVqeHhPU254Yms1RkEtRGM?oc=5",
+   "motivo": "Google Notícias não forneceu assinatura de resolução para este link"
+  },
+  {
+   "status": "pendente",
    "titulo": "Tempestades provocadas pelo El Niño podem desencadear crises de asma",
    "fonte": "Band",
    "url": "https://www.band.com.br/saude/tempestades-provocadas-pelo-el-nino-podem-desencadear-crises-de-asma",
    "motivo": "página retornou HTTP 403"
-  },
-  {
-   "status": "pendente",
-   "titulo": "Entenda a diferença entre asma e bronquite",
-   "fonte": "Portal A12",
-   "linkGoogle": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPa2RFWE1QSWhwU0E3SmtvVlJHX2NTVTlHSVVxNFpNajZFMndFWW43SllENlpiaGdER3l0bzExNHl4eDBUc1oyeTR1M25TNjJvZ1lpZm4xYWJFd3Fubi1Wd0tPOTdTeVdtX2R2M3d5blJ1STBoVVByQVRUOUFqcE1vZ1p4NC1aazdiZzBUT2d0Yk5BLUpsai1oVTZ3TkY?oc=5",
-   "motivo": "Google Notícias não forneceu assinatura de resolução para este link"
   },
   {
    "status": "pendente",
@@ -135,10 +135,10 @@
   },
   {
    "status": "pendente",
-   "titulo": "Estudo aponta que um em cada três bebês diagnosticados com alergia a amendoim não tem a condição",
-   "fonte": "O GLOBO",
-   "url": "https://oglobo.globo.com/saude/noticia/2026/11/06/estudo-aponta-que-um-em-cada-tres-bebes-diagnosticados-com-alergia-a-amendoim-nao-tem-a-condicao.ghtml",
-   "motivo": "data de publicação não encontrada na página (meta tags ausentes)"
+   "titulo": "Família confirma que choque anafilático causou a morte de Janaína Barbosa",
+   "fonte": "VEJA SÃO PAULO",
+   "linkGoogle": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPNkRfcTVUa1E2OFhTMEd1Z010R3M1c2FNb29FYkgwZmNDN2cxeHllUzhqZm5iUHlhNHFibFpaQm5kOW91bkNaR0RuUFJoYjllaTltbWNSc3NpOGVncHdsRlhXQ3dqZDZXTTREOExTdXNRcWphS3JZYVQ5dzZUa0VraWZfdnE4YzVfcDlzNHgzek11czBhd1NIVWxFOWwxckJDY05aLUtSem9FSGNoSERZZE4ydU5JTms?oc=5",
+   "motivo": "Google Notícias não forneceu assinatura de resolução para este link"
   },
   {
    "status": "pendente",
@@ -149,6 +149,48 @@
   }
  ],
  "excluidos": [
+  {
+   "status": "excluido",
+   "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "Picadas de insetos: quando a alergia pode ser perigosa e como saber a hora de ir ao médico",
+   "fonte": "bra1.com.br",
+   "url": "https://www.bra1.com.br/geral/id-741009/picadas_de_insetos__quando_a_alergia_pode_ser_perigosa_e_como_saber_a_hora_de_ir_ao_medico"
+  },
+  {
+   "status": "excluido",
+   "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "Mais de um terço dos bebês diagnosticados com alergia ao amendoim não apresentou reação em novo teste",
+   "fonte": "News.med.br",
+   "url": "https://www.news.med.br/medical-journal/mais-de-um-terco-dos-bebes-diagnosticados-com-alergia-ao-amendoim-nao-apresentou-reacao-em-novo-teste"
+  },
+  {
+   "status": "excluido",
+   "motivo": "veículo estrangeiro",
+   "titulo": "Dessensibilização noturna para uma mulher com picada de cobra venenosa e alergia ao soro.",
+   "fonte": "Vietnam.vn",
+   "url": "https://www.vietnam.vn/pt/xuyen-dem-giam-man-cam-cho-nguoi-phu-nu-bi-ran-doc-can-di-ung-huyet-thanh"
+  },
+  {
+   "status": "excluido",
+   "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "Maratonista confunde coceira com alergia e descobre linfoma de Hodgkin",
+   "fonte": "Goiás 246",
+   "url": "https://www.goias246.com.br/noticia/35880/saude/maratonista-confunde-coceira-com-alergia-e-descobre-linfoma-de-hodgkin.html"
+  },
+  {
+   "status": "excluido",
+   "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "Alergia alimentar pode começar na vida adulta",
+   "fonte": "Real News",
+   "url": "https://realnews.com.br/alergia-alimentar-depois-de-adulto/"
+  },
+  {
+   "status": "excluido",
+   "motivo": "veículo estrangeiro",
+   "titulo": "Teste de alergia positivo; médicos trabalharam a noite toda para ajudar o paciente a administrar o soro antiofídico.",
+   "fonte": "Vietnam.vn",
+   "url": "https://www.vietnam.vn/pt/test-di-ung-duong-tinh-bac-si-xuyen-dem-giup-benh-nhan-su-dung-huyet-thanh-khang-noc-ran"
+  },
   {
    "status": "excluido",
    "motivo": "domínio fora da lista de mídia brasileira",
@@ -169,13 +211,6 @@
    "titulo": "Campanha conscientiza sobre Dermatite Atópica e faz apelo para disponibilização da medicação no SUS",
    "fonte": "niddedigital.com",
    "url": "https://niddedigital.com/campanha-conscientiza-sobre-dermatite-atopica-e-faz-apelo-para-disponibilizacao-da-medicacao-no-sus/"
-  },
-  {
-   "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Eupraxia Pharmaceuticals atinge objetivo primário em estudo de Fase 2b contra esofagite eosinofílica",
-   "fonte": "ADVFN",
-   "url": "https://br.advfn.com/jornal/2026/12/eupraxia-pharmaceuticals-estudo-fase-2b-esofagite-eosinofilica"
   },
   {
    "status": "excluido",
@@ -250,44 +285,9 @@
   {
    "status": "excluido",
    "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Campanha nacional pede ao Ministério da Saúde compra de remédios para dermatite atópica",
-   "fonte": "Agora RN",
-   "url": "https://agorarn.com.br/saude/campanha-dermatite-atopica-ministerio-saude/"
-  },
-  {
-   "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
    "titulo": "Calor, ar-condicionado e baixa umidade podem agravar rinite alérgica; veja como evitar crises",
    "fonte": "Jornal Correio",
    "url": "https://www.correio24horas.com.br/saude/calor-ar-condicionado-e-baixa-umidade-podem-agravar-rinite-alergica-veja-como-evitar-crises-1226"
-  },
-  {
-   "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Estudo identifica proteína G-CSF como possível alvo de novos tratamentos para crises de asma",
-   "fonte": "Agora RN",
-   "url": "https://agorarn.com.br/saude/proteina-g-csf-alvo-tratamento-crises-asma/"
-  },
-  {
-   "status": "excluido",
-   "motivo": "fonte institucional/científica, não jornalística",
-   "titulo": "Rondônia é destaque em encontro nacional sobre preceptoria em Alergia à Proteína do Leite de Vaca",
-   "fonte": "ro.gov.br",
-   "url": "https://rondonia.ro.gov.br/rondonia-e-destaque-em-encontro-nacional-sobre-preceptoria-em-alergia-a-proteina-do-leite-de-vaca/"
-  },
-  {
-   "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Campanha cobra do Ministério da Saúde compra de remédios contra dermatite atópica aprovados há um ano",
-   "fonte": "istoae.com.br",
-   "url": "https://istoae.com.br/noticia/6267/campanha-cobra-do-ministerio-da-saude-compra-de-remedios-contra-dermatite-atopica-aprovados-ha-um-ano"
-  },
-  {
-   "status": "excluido",
-   "motivo": "publicação fora da janela de 7 dias",
-   "titulo": "Proteína pode explicar crises de asma desencadeadas por resfriados",
-   "fonte": "Metrópoles",
-   "url": "https://www.metropoles.com/saude/proteina-pode-explicar-crises-de-asma-desencadeadas-por-resfriados"
   }
  ]
 }
