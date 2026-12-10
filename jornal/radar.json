@@ -1,11 +1,11 @@
 {
- "ultimaTentativa": "2026-12-08T22:11:14.225Z",
- "atualizadoEm": "2026-12-08T22:11:14.225Z",
+ "ultimaTentativa": "2026-12-10T01:14:27.297Z",
+ "atualizadoEm": "2026-12-10T01:14:27.297Z",
  "status": "ok",
  "totalCandidatos": 60,
- "totalVerificados": 5,
- "totalPendentes": 7,
- "totalExcluidos": 48,
+ "totalVerificados": 2,
+ "totalPendentes": 4,
+ "totalExcluidos": 54,
  "falhasFonte": [],
  "itens": [
   {
@@ -107,15 +107,8 @@
   },
   {
    "status": "pendente",
-   "titulo": "Estudo identifica proteína G-CSF como possível alvo de novos tratamentos para crises de asma",
-   "fonte": "Agora RN",
-   "linkGoogle": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBxTldfWU93cDRaZ2gyM2NMbF9FcUI4X0d6SldfeTVkRTZLUVQxX0lSSVRwZHpkNDFndWRXbHJMMkRsbXA4ZVVxUXBKUHR2c28zSGNmTDlFVTFrS2lORjN4SldUWVQ3REVaLVdQTHVqeHhPU254Yms1RkEtRGM?oc=5",
-   "motivo": "Google Notícias não forneceu assinatura de resolução para este link"
-  },
-  {
-   "status": "pendente",
    "titulo": "Tempestades provocadas pelo El Niño podem desencadear crises de asma",
-   "fonte": "Band",
+   "fonte": "band.com.br",
    "url": "https://www.band.com.br/saude/tempestades-provocadas-pelo-el-nino-podem-desencadear-crises-de-asma",
    "motivo": "página retornou HTTP 403"
   },
@@ -128,20 +121,6 @@
   },
   {
    "status": "pendente",
-   "titulo": "Ex-BBB Cacau Colucci: é possível ter alergia ao abacaxi só tocando nele?",
-   "fonte": "O GLOBO",
-   "url": "https://oglobo.globo.com/saude/noticia/2026/11/11/ex-bbb-cacau-colucci-e-possivel-ter-alergia-com-abacaxi-so-tocando-nele.ghtml",
-   "motivo": "data de publicação não encontrada na página (meta tags ausentes)"
-  },
-  {
-   "status": "pendente",
-   "titulo": "Família confirma que choque anafilático causou a morte de Janaína Barbosa",
-   "fonte": "VEJA SÃO PAULO",
-   "linkGoogle": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPNkRfcTVUa1E2OFhTMEd1Z010R3M1c2FNb29FYkgwZmNDN2cxeHllUzhqZm5iUHlhNHFibFpaQm5kOW91bkNaR0RuUFJoYjllaTltbWNSc3NpOGVncHdsRlhXQ3dqZDZXTTREOExTdXNRcWphS3JZYVQ5dzZUa0VraWZfdnE4YzVfcDlzNHgzek11czBhd1NIVWxFOWwxckJDY05aLUtSem9FSGNoSERZZE4ydU5JTms?oc=5",
-   "motivo": "Google Notícias não forneceu assinatura de resolução para este link"
-  },
-  {
-   "status": "pendente",
    "titulo": "Apresentadora Janaína Barbosa morreu após choque anafilático; entenda a reação alérgica",
    "fonte": "O GLOBO",
    "url": "https://oglobo.globo.com/saude/noticia/2026/11/05/apresentadora-janaina-barbosa-morreu-apos-choque-anafilatico-entenda-a-reacao-alergica.ghtml",
@@ -149,6 +128,55 @@
   }
  ],
  "excluidos": [
+  {
+   "status": "excluido",
+   "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "Espirros ao chegar à casa de praia? Saiba como evitar crises alérgicas nas crianças",
+   "fonte": "HC Notícias",
+   "url": "https://hcnoticias.com.br/geral/espirros-ao-chegar-a-casa-de-praia-saiba-como-evitar-crises-alergicas-nas-criancas-200161"
+  },
+  {
+   "status": "excluido",
+   "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "Picada de mosquito que incha demais: quando a reação é alergia e quando merece atenção",
+   "fonte": "Tua Saúde",
+   "url": "https://www.tuasaude.com/news/2026/12/09/picada-mosquito-incha-demais-quando-reacao-alergia-quando/"
+  },
+  {
+   "status": "excluido",
+   "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "ASBAI esclarece sobre as alergias mais prevalentes no Brasil",
+   "fonte": "niddedigital.com",
+   "url": "https://niddedigital.com/asbai-esclarece-sobre-as-alergias-mais-prevalentes-no-brasil/"
+  },
+  {
+   "status": "excluido",
+   "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "Alergias crescem no Brasil e afetam milhões de pessoas: conheça as mais comuns",
+   "fonte": "bra1.com.br",
+   "url": "https://www.bra1.com.br/geral/id-741679/alergias_crescem_no_brasil_e_afetam_milhoes_de_pessoas__conheca_as_mais_comuns"
+  },
+  {
+   "status": "excluido",
+   "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "Criança com dermatite atópica volta a ter qualidade de vida depois de conseguir tratamento pelo SUS",
+   "fonte": "Top Mídia News",
+   "url": "https://www.topmidianews.com.br/saude/crianca-com-dermatite-atopica-volta-a-ter-qualidade-de-vida-depois-de/245625/"
+  },
+  {
+   "status": "excluido",
+   "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "Alergias exigem cuidados redobrados durante viagens e festas de fim de ano",
+   "fonte": "082noticias.com",
+   "url": "https://082noticias.com/destaque/alergias-exigem-cuidados-redobrados-durante-viagens-e-festas-de-fim-de-ano/"
+  },
+  {
+   "status": "excluido",
+   "motivo": "veículo estrangeiro",
+   "titulo": "Por que as crianças nascidas de mães infectadas com hepatite B precisam de vacinação e imunoglobulina?",
+   "fonte": "Vietnam.vn",
+   "url": "https://www.vietnam.vn/pt/vi-sao-tre-sinh-ra-tu-me-nhiem-viem-gan-b-can-tiem-vac-xin-va-huyet-thanh"
+  },
   {
    "status": "excluido",
    "motivo": "domínio fora da lista de mídia brasileira",
@@ -165,20 +193,6 @@
   },
   {
    "status": "excluido",
-   "motivo": "veículo estrangeiro",
-   "titulo": "Dessensibilização noturna para uma mulher com picada de cobra venenosa e alergia ao soro.",
-   "fonte": "Vietnam.vn",
-   "url": "https://www.vietnam.vn/pt/xuyen-dem-giam-man-cam-cho-nguoi-phu-nu-bi-ran-doc-can-di-ung-huyet-thanh"
-  },
-  {
-   "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Maratonista confunde coceira com alergia e descobre linfoma de Hodgkin",
-   "fonte": "Goiás 246",
-   "url": "https://www.goias246.com.br/noticia/35880/saude/maratonista-confunde-coceira-com-alergia-e-descobre-linfoma-de-hodgkin.html"
-  },
-  {
-   "status": "excluido",
    "motivo": "domínio fora da lista de mídia brasileira",
    "titulo": "Alergia alimentar pode começar na vida adulta",
    "fonte": "Real News",
@@ -186,31 +200,17 @@
   },
   {
    "status": "excluido",
-   "motivo": "veículo estrangeiro",
-   "titulo": "Teste de alergia positivo; médicos trabalharam a noite toda para ajudar o paciente a administrar o soro antiofídico.",
-   "fonte": "Vietnam.vn",
-   "url": "https://www.vietnam.vn/pt/test-di-ung-duong-tinh-bac-si-xuyen-dem-giup-benh-nhan-su-dung-huyet-thanh-khang-noc-ran"
-  },
-  {
-   "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Rinite e asma: como evitar crises dentro de casa",
-   "fonte": "www.guairanews.com",
-   "url": "https://www.guairanews.com/2026/12/07/rinite-e-asma-como-evitar-crises-dentro-de-casa/"
-  },
-  {
-   "status": "excluido",
-   "motivo": "fonte institucional/científica, não jornalística",
-   "titulo": "Cuidados com a dermatite atópica é tema do Alô Alece dessa terça-feira",
-   "fonte": "ALECE",
-   "url": "https://www.al.ce.gov.br/noticias/54585-cuidados-com-a-dermatite-atopica-e-tema-do-alo-alece-dessa-terca-feira"
-  },
-  {
-   "status": "excluido",
    "motivo": "domínio fora da lista de mídia brasileira",
    "titulo": "Campanha conscientiza sobre Dermatite Atópica e faz apelo para disponibilização da medicação no SUS",
    "fonte": "niddedigital.com",
    "url": "https://niddedigital.com/campanha-conscientiza-sobre-dermatite-atopica-e-faz-apelo-para-disponibilizacao-da-medicacao-no-sus/"
+  },
+  {
+   "status": "excluido",
+   "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "Eupraxia Pharmaceuticals atinge objetivo primário em estudo de Fase 2b contra esofagite eosinofílica",
+   "fonte": "ADVFN",
+   "url": "https://br.advfn.com/jornal/2026/12/eupraxia-pharmaceuticals-estudo-fase-2b-esofagite-eosinofilica"
   },
   {
    "status": "excluido",
@@ -243,13 +243,6 @@
   {
    "status": "excluido",
    "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "El Niño: tempestades podem desencadear crises de asma",
-   "fonte": "Guia da Farmácia",
-   "url": "https://guiadafarmacia.com.br/el-nino-tempestades-podem-desencadear-crises-de-asma/"
-  },
-  {
-   "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
    "titulo": "Campanha cobra medicamentos para dermatite atópica no SUS",
    "fonte": "Senado Federal",
    "url": "https://www12.senado.leg.br/radio/1/conexao-senado/2026/12/04/campanha-cobra-medicamentos-para-dermatite-atopica-no-sus"
@@ -274,20 +267,6 @@
    "titulo": "Campanha cobra compra de medicamentos para crianças e adolescentes com dermatite atópica pelo SUS",
    "fonte": "BNews RN",
    "url": "https://www.bnewsrn.com.br/noticias/geral/campanha-cobra-compra-de-medicamentos-para-criancas-e-adolescentes-com-dermatite-atopica-pelo-sus.html"
-  },
-  {
-   "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Campanha cobra remédios de dermatite atópica parados há 1 ano no SUS",
-   "fonte": "TV Sim Brasil",
-   "url": "https://tvsimbrasil.com.br/brasil/saude/noticia/2026/12/03/campanha-cobra-remedios-dermatite-atopica-parados-1-ano-sus"
-  },
-  {
-   "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Calor, ar-condicionado e baixa umidade podem agravar rinite alérgica; veja como evitar crises",
-   "fonte": "Jornal Correio",
-   "url": "https://www.correio24horas.com.br/saude/calor-ar-condicionado-e-baixa-umidade-podem-agravar-rinite-alergica-veja-como-evitar-crises-1226"
   }
  ]
 }
