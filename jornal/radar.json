@@ -1,11 +1,11 @@
 {
- "ultimaTentativa": "2026-12-10T01:14:27.297Z",
- "atualizadoEm": "2026-12-10T01:14:27.297Z",
+ "ultimaTentativa": "2026-12-11T04:02:43.681Z",
+ "atualizadoEm": "2026-12-11T04:02:43.681Z",
  "status": "ok",
  "totalCandidatos": 60,
  "totalVerificados": 2,
- "totalPendentes": 4,
- "totalExcluidos": 54,
+ "totalPendentes": 6,
+ "totalExcluidos": 52,
  "falhasFonte": [],
  "itens": [
   {
@@ -108,7 +108,7 @@
   {
    "status": "pendente",
    "titulo": "Tempestades provocadas pelo El Niño podem desencadear crises de asma",
-   "fonte": "band.com.br",
+   "fonte": "Band",
    "url": "https://www.band.com.br/saude/tempestades-provocadas-pelo-el-nino-podem-desencadear-crises-de-asma",
    "motivo": "página retornou HTTP 403"
   },
@@ -125,15 +125,50 @@
    "fonte": "O GLOBO",
    "url": "https://oglobo.globo.com/saude/noticia/2026/11/05/apresentadora-janaina-barbosa-morreu-apos-choque-anafilatico-entenda-a-reacao-alergica.ghtml",
    "motivo": "data de publicação não encontrada na página (meta tags ausentes)"
+  },
+  {
+   "status": "pendente",
+   "titulo": "O que é choque anafilático, apontado como causa da morte de Janaína Barbosa",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/em-alta/pulsa/medicina-e-estudos/o-que-e-choque-anafilatico-apontado-como-causa-da-morte-de-janaina-barbosa/",
+   "motivo": "data de publicação não encontrada na página (meta tags ausentes)"
+  },
+  {
+   "status": "pendente",
+   "titulo": "Janaína Barbosa morreu após choque anafilático, diz amiga",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/em-alta/emais/gente/janaina-barbosa-morreu-apos-choque-anafilatico-revela-amiga-nprec/",
+   "motivo": "data de publicação não encontrada na página (meta tags ausentes)"
   }
  ],
  "excluidos": [
   {
    "status": "excluido",
    "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "Estudo encontra nichos imunes ocultos na dermatite atópica e psoríase",
+   "fonte": "Afya | Home",
+   "url": "https://portal.afya.com.br/dermatologia/estudo-encontra-nichos-imunes-ocultos-na-dermatite-atopica-e-psoriase"
+  },
+  {
+   "status": "excluido",
+   "motivo": "veículo estrangeiro",
+   "titulo": "Fórum Médico Internacional APAAACI 2026: Long Chau apresenta um modelo para a prevenção e o tratamento da asma brônquica.",
+   "fonte": "Vietnam.vn",
+   "url": "https://www.vietnam.vn/pt/dien-dan-y-khoa-quoc-te-apaaaci-2026-long-chau-gioi-thieu-mo-hinh-du-phong-va-quan-ly-hen-phe-quan"
+  },
+  {
+   "status": "excluido",
+   "motivo": "domínio fora da lista de mídia brasileira",
    "titulo": "Espirros ao chegar à casa de praia? Saiba como evitar crises alérgicas nas crianças",
    "fonte": "HC Notícias",
    "url": "https://hcnoticias.com.br/geral/espirros-ao-chegar-a-casa-de-praia-saiba-como-evitar-crises-alergicas-nas-criancas-200161"
+  },
+  {
+   "status": "excluido",
+   "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "Mais de um terço dos bebês diagnosticados com alergia ao amendoim não apresentou reação em novo teste",
+   "fonte": "News.med.br",
+   "url": "https://www.news.med.br/medical-journal/mais-de-um-terco-dos-bebes-diagnosticados-com-alergia-ao-amendoim-nao-apresentou-reacao-em-novo-teste"
   },
   {
    "status": "excluido",
@@ -148,20 +183,6 @@
    "titulo": "ASBAI esclarece sobre as alergias mais prevalentes no Brasil",
    "fonte": "niddedigital.com",
    "url": "https://niddedigital.com/asbai-esclarece-sobre-as-alergias-mais-prevalentes-no-brasil/"
-  },
-  {
-   "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Alergias crescem no Brasil e afetam milhões de pessoas: conheça as mais comuns",
-   "fonte": "bra1.com.br",
-   "url": "https://www.bra1.com.br/geral/id-741679/alergias_crescem_no_brasil_e_afetam_milhoes_de_pessoas__conheca_as_mais_comuns"
-  },
-  {
-   "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Criança com dermatite atópica volta a ter qualidade de vida depois de conseguir tratamento pelo SUS",
-   "fonte": "Top Mídia News",
-   "url": "https://www.topmidianews.com.br/saude/crianca-com-dermatite-atopica-volta-a-ter-qualidade-de-vida-depois-de/245625/"
   },
   {
    "status": "excluido",
@@ -186,17 +207,10 @@
   },
   {
    "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Mais de um terço dos bebês diagnosticados com alergia ao amendoim não apresentou reação em novo teste",
-   "fonte": "News.med.br",
-   "url": "https://www.news.med.br/medical-journal/mais-de-um-terco-dos-bebes-diagnosticados-com-alergia-ao-amendoim-nao-apresentou-reacao-em-novo-teste"
-  },
-  {
-   "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Alergia alimentar pode começar na vida adulta",
-   "fonte": "Real News",
-   "url": "https://realnews.com.br/alergia-alimentar-depois-de-adulto/"
+   "motivo": "fonte institucional/científica, não jornalística",
+   "titulo": "Cuidados com a dermatite atópica é tema do Alô Alece dessa terça-feira",
+   "fonte": "ALECE",
+   "url": "https://www.al.ce.gov.br/noticias/54585-cuidados-com-a-dermatite-atopica-e-tema-do-alo-alece-dessa-terca-feira"
   },
   {
    "status": "excluido",
@@ -204,13 +218,6 @@
    "titulo": "Campanha conscientiza sobre Dermatite Atópica e faz apelo para disponibilização da medicação no SUS",
    "fonte": "niddedigital.com",
    "url": "https://niddedigital.com/campanha-conscientiza-sobre-dermatite-atopica-e-faz-apelo-para-disponibilizacao-da-medicacao-no-sus/"
-  },
-  {
-   "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Eupraxia Pharmaceuticals atinge objetivo primário em estudo de Fase 2b contra esofagite eosinofílica",
-   "fonte": "ADVFN",
-   "url": "https://br.advfn.com/jornal/2026/12/eupraxia-pharmaceuticals-estudo-fase-2b-esofagite-eosinofilica"
   },
   {
    "status": "excluido",
@@ -236,23 +243,9 @@
   {
    "status": "excluido",
    "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Sarna ou alergia? Entenda como diferenciar as doenças e evitar transmissão",
-   "fonte": "Midiamax",
-   "url": "https://midiamax.com.br/cotidiano/2026/sarna-alergia-entenda-diferenciar-doencas-evitar-transmissao/"
-  },
-  {
-   "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
    "titulo": "Campanha cobra medicamentos para dermatite atópica no SUS",
    "fonte": "Senado Federal",
    "url": "https://www12.senado.leg.br/radio/1/conexao-senado/2026/12/04/campanha-cobra-medicamentos-para-dermatite-atopica-no-sus"
-  },
-  {
-   "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Com asma e bronquite, funcionária de hospital é uma das vítimas de incêndio em BH",
-   "fonte": "O Tempo",
-   "url": "https://www.otempo.com.br/cidades/2026/12/3/com-asma-e-bronquite-funcionaria-de-hospital-e-uma-das-vitimas-de-incendio-em-bh"
   },
   {
    "status": "excluido",
@@ -267,6 +260,27 @@
    "titulo": "Campanha cobra compra de medicamentos para crianças e adolescentes com dermatite atópica pelo SUS",
    "fonte": "BNews RN",
    "url": "https://www.bnewsrn.com.br/noticias/geral/campanha-cobra-compra-de-medicamentos-para-criancas-e-adolescentes-com-dermatite-atopica-pelo-sus.html"
+  },
+  {
+   "status": "excluido",
+   "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "Campanha cobra remédios de dermatite atópica parados há 1 ano no SUS",
+   "fonte": "TV Sim Brasil",
+   "url": "https://tvsimbrasil.com.br/brasil/saude/noticia/2026/12/03/campanha-cobra-remedios-dermatite-atopica-parados-1-ano-sus"
+  },
+  {
+   "status": "excluido",
+   "motivo": "publicação fora da janela de 7 dias",
+   "titulo": "Por que alimentos já conhecidos pelo corpo podem disparar reações alérgicas?",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/pulsa/nutricao/por-que-alimentos-ja-conhecidos-pelo-corpo-podem-disparar-reacoes-alergicas/"
+  },
+  {
+   "status": "excluido",
+   "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "Estudo identifica proteína G-CSF como possível alvo de novos tratamentos para crises de asma",
+   "fonte": "Agora RN",
+   "url": "https://agorarn.com.br/saude/proteina-g-csf-alvo-tratamento-crises-asma/"
   }
  ]
 }
