@@ -1,11 +1,11 @@
 {
- "ultimaTentativa": "2026-12-11T04:02:43.681Z",
- "atualizadoEm": "2026-12-11T04:02:43.681Z",
+ "ultimaTentativa": "2026-12-12T03:55:17.005Z",
+ "atualizadoEm": "2026-12-12T03:55:17.005Z",
  "status": "ok",
  "totalCandidatos": 60,
- "totalVerificados": 2,
- "totalPendentes": 6,
- "totalExcluidos": 52,
+ "totalVerificados": 4,
+ "totalPendentes": 8,
+ "totalExcluidos": 48,
  "falhasFonte": [],
  "itens": [
   {
@@ -30,6 +30,14 @@
    "fonte": "VEJA SÃO PAULO",
    "data": "2026-12-06T11:00:16.000Z",
    "url": "https://vejasp.abril.com.br/saude/gripe-alergia-ou-dengue-como-diferenciar-os-sintomas-no-verao/",
+   "verificado": true
+  },
+  {
+   "status": "verificado",
+   "titulo": "Como você pode desenvolver alergias depois de adulto",
+   "fonte": "G1",
+   "data": "2026-12-06T03:00:00.550Z",
+   "url": "https://g1.globo.com/saude/noticia/2026/12/06/como-voce-pode-desenvolver-alergias-depois-de-adulto.ghtml",
    "verificado": true
   },
   {
@@ -87,17 +95,16 @@
    "data": "2026-11-29T14:43:00.000Z",
    "url": "https://www.metropoles.com/saude/proteina-pode-explicar-crises-de-asma-desencadeadas-por-resfriados",
    "verificado": true
-  },
-  {
-   "status": "verificado",
-   "titulo": "Por que o camarão muitas vezes está envolvido em alergias fatais?",
-   "fonte": "Estadão",
-   "data": "2026-11-29T13:00:00.000Z",
-   "url": "https://www.estadao.com.br/pulsa/nutricao/por-que-o-camarao-muitas-vezes-esta-envolvido-em-alergias-fatais/",
-   "verificado": true
   }
  ],
  "pendentes": [
+  {
+   "status": "pendente",
+   "titulo": "Alergia alimentar na infância e vida adulta",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/tv/pulsa/alergia-alimentar-na-infancia-e-vida-adulta/",
+   "motivo": "data de publicação não encontrada na página (meta tags ausentes)"
+  },
   {
    "status": "pendente",
    "titulo": "É asma ou bronquite? Entender a diferença salva vidas",
@@ -139,29 +146,43 @@
    "fonte": "Estadão",
    "url": "https://www.estadao.com.br/em-alta/emais/gente/janaina-barbosa-morreu-apos-choque-anafilatico-revela-amiga-nprec/",
    "motivo": "data de publicação não encontrada na página (meta tags ausentes)"
+  },
+  {
+   "status": "pendente",
+   "titulo": "O que é choque anafilático? Entenda causas, riscos e quem é mais afetado",
+   "fonte": "Band",
+   "url": "https://www.band.com.br/saude/o-que-e-choque-anafilatico-entenda-causas-riscos-e-quem-e-mais-afetado",
+   "motivo": "página retornou HTTP 403"
   }
  ],
  "excluidos": [
+  {
+   "status": "excluido",
+   "motivo": "publicação fora da janela de 7 dias",
+   "titulo": "Homem morre por reação alérgica após ser picado por formiga em Goiás",
+   "fonte": "CNN Brasil",
+   "url": "https://www.cnnbrasil.com.br/nacional/centro-oeste/go/homem-morre-por-reacao-alergica-apos-ser-picado-por-formiga-em-goias/"
+  },
+  {
+   "status": "excluido",
+   "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "Mercado da imunoterapia para alergia alimentar no Brasil: Tamanho, Tendências e Previsão até 2035",
+   "fonte": "IndexBox",
+   "url": "https://www.indexbox.io/pt-br/store/brazil-food-allergy-immunotherapy-market-analysis-forecast-size-trends-and-insights/"
+  },
+  {
+   "status": "excluido",
+   "motivo": "veículo estrangeiro",
+   "titulo": "Acesso a soluções para apoiar o tratamento da dermatite atópica em crianças.",
+   "fonte": "Vietnam.vn",
+   "url": "https://www.vietnam.vn/pt/tiep-can-nhung-giai-phap-ho-tro-quan-ly-viem-da-co-dia-o-tre-em"
+  },
   {
    "status": "excluido",
    "motivo": "domínio fora da lista de mídia brasileira",
    "titulo": "Estudo encontra nichos imunes ocultos na dermatite atópica e psoríase",
    "fonte": "Afya | Home",
    "url": "https://portal.afya.com.br/dermatologia/estudo-encontra-nichos-imunes-ocultos-na-dermatite-atopica-e-psoriase"
-  },
-  {
-   "status": "excluido",
-   "motivo": "veículo estrangeiro",
-   "titulo": "Fórum Médico Internacional APAAACI 2026: Long Chau apresenta um modelo para a prevenção e o tratamento da asma brônquica.",
-   "fonte": "Vietnam.vn",
-   "url": "https://www.vietnam.vn/pt/dien-dan-y-khoa-quoc-te-apaaaci-2026-long-chau-gioi-thieu-mo-hinh-du-phong-va-quan-ly-hen-phe-quan"
-  },
-  {
-   "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Espirros ao chegar à casa de praia? Saiba como evitar crises alérgicas nas crianças",
-   "fonte": "HC Notícias",
-   "url": "https://hcnoticias.com.br/geral/espirros-ao-chegar-a-casa-de-praia-saiba-como-evitar-crises-alergicas-nas-criancas-200161"
   },
   {
    "status": "excluido",
@@ -179,20 +200,6 @@
   },
   {
    "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "ASBAI esclarece sobre as alergias mais prevalentes no Brasil",
-   "fonte": "niddedigital.com",
-   "url": "https://niddedigital.com/asbai-esclarece-sobre-as-alergias-mais-prevalentes-no-brasil/"
-  },
-  {
-   "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Alergias exigem cuidados redobrados durante viagens e festas de fim de ano",
-   "fonte": "082noticias.com",
-   "url": "https://082noticias.com/destaque/alergias-exigem-cuidados-redobrados-durante-viagens-e-festas-de-fim-de-ano/"
-  },
-  {
-   "status": "excluido",
    "motivo": "veículo estrangeiro",
    "titulo": "Por que as crianças nascidas de mães infectadas com hepatite B precisam de vacinação e imunoglobulina?",
    "fonte": "Vietnam.vn",
@@ -204,13 +211,6 @@
    "titulo": "Picadas de insetos: quando a alergia pode ser perigosa e como saber a hora de ir ao médico",
    "fonte": "bra1.com.br",
    "url": "https://www.bra1.com.br/geral/id-741009/picadas_de_insetos__quando_a_alergia_pode_ser_perigosa_e_como_saber_a_hora_de_ir_ao_medico"
-  },
-  {
-   "status": "excluido",
-   "motivo": "fonte institucional/científica, não jornalística",
-   "titulo": "Cuidados com a dermatite atópica é tema do Alô Alece dessa terça-feira",
-   "fonte": "ALECE",
-   "url": "https://www.al.ce.gov.br/noticias/54585-cuidados-com-a-dermatite-atopica-e-tema-do-alo-alece-dessa-terca-feira"
   },
   {
    "status": "excluido",
@@ -229,20 +229,6 @@
   {
    "status": "excluido",
    "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Como você pode desenvolver alergias depois de adulto",
-   "fonte": "BBC",
-   "url": "https://www.bbc.com/portuguese/articles/cwm25jv1r3vdo"
-  },
-  {
-   "status": "excluido",
-   "motivo": "fonte institucional/científica, não jornalística",
-   "titulo": "Boletim: Prevenção à asma no inverno / Consulta pública para o Rodoanel Norte / Cemig vai enviar fatura por e-mail",
-   "fonte": "Agência Minas",
-   "url": "https://www.agenciaminas.mg.gov.br/multimidia/audio/boletim-prevencao-a-asma-no-inverno-consulta-publica-para-o-rodoanel-norte-cemig-vai-enviar-fatura-por-e-mail-80524"
-  },
-  {
-   "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
    "titulo": "Campanha cobra medicamentos para dermatite atópica no SUS",
    "fonte": "Senado Federal",
    "url": "https://www12.senado.leg.br/radio/1/conexao-senado/2026/12/04/campanha-cobra-medicamentos-para-dermatite-atopica-no-sus"
@@ -253,13 +239,6 @@
    "titulo": "Diretriz dos EUA de urticária crônica inclui novas terapias",
    "fonte": "Afya | Home",
    "url": "https://portal.afya.com.br/dermatologia/diretriz-dos-eua-de-urticaria-cronica-inclui-novas-terapias"
-  },
-  {
-   "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Campanha cobra compra de medicamentos para crianças e adolescentes com dermatite atópica pelo SUS",
-   "fonte": "BNews RN",
-   "url": "https://www.bnewsrn.com.br/noticias/geral/campanha-cobra-compra-de-medicamentos-para-criancas-e-adolescentes-com-dermatite-atopica-pelo-sus.html"
   },
   {
    "status": "excluido",
@@ -281,6 +260,41 @@
    "titulo": "Estudo identifica proteína G-CSF como possível alvo de novos tratamentos para crises de asma",
    "fonte": "Agora RN",
    "url": "https://agorarn.com.br/saude/proteina-g-csf-alvo-tratamento-crises-asma/"
+  },
+  {
+   "status": "excluido",
+   "motivo": "fonte institucional/científica, não jornalística",
+   "titulo": "Rondônia é destaque em encontro nacional sobre preceptoria em Alergia à Proteína do Leite de Vaca",
+   "fonte": "ro.gov.br",
+   "url": "https://rondonia.ro.gov.br/rondonia-e-destaque-em-encontro-nacional-sobre-preceptoria-em-alergia-a-proteina-do-leite-de-vaca/"
+  },
+  {
+   "status": "excluido",
+   "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "Campanha cobra do Ministério da Saúde compra de remédios contra dermatite atópica aprovados há um ano",
+   "fonte": "istoae.com.br",
+   "url": "https://istoae.com.br/noticia/6267/campanha-cobra-do-ministerio-da-saude-compra-de-remedios-contra-dermatite-atopica-aprovados-ha-um-ano"
+  },
+  {
+   "status": "excluido",
+   "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "Entenda a diferença entre asma e bronquite",
+   "fonte": "Portal A12",
+   "url": "https://a12.com/tv/comportamento/entenda-a-diferenca-entre-asma-e-bronquite-29-06-2023-07-43-20/"
+  },
+  {
+   "status": "excluido",
+   "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "Dermatite atópica no verão: por que calor e suor agravam a pele idosa",
+   "fonte": "viva.com.br",
+   "url": "https://viva.com.br/saude-e-bem-estar/dermatite-atopica-no-verao-por-que-calor-e-suor-agravam-a-pele-idosa.html"
+  },
+  {
+   "status": "excluido",
+   "motivo": "publicação fora da janela de 7 dias",
+   "titulo": "Surto de alergia afeta 112 pessoas e pode estar relacionado a mariposas no interior de SP",
+   "fonte": "G1",
+   "url": "https://g1.globo.com/sp/sao-carlos-regiao/noticia/2026/11/26/surto-de-alergia-afeta-112-pessoas-e-pode-estar-relacionado-a-mariposas-no-interior-de-sp.ghtml"
   }
  ]
 }
