@@ -1,6 +1,6 @@
 {
- "ultimaTentativa": "2026-12-12T03:55:17.005Z",
- "atualizadoEm": "2026-12-12T03:55:17.005Z",
+ "ultimaTentativa": "2026-12-13T02:31:50.078Z",
+ "atualizadoEm": "2026-12-13T02:31:50.078Z",
  "status": "ok",
  "totalCandidatos": 60,
  "totalVerificados": 4,
@@ -8,6 +8,14 @@
  "totalExcluidos": 48,
  "falhasFonte": [],
  "itens": [
+  {
+   "status": "verificado",
+   "titulo": "Jovem que teve reação alérgica grave após cheirar pimenta é internada em Goiânia",
+   "fonte": "G1",
+   "data": "2026-12-12T13:41:36.784Z",
+   "url": "https://g1.globo.com/go/goias/noticia/2026/12/12/jovem-que-teve-reacao-alergica-grave-apos-cheirar-pimenta-e-internada-em-goiania.ghtml",
+   "verificado": true
+  },
   {
    "status": "verificado",
    "titulo": "Após comer um sanduíche, homem morre de alergia rara à carne desencadeada por picadas de carrapato no Missouri",
@@ -87,17 +95,16 @@
    "data": "2026-11-30T13:48:56.000Z",
    "url": "https://www.terra.com.br/noticias/mundo/adolescente-morre-apos-reacao-alergica-a-pizza-com-queijo-e-causa-comocao-na-italia,3749704eb80e32dfe87f199eb93f6922knry2bvt.html",
    "verificado": true
-  },
-  {
-   "status": "verificado",
-   "titulo": "Proteína pode explicar crises de asma desencadeadas por resfriados",
-   "fonte": "Metrópoles",
-   "data": "2026-11-29T14:43:00.000Z",
-   "url": "https://www.metropoles.com/saude/proteina-pode-explicar-crises-de-asma-desencadeadas-por-resfriados",
-   "verificado": true
   }
  ],
  "pendentes": [
+  {
+   "status": "pendente",
+   "titulo": "GO: jovem que teve reação alérgica após cheirar pimenta é internada",
+   "fonte": "Metrópoles",
+   "linkGoogle": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOOG00QlNzR3Y1RWhCdS1CSUxBaFNNc0RGTlphdmlMU0xJSHJMbDhYM1dwVFA1WWRYd2RSUVR2NUtsMV9uUjQtWURRU1dxczBQaTBSb3p6dEw1MUREUk1MQ25HYm1CX051b0RxazZfdWJIT2kzbXVXaGU4elpGQ0xtSWZPX0hwY293QjRMdmE5RkZhZjNPNWFLbjJ2RE1iNFNpZ0E?oc=5",
+   "motivo": "Google Notícias não forneceu assinatura de resolução para este link"
+  },
   {
    "status": "pendente",
    "titulo": "Alergia alimentar na infância e vida adulta",
@@ -128,34 +135,34 @@
   },
   {
    "status": "pendente",
+   "titulo": "Ex-BBB Cacau Colucci: é possível ter alergia ao abacaxi só tocando nele?",
+   "fonte": "O GLOBO",
+   "url": "https://oglobo.globo.com/saude/noticia/2026/11/11/ex-bbb-cacau-colucci-e-possivel-ter-alergia-com-abacaxi-so-tocando-nele.ghtml",
+   "motivo": "data de publicação não encontrada na página (meta tags ausentes)"
+  },
+  {
+   "status": "pendente",
+   "titulo": "Estudo aponta que um em cada três bebês diagnosticados com alergia a amendoim não tem a condição",
+   "fonte": "O GLOBO",
+   "url": "https://oglobo.globo.com/saude/noticia/2026/11/06/estudo-aponta-que-um-em-cada-tres-bebes-diagnosticados-com-alergia-a-amendoim-nao-tem-a-condicao.ghtml",
+   "motivo": "data de publicação não encontrada na página (meta tags ausentes)"
+  },
+  {
+   "status": "pendente",
    "titulo": "Apresentadora Janaína Barbosa morreu após choque anafilático; entenda a reação alérgica",
    "fonte": "O GLOBO",
    "url": "https://oglobo.globo.com/saude/noticia/2026/11/05/apresentadora-janaina-barbosa-morreu-apos-choque-anafilatico-entenda-a-reacao-alergica.ghtml",
    "motivo": "data de publicação não encontrada na página (meta tags ausentes)"
-  },
-  {
-   "status": "pendente",
-   "titulo": "O que é choque anafilático, apontado como causa da morte de Janaína Barbosa",
-   "fonte": "Estadão",
-   "url": "https://www.estadao.com.br/em-alta/pulsa/medicina-e-estudos/o-que-e-choque-anafilatico-apontado-como-causa-da-morte-de-janaina-barbosa/",
-   "motivo": "data de publicação não encontrada na página (meta tags ausentes)"
-  },
-  {
-   "status": "pendente",
-   "titulo": "Janaína Barbosa morreu após choque anafilático, diz amiga",
-   "fonte": "Estadão",
-   "url": "https://www.estadao.com.br/em-alta/emais/gente/janaina-barbosa-morreu-apos-choque-anafilatico-revela-amiga-nprec/",
-   "motivo": "data de publicação não encontrada na página (meta tags ausentes)"
-  },
-  {
-   "status": "pendente",
-   "titulo": "O que é choque anafilático? Entenda causas, riscos e quem é mais afetado",
-   "fonte": "Band",
-   "url": "https://www.band.com.br/saude/o-que-e-choque-anafilatico-entenda-causas-riscos-e-quem-e-mais-afetado",
-   "motivo": "página retornou HTTP 403"
   }
  ],
  "excluidos": [
+  {
+   "status": "excluido",
+   "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "Jovem que sofreu reação alérgica grave após cheirar pimenta volta a ser internada em Goiânia",
+   "fonte": "Diário da Manhã",
+   "url": "https://www.dm.com.br/cotidiano/jovem-que-sofreu-reacao-alergica-grave-apos-cheirar-pimenta-volta-a-ser-internada-em-goiania/"
+  },
   {
    "status": "excluido",
    "motivo": "publicação fora da janela de 7 dias",
@@ -172,6 +179,13 @@
   },
   {
    "status": "excluido",
+   "motivo": "publicação fora da janela de 7 dias",
+   "titulo": "Ex-BBB Cacau Colucci tem reação alérgica na pele após tocar em abacaxi; médica explica quando se preocupar",
+   "fonte": "Gshow",
+   "url": "https://gshow.globo.com/comportamento/saude/noticia/ex-bbb-cacau-colucci-tem-reacao-alergica-na-pele-apos-tocar-em-abacaxi-medica-explica-quando-se-preocupar.ghtml"
+  },
+  {
+   "status": "excluido",
    "motivo": "veículo estrangeiro",
    "titulo": "Acesso a soluções para apoiar o tratamento da dermatite atópica em crianças.",
    "fonte": "Vietnam.vn",
@@ -183,6 +197,13 @@
    "titulo": "Estudo encontra nichos imunes ocultos na dermatite atópica e psoríase",
    "fonte": "Afya | Home",
    "url": "https://portal.afya.com.br/dermatologia/estudo-encontra-nichos-imunes-ocultos-na-dermatite-atopica-e-psoriase"
+  },
+  {
+   "status": "excluido",
+   "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "Alergia alimentar na infância: o que combinar antes da ceia?",
+   "fonte": "Gazeta da Semana",
+   "url": "https://gazetadasemana.com.br/noticia/313076/alergia-alimentar-na-infancia-o-que-combinar-antes-da-ceia"
   },
   {
    "status": "excluido",
@@ -242,13 +263,6 @@
   },
   {
    "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Campanha cobra remédios de dermatite atópica parados há 1 ano no SUS",
-   "fonte": "TV Sim Brasil",
-   "url": "https://tvsimbrasil.com.br/brasil/saude/noticia/2026/12/03/campanha-cobra-remedios-dermatite-atopica-parados-1-ano-sus"
-  },
-  {
-   "status": "excluido",
    "motivo": "publicação fora da janela de 7 dias",
    "titulo": "Por que alimentos já conhecidos pelo corpo podem disparar reações alérgicas?",
    "fonte": "Estadão",
@@ -278,23 +292,9 @@
   {
    "status": "excluido",
    "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Entenda a diferença entre asma e bronquite",
-   "fonte": "Portal A12",
-   "url": "https://a12.com/tv/comportamento/entenda-a-diferenca-entre-asma-e-bronquite-29-06-2023-07-43-20/"
-  },
-  {
-   "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Dermatite atópica no verão: por que calor e suor agravam a pele idosa",
-   "fonte": "viva.com.br",
-   "url": "https://viva.com.br/saude-e-bem-estar/dermatite-atopica-no-verao-por-que-calor-e-suor-agravam-a-pele-idosa.html"
-  },
-  {
-   "status": "excluido",
-   "motivo": "publicação fora da janela de 7 dias",
-   "titulo": "Surto de alergia afeta 112 pessoas e pode estar relacionado a mariposas no interior de SP",
-   "fonte": "G1",
-   "url": "https://g1.globo.com/sp/sao-carlos-regiao/noticia/2026/11/26/surto-de-alergia-afeta-112-pessoas-e-pode-estar-relacionado-a-mariposas-no-interior-de-sp.ghtml"
+   "titulo": "Adolescente morre após reação alérgica a pizza com queijo e causa comoção na Itália",
+   "fonte": "ANSA Brasil",
+   "url": "https://ansabrasil.com.br/brasil/noticias/variedades/2026/11/30/adolescente-morre-apos-reacao-alergica-a-pizza-com-queijo-e-causa-comocao_af3dac7c-0486-4feb-bb08-029f793ab016.html"
   }
  ]
 }
