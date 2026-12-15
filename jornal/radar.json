@@ -1,13 +1,45 @@
 {
- "ultimaTentativa": "2026-12-14T02:18:37.576Z",
- "atualizadoEm": "2026-12-14T02:18:37.576Z",
+ "ultimaTentativa": "2026-12-15T08:11:54.147Z",
+ "atualizadoEm": "2026-12-15T08:11:54.147Z",
  "status": "ok",
  "totalCandidatos": 60,
- "totalVerificados": 4,
- "totalPendentes": 9,
+ "totalVerificados": 8,
+ "totalPendentes": 5,
  "totalExcluidos": 47,
  "falhasFonte": [],
  "itens": [
+  {
+   "status": "verificado",
+   "titulo": "Entenda a alergia à proteína do leite de vaca",
+   "fonte": "G1",
+   "data": "2026-12-14T18:00:47.000Z",
+   "url": "https://g1.globo.com/to/tocantins/videos-ja-1-edicao-to/video/entenda-a-alergia-a-proteina-do-leite-de-vaca-15333710.ghtml",
+   "verificado": true
+  },
+  {
+   "status": "verificado",
+   "titulo": "Alergia alimentar pode causar reações graves e exige cuidados",
+   "fonte": "G1",
+   "data": "2026-12-14T11:47:24.000Z",
+   "url": "https://g1.globo.com/google/amp/pe/pernambuco/bom-dia-pe/video/alergia-alimentar-pode-causar-reacoes-graves-e-exige-cuidados-15332028.ghtml",
+   "verificado": true
+  },
+  {
+   "status": "verificado",
+   "titulo": "Pequeno Hariel enfrenta batalha contra dermatite atópica grave",
+   "fonte": "Terra",
+   "data": "2026-12-14T11:00:27.000Z",
+   "url": "https://www.terra.com.br/noticias/pequeno-hariel-enfrenta-batalha-contra-dermatite-atopica-grave,41aff966dad48131123c3f3b0854d26db6m2v814.html",
+   "verificado": true
+  },
+  {
+   "status": "verificado",
+   "titulo": "Jovem que teve reação alérgica grave após cheirar pimenta tem infecção e lesão na pele, diz padrasto",
+   "fonte": "G1",
+   "data": "2026-12-14T10:01:01.938Z",
+   "url": "https://g1.globo.com/go/goias/noticia/2026/12/14/jovem-que-teve-reacao-alergica-grave-apos-cheirar-pimenta-tem-infeccao-e-lesao-na-pele-diz-padrasto.ghtml",
+   "verificado": true
+  },
   {
    "status": "verificado",
    "titulo": "Mãe de jovem que teve reação alérgica grave após cheirar pimenta se emociona ao explicar nova internação: ‘Ela é forte’",
@@ -63,38 +95,6 @@
    "data": "2026-12-03T08:56:40.000Z",
    "url": "https://www.terra.com.br/vida-e-estilo/saude/excesso-de-histamina-em-alimentos-pode-provocar-sintomas-semelhantes-aos-de-uma-alergia,5b2739e13454baef450a9ef1bd75dea6nm1ll0qb.html",
    "verificado": true
-  },
-  {
-   "status": "verificado",
-   "titulo": "Asma ou bronquite? Entenda as diferenças e saiba como identificar",
-   "fonte": "Terra",
-   "data": "2026-12-02T21:25:09.000Z",
-   "url": "https://www.terra.com.br/vida-e-estilo/saude/asma-ou-bronquite-entenda-as-diferencas-e-saiba-como-identificar,85ca417164d10e0124db7f64bc513993sbhrv0it.html",
-   "verificado": true
-  },
-  {
-   "status": "verificado",
-   "titulo": "Por que alimentos já conhecidos pelo corpo podem disparar reações alérgicas?",
-   "fonte": "Estadão",
-   "data": "2026-12-02T19:39:00.000Z",
-   "url": "https://www.estadao.com.br/pulsa/nutricao/por-que-alimentos-ja-conhecidos-pelo-corpo-podem-disparar-reacoes-alergicas/",
-   "verificado": true
-  },
-  {
-   "status": "verificado",
-   "titulo": "É asma ou bronquite? Entender a diferença salva vidas",
-   "fonte": "Estadão",
-   "data": "2026-12-01T19:00:00.000Z",
-   "url": "https://www.estadao.com.br/pulsa/medicina-e-estudos/e-asma-ou-bronquite-entender-a-diferenca-salva-vidas/",
-   "verificado": true
-  },
-  {
-   "status": "verificado",
-   "titulo": "Sistema passa a monitorar fumaça e poluição em terras indígenas",
-   "fonte": "agenciabrasil.ebc.com.br",
-   "data": "2026-12-01T14:02:00.000Z",
-   "url": "https://agenciabrasil.ebc.com.br/saude/noticia/2026-12/sistema-passa-a-monitorar-fumaca-e-poluicao-em-terras-indigenas",
-   "verificado": true
   }
  ],
  "pendentes": [
@@ -132,37 +132,58 @@
    "fonte": "O GLOBO",
    "url": "https://oglobo.globo.com/ela/noticia/2026/11/27/ana-castela-aparece-com-labios-inchados-alergia-pode-ser-confundida-com-preenchimento.ghtml",
    "motivo": "data de publicação não encontrada na página (meta tags ausentes)"
-  },
-  {
-   "status": "pendente",
-   "titulo": "Apresentadora Janaína Barbosa morreu após choque anafilático; entenda a reação alérgica",
-   "fonte": "O GLOBO",
-   "url": "https://oglobo.globo.com/saude/noticia/2026/11/05/apresentadora-janaina-barbosa-morreu-apos-choque-anafilatico-entenda-a-reacao-alergica.ghtml",
-   "motivo": "data de publicação não encontrada na página (meta tags ausentes)"
-  },
-  {
-   "status": "pendente",
-   "titulo": "O que é choque anafilático, apontado como causa da morte de Janaína Barbosa",
-   "fonte": "Estadão",
-   "url": "https://www.estadao.com.br/em-alta/pulsa/medicina-e-estudos/o-que-e-choque-anafilatico-apontado-como-causa-da-morte-de-janaina-barbosa/",
-   "motivo": "data de publicação não encontrada na página (meta tags ausentes)"
-  },
-  {
-   "status": "pendente",
-   "titulo": "Janaína Barbosa morreu após choque anafilático, diz amiga",
-   "fonte": "Estadão",
-   "url": "https://www.estadao.com.br/em-alta/emais/gente/janaina-barbosa-morreu-apos-choque-anafilatico-revela-amiga-nprec/",
-   "motivo": "data de publicação não encontrada na página (meta tags ausentes)"
-  },
-  {
-   "status": "pendente",
-   "titulo": "O que é choque anafilático? Entenda causas, riscos e quem é mais afetado",
-   "fonte": "Band",
-   "url": "https://www.band.com.br/saude/o-que-e-choque-anafilatico-entenda-causas-riscos-e-quem-e-mais-afetado",
-   "motivo": "página retornou HTTP 403"
   }
  ],
  "excluidos": [
+  {
+   "status": "excluido",
+   "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "Mudanças de temperatura e sintomas respiratórios: como diferenciar rinite, gripe e resfriado",
+   "fonte": "Guia da Farmácia",
+   "url": "https://guiadafarmacia.com.br/mudancas-de-temperatura-e-sintomas-respiratorios-como-diferenciar-rinite-gripe-e-resfriado/"
+  },
+  {
+   "status": "excluido",
+   "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "Anvisa amplia uso de medicamentos contra bronquiolite, dermatite atópica e mieloma múltiplo",
+   "fonte": "Âncora 1",
+   "url": "https://ancora1.com/noticias/anvisa-amplia-uso-de-medicamentos-contra-bronquiolite-dermatite-atpica-e-mieloma-mltiplo"
+  },
+  {
+   "status": "excluido",
+   "motivo": "veículo estrangeiro",
+   "titulo": "Santiago Quirce pede tratamentos mais eficientes para a asma grave e a rinossinusite",
+   "fonte": "Demócrata",
+   "url": "https://www.democrata.es/pt/saude/santiago-quirce-pede-tratamentos-mais-eficientes-para-a-asma-grave-e-a-rinossinusite/"
+  },
+  {
+   "status": "excluido",
+   "motivo": "fonte institucional/científica, não jornalística",
+   "titulo": "Alergia a pets vai além do pelo: o que causa os sintomas e como investigar | SEGS Portal Nacional de...",
+   "fonte": "SEGS Portal Nacional",
+   "url": "https://www.segs.com.br/demais/461073-alergia-a-pets-vai-alem-do-pelo-o-que-causa-os-sintomas-e-como-investigar"
+  },
+  {
+   "status": "excluido",
+   "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "Saúde Imunológica #9: Duração do tratamento com imunoglobulina depende do tipo de imunodeficiência",
+   "fonte": "Jornal da USP",
+   "url": "https://jornal.usp.br/podcast/saude-imunologica-9-duracao-do-tratamento-com-imunoglobulina-depende-do-tipo-de-imunodeficiencia/"
+  },
+  {
+   "status": "excluido",
+   "motivo": "veículo estrangeiro",
+   "titulo": "Especialistas exigem no Senado priorizar a dermatite atópica moderada não controlada",
+   "fonte": "Demócrata",
+   "url": "https://www.democrata.es/pt/saude/especialistas-exigem-no-senado-priorizar-a-dermatite-atopica-moderada-nao-controlada/"
+  },
+  {
+   "status": "excluido",
+   "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "Instituto de Alergia e Doenças Infecciosas dos EUA oferece oportunidade de colaboração para jovens pesquisadores",
+   "fonte": "Agência FAPESP",
+   "url": "https://agencia.fapesp.br/instituto-de-alergia-e-doencas-infecciosas-dos-eua-oferece-oportunidade-de-colaboracao-para-jovens-pesquisadores/59813"
+  },
   {
    "status": "excluido",
    "motivo": "domínio fora da lista de mídia brasileira",
@@ -176,13 +197,6 @@
    "titulo": "Homem morre por reação alérgica após ser picado por formiga em Goiás",
    "fonte": "CNN Brasil",
    "url": "https://www.cnnbrasil.com.br/nacional/centro-oeste/go/homem-morre-por-reacao-alergica-apos-ser-picado-por-formiga-em-goias/"
-  },
-  {
-   "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Mercado da imunoterapia para alergia alimentar no Brasil: Tamanho, Tendências e Previsão até 2035",
-   "fonte": "IndexBox",
-   "url": "https://www.indexbox.io/pt-br/store/brazil-food-allergy-immunotherapy-market-analysis-forecast-size-trends-and-insights/"
   },
   {
    "status": "excluido",
@@ -211,13 +225,6 @@
    "titulo": "Picada de mosquito que incha demais: quando a reação é alergia e quando merece atenção",
    "fonte": "Tua Saúde",
    "url": "https://www.tuasaude.com/news/2026/12/09/picada-mosquito-incha-demais-quando-reacao-alergia-quando/"
-  },
-  {
-   "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Picadas de insetos: quando a alergia pode ser perigosa e como saber a hora de ir ao médico",
-   "fonte": "bra1.com.br",
-   "url": "https://www.bra1.com.br/geral/id-741009/picadas_de_insetos__quando_a_alergia_pode_ser_perigosa_e_como_saber_a_hora_de_ir_ao_medico"
   },
   {
    "status": "excluido",
@@ -256,52 +263,17 @@
   },
   {
    "status": "excluido",
-   "motivo": "publicação fora da janela de 7 dias",
-   "titulo": "Asma ou bronquite? Entenda as diferenças e saiba como identificar",
-   "fonte": "Terra",
-   "url": "https://www.terra.com.br/vida-e-estilo/saude/asma-ou-bronquite-entenda-as-diferencas-e-saiba-como-identificar,85ca417164d10e0124db7f64bc513993sbhrv0it.html"
-  },
-  {
-   "status": "excluido",
-   "motivo": "publicação fora da janela de 7 dias",
-   "titulo": "Por que alimentos já conhecidos pelo corpo podem disparar reações alérgicas?",
-   "fonte": "Estadão",
-   "url": "https://www.estadao.com.br/pulsa/nutricao/por-que-alimentos-ja-conhecidos-pelo-corpo-podem-disparar-reacoes-alergicas/"
+   "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "Campanha cobra compra de medicamentos para crianças e adolescentes com dermatite atópica pelo SUS",
+   "fonte": "BNews RN",
+   "url": "https://www.bnewsrn.com.br/noticias/geral/campanha-cobra-compra-de-medicamentos-para-criancas-e-adolescentes-com-dermatite-atopica-pelo-sus.html"
   },
   {
    "status": "excluido",
    "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Estudo identifica proteína G-CSF como possível alvo de novos tratamentos para crises de asma",
-   "fonte": "Agora RN",
-   "url": "https://agorarn.com.br/saude/proteina-g-csf-alvo-tratamento-crises-asma/"
-  },
-  {
-   "status": "excluido",
-   "motivo": "fonte institucional/científica, não jornalística",
-   "titulo": "Rondônia é destaque em encontro nacional sobre preceptoria em Alergia à Proteína do Leite de Vaca",
-   "fonte": "Governo de Rondônia",
-   "url": "https://rondonia.ro.gov.br/rondonia-e-destaque-em-encontro-nacional-sobre-preceptoria-em-alergia-a-proteina-do-leite-de-vaca/"
-  },
-  {
-   "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Entenda a diferença entre asma e bronquite",
-   "fonte": "Portal A12",
-   "url": "https://a12.com/tv/comportamento/entenda-a-diferenca-entre-asma-e-bronquite-29-06-2023-07-43-20/"
-  },
-  {
-   "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Dermatite atópica no verão: por que calor e suor agravam a pele idosa",
-   "fonte": "viva.com.br",
-   "url": "https://viva.com.br/saude-e-bem-estar/dermatite-atopica-no-verao-por-que-calor-e-suor-agravam-a-pele-idosa.html"
-  },
-  {
-   "status": "excluido",
-   "motivo": "publicação fora da janela de 7 dias",
-   "titulo": "Surto de alergia afeta 112 pessoas e pode estar relacionado a mariposas no interior de SP",
-   "fonte": "G1",
-   "url": "https://g1.globo.com/sp/sao-carlos-regiao/noticia/2026/11/26/surto-de-alergia-afeta-112-pessoas-e-pode-estar-relacionado-a-mariposas-no-interior-de-sp.ghtml"
+   "titulo": "Calor, ar-condicionado e baixa umidade podem agravar rinite alérgica; veja como evitar crises",
+   "fonte": "Jornal Correio",
+   "url": "https://www.correio24horas.com.br/saude/calor-ar-condicionado-e-baixa-umidade-podem-agravar-rinite-alergica-veja-como-evitar-crises-1226"
   }
  ]
 }
