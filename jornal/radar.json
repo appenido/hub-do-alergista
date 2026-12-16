@@ -1,6 +1,6 @@
 {
- "ultimaTentativa": "2026-12-15T08:11:54.147Z",
- "atualizadoEm": "2026-12-15T08:11:54.147Z",
+ "ultimaTentativa": "2026-12-16T04:54:50.565Z",
+ "atualizadoEm": "2026-12-16T04:54:50.565Z",
  "status": "ok",
  "totalCandidatos": 60,
  "totalVerificados": 8,
@@ -8,6 +8,22 @@
  "totalExcluidos": 47,
  "falhasFonte": [],
  "itens": [
+  {
+   "status": "verificado",
+   "titulo": "Alergia ou intolerância?: entenda a diferença e saiba o que fazer em caso de reação grave",
+   "fonte": "G1",
+   "data": "2026-12-15T15:43:55.000Z",
+   "url": "https://g1.globo.com/pa/santarem-regiao/videos-bom-dia-tapajos/video/alergia-ou-intolerancia-entenda-a-diferenca-e-saiba-o-que-fazer-em-caso-de-reacao-grave-15336210.ghtml",
+   "verificado": true
+  },
+  {
+   "status": "verificado",
+   "titulo": "Jovem que teve reação alérgica grave após cheirar pimenta é internada novamente",
+   "fonte": "G1",
+   "data": "2026-12-15T14:08:58.000Z",
+   "url": "https://g1.globo.com/go/goias/videos-bom-dia-go/video/jovem-que-teve-reacao-alergica-grave-apos-cheirar-pimenta-e-internada-novamente-15336018.ghtml",
+   "verificado": true
+  },
   {
    "status": "verificado",
    "titulo": "Entenda a alergia à proteína do leite de vaca",
@@ -50,14 +66,6 @@
   },
   {
    "status": "verificado",
-   "titulo": "GO: jovem que teve reação alérgica após cheirar pimenta é internada",
-   "fonte": "Metrópoles",
-   "data": "2026-12-12T18:55:00.000Z",
-   "url": "https://www.metropoles.com/brasil/go-jovem-que-teve-reacao-alergica-apos-cheirar-pimenta-e-internada",
-   "verificado": true
-  },
-  {
-   "status": "verificado",
    "titulo": "Após comer um sanduíche, homem morre de alergia rara à carne desencadeada por picadas de carrapato no Missouri",
    "fonte": "R7",
    "data": "2026-12-08T19:06:28.362Z",
@@ -87,17 +95,16 @@
    "data": "2026-12-06T03:00:00.550Z",
    "url": "https://g1.globo.com/saude/noticia/2026/12/06/como-voce-pode-desenvolver-alergias-depois-de-adulto.ghtml",
    "verificado": true
-  },
-  {
-   "status": "verificado",
-   "titulo": "Excesso de histamina em alimentos pode provocar sintomas semelhantes aos de uma alergia",
-   "fonte": "Terra",
-   "data": "2026-12-03T08:56:40.000Z",
-   "url": "https://www.terra.com.br/vida-e-estilo/saude/excesso-de-histamina-em-alimentos-pode-provocar-sintomas-semelhantes-aos-de-uma-alergia,5b2739e13454baef450a9ef1bd75dea6nm1ll0qb.html",
-   "verificado": true
   }
  ],
  "pendentes": [
+  {
+   "status": "pendente",
+   "titulo": "Homem dos EUA que morreu após comer carne tinha alergia rara causada por carrapatos",
+   "fonte": "Globo",
+   "url": "https://revistagalileu.globo.com/saude/noticia/2026/12/homem-dos-eua-que-morreu-apos-comer-carne-tinha-alergia-rara-causada-por-carrapatos.ghtml",
+   "motivo": "data de publicação não encontrada na página (meta tags ausentes)"
+  },
   {
    "status": "pendente",
    "titulo": "Alergia alimentar: 10 mitos que podem colocar a saúde em risco",
@@ -110,13 +117,6 @@
    "titulo": "Alergia alimentar na infância e vida adulta",
    "fonte": "Estadão",
    "url": "https://www.estadao.com.br/tv/pulsa/alergia-alimentar-na-infancia-e-vida-adulta/",
-   "motivo": "data de publicação não encontrada na página (meta tags ausentes)"
-  },
-  {
-   "status": "pendente",
-   "titulo": "É asma ou bronquite? Entender a diferença salva vidas",
-   "fonte": "Estadão",
-   "url": "https://www.estadao.com.br/em-alta/pulsa/medicina-e-estudos/e-asma-ou-bronquite-entender-a-diferenca-salva-vidas/",
    "motivo": "data de publicação não encontrada na página (meta tags ausentes)"
   },
   {
@@ -138,6 +138,55 @@
   {
    "status": "excluido",
    "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "Chefe de polícia morre após reação alérgica ligada à síndrome alfa-gal nos EUA",
+   "fonte": "Portal MPA",
+   "url": "https://www.sistemampa.com.br/planeta-diario/chefe-de-policia-morre-apos-reacao-alergica-ligada-a-sindrome-alfa-gal-nos-eua/"
+  },
+  {
+   "status": "excluido",
+   "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "Anvisa autoriza medicamento para tratar dermatite atópica em crianças a partir dos 2 anos",
+   "fonte": "Rádio Clube de Canoinhas",
+   "url": "https://www.radioclubedecanoinhas.com.br/anvisa-autoriza-medicamento-para-tratar-dermatite-atopica-em-criancas-a-partir-dos-2-anos"
+  },
+  {
+   "status": "excluido",
+   "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "Tratamento da FMABC permite que crianças com alergia grave voltem a consumir leite",
+   "fonte": "Diário do Grande ABC",
+   "url": "https://www.dgabc.com.br/Noticia/4374443/tratamento-da-fmabc-permite-que-criancas-com-alergia-grave-voltem-a-consumir-leite"
+  },
+  {
+   "status": "excluido",
+   "motivo": "veículo estrangeiro",
+   "titulo": "Idoso sofre choque anafilático grave após ser picado por uma abelha.",
+   "fonte": "Vietnam.vn",
+   "url": "https://www.vietnam.vn/pt/cu-ong-soc-phan-ve-nang-sau-khi-bi-ong-dot"
+  },
+  {
+   "status": "excluido",
+   "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "Vozes do Advocacy apresenta a campanha sobre Dermatite Atópica e faz apelo para disponibilização da medicação no SUS",
+   "fonte": "O LIBERAL REGIONAL",
+   "url": "https://lr1.com.br/cidades/aracatuba/vozes-do-advocacy-apresenta-a-campanha-sobre-dermatite-atopica-e-faz-apelo-para-disponibilizacao-da-medicacao-no-sus/"
+  },
+  {
+   "status": "excluido",
+   "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "Alergia alimentar na vida adulta: os mitos que podem colocar a saúde em risco",
+   "fonte": "Tua Saúde",
+   "url": "https://www.tuasaude.com/news/2026/12/15/alergia-alimentar-vida-adulta-mitos-podem-colocar-saude/"
+  },
+  {
+   "status": "excluido",
+   "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "Oferecer amendoim e leite na infância reduz alergia no sangue aos 7 anos",
+   "fonte": "Tribuna do Paraná",
+   "url": "https://www.tribunapr.com.br/saude-e-bem-estar/oferecer-amendoim-e-leite-na-infancia-reduz-alergia-no-sangue-aos-7-anos/"
+  },
+  {
+   "status": "excluido",
+   "motivo": "domínio fora da lista de mídia brasileira",
    "titulo": "Mudanças de temperatura e sintomas respiratórios: como diferenciar rinite, gripe e resfriado",
    "fonte": "Guia da Farmácia",
    "url": "https://guiadafarmacia.com.br/mudancas-de-temperatura-e-sintomas-respiratorios-como-diferenciar-rinite-gripe-e-resfriado/"
@@ -155,13 +204,6 @@
    "titulo": "Santiago Quirce pede tratamentos mais eficientes para a asma grave e a rinossinusite",
    "fonte": "Demócrata",
    "url": "https://www.democrata.es/pt/saude/santiago-quirce-pede-tratamentos-mais-eficientes-para-a-asma-grave-e-a-rinossinusite/"
-  },
-  {
-   "status": "excluido",
-   "motivo": "fonte institucional/científica, não jornalística",
-   "titulo": "Alergia a pets vai além do pelo: o que causa os sintomas e como investigar | SEGS Portal Nacional de...",
-   "fonte": "SEGS Portal Nacional",
-   "url": "https://www.segs.com.br/demais/461073-alergia-a-pets-vai-alem-do-pelo-o-que-causa-os-sintomas-e-como-investigar"
   },
   {
    "status": "excluido",
@@ -200,17 +242,17 @@
   },
   {
    "status": "excluido",
-   "motivo": "veículo estrangeiro",
-   "titulo": "Acesso a soluções para apoiar o tratamento da dermatite atópica em crianças.",
-   "fonte": "Vietnam.vn",
-   "url": "https://www.vietnam.vn/pt/tiep-can-nhung-giai-phap-ho-tro-quan-ly-viem-da-co-dia-o-tre-em"
-  },
-  {
-   "status": "excluido",
    "motivo": "domínio fora da lista de mídia brasileira",
    "titulo": "Alergia alimentar na infância: o que combinar antes da ceia?",
    "fonte": "Sala da Notícia",
    "url": "https://portal.saladanoticia.com.br/noticia/86071/alergia-alimentar-na-infancia-o-que-combinar-antes-da-ceia"
+  },
+  {
+   "status": "excluido",
+   "motivo": "veículo estrangeiro",
+   "titulo": "Fórum Médico Internacional APAAACI 2026: Long Chau apresenta um modelo para a prevenção e o tratamento da asma brônquica.",
+   "fonte": "Vietnam.vn",
+   "url": "https://www.vietnam.vn/pt/dien-dan-y-khoa-quoc-te-apaaaci-2026-long-chau-gioi-thieu-mo-hinh-du-phong-va-quan-ly-hen-phe-quan"
   },
   {
    "status": "excluido",
@@ -222,16 +264,9 @@
   {
    "status": "excluido",
    "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Picada de mosquito que incha demais: quando a reação é alergia e quando merece atenção",
-   "fonte": "Tua Saúde",
-   "url": "https://www.tuasaude.com/news/2026/12/09/picada-mosquito-incha-demais-quando-reacao-alergia-quando/"
-  },
-  {
-   "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Campanha conscientiza sobre Dermatite Atópica e faz apelo para disponibilização da medicação no SUS",
-   "fonte": "niddedigital.com",
-   "url": "https://niddedigital.com/campanha-conscientiza-sobre-dermatite-atopica-e-faz-apelo-para-disponibilizacao-da-medicacao-no-sus/"
+   "titulo": "Campanha alerta para falta de medicamentos de dermatite atópica no SUS",
+   "fonte": "bra1.com.br",
+   "url": "https://www.bra1.com.br/geral/id-739830/campanha_alerta_para_falta_de_medicamentos_de_dermatite_atopica_no_sus"
   },
   {
    "status": "excluido",
@@ -239,41 +274,6 @@
    "titulo": "Anafilaxia: os primeiros minutos da reação alérgica grave e os sinais que pedem socorro imediato",
    "fonte": "Tua Saúde",
    "url": "https://www.tuasaude.com/news/2026/12/06/anafilaxia-os-primeiros-minutos-da-reacao-alergica-grave-e-os-sinais-que-pedem-socorro-imediato/"
-  },
-  {
-   "status": "excluido",
-   "motivo": "publicação fora da janela de 7 dias",
-   "titulo": "Gripe, alergia ou dengue? Como diferenciar os sintomas no verão",
-   "fonte": "VEJA SÃO PAULO",
-   "url": "https://vejasp.abril.com.br/saude/gripe-alergia-ou-dengue-como-diferenciar-os-sintomas-no-verao/"
-  },
-  {
-   "status": "excluido",
-   "motivo": "publicação fora da janela de 7 dias",
-   "titulo": "Como você pode desenvolver alergias depois de adulto",
-   "fonte": "G1",
-   "url": "https://g1.globo.com/saude/noticia/2026/12/06/como-voce-pode-desenvolver-alergias-depois-de-adulto.ghtml"
-  },
-  {
-   "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Diretriz dos EUA de urticária crônica inclui novas terapias",
-   "fonte": "Afya | Home",
-   "url": "https://portal.afya.com.br/dermatologia/diretriz-dos-eua-de-urticaria-cronica-inclui-novas-terapias"
-  },
-  {
-   "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Campanha cobra compra de medicamentos para crianças e adolescentes com dermatite atópica pelo SUS",
-   "fonte": "BNews RN",
-   "url": "https://www.bnewsrn.com.br/noticias/geral/campanha-cobra-compra-de-medicamentos-para-criancas-e-adolescentes-com-dermatite-atopica-pelo-sus.html"
-  },
-  {
-   "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Calor, ar-condicionado e baixa umidade podem agravar rinite alérgica; veja como evitar crises",
-   "fonte": "Jornal Correio",
-   "url": "https://www.correio24horas.com.br/saude/calor-ar-condicionado-e-baixa-umidade-podem-agravar-rinite-alergica-veja-como-evitar-crises-1226"
   }
  ]
 }
