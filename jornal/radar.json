@@ -1,13 +1,21 @@
 {
- "ultimaTentativa": "2026-12-16T04:54:50.565Z",
- "atualizadoEm": "2026-12-16T04:54:50.565Z",
+ "ultimaTentativa": "2026-12-16T20:07:30.879Z",
+ "atualizadoEm": "2026-12-16T20:07:30.879Z",
  "status": "ok",
  "totalCandidatos": 60,
- "totalVerificados": 8,
- "totalPendentes": 5,
- "totalExcluidos": 47,
+ "totalVerificados": 9,
+ "totalPendentes": 7,
+ "totalExcluidos": 44,
  "falhasFonte": [],
  "itens": [
+  {
+   "status": "verificado",
+   "titulo": "Prefeitura de Santarém confirma a morte de paciente em decorrência de asma",
+   "fonte": "G1",
+   "data": "2026-12-16T14:56:21.000Z",
+   "url": "https://g1.globo.com/pa/para/videos-bom-dia-para/video/prefeitura-de-santarem-confirma-a-morte-de-paciente-em-decorrencia-de-asma-15339310.ghtml",
+   "verificado": true
+  },
   {
    "status": "verificado",
    "titulo": "Alergia ou intolerância?: entenda a diferença e saiba o que fazer em caso de reação grave",
@@ -37,7 +45,7 @@
    "titulo": "Alergia alimentar pode causar reações graves e exige cuidados",
    "fonte": "G1",
    "data": "2026-12-14T11:47:24.000Z",
-   "url": "https://g1.globo.com/google/amp/pe/pernambuco/bom-dia-pe/video/alergia-alimentar-pode-causar-reacoes-graves-e-exige-cuidados-15332028.ghtml",
+   "url": "https://g1.globo.com/pe/pernambuco/bom-dia-pe/video/alergia-alimentar-pode-causar-reacoes-graves-e-exige-cuidados-15332028.ghtml",
    "verificado": true
   },
   {
@@ -87,17 +95,16 @@
    "data": "2026-12-06T11:00:16.000Z",
    "url": "https://vejasp.abril.com.br/saude/gripe-alergia-ou-dengue-como-diferenciar-os-sintomas-no-verao/",
    "verificado": true
-  },
-  {
-   "status": "verificado",
-   "titulo": "Como você pode desenvolver alergias depois de adulto",
-   "fonte": "G1",
-   "data": "2026-12-06T03:00:00.550Z",
-   "url": "https://g1.globo.com/saude/noticia/2026/12/06/como-voce-pode-desenvolver-alergias-depois-de-adulto.ghtml",
-   "verificado": true
   }
  ],
  "pendentes": [
+  {
+   "status": "pendente",
+   "titulo": "Alergia alimentar: quais sinais indicam que é necessário buscar a emergência?",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/em-alta/pulsa/nutricao/alergia-alimentar-quais-sinais-indicam-que-e-necessario-buscar-a-emergencia/",
+   "motivo": "data de publicação não encontrada na página (meta tags ausentes)"
+  },
   {
    "status": "pendente",
    "titulo": "Homem dos EUA que morreu após comer carne tinha alergia rara causada por carrapatos",
@@ -132,22 +139,36 @@
    "fonte": "O GLOBO",
    "url": "https://oglobo.globo.com/ela/noticia/2026/11/27/ana-castela-aparece-com-labios-inchados-alergia-pode-ser-confundida-com-preenchimento.ghtml",
    "motivo": "data de publicação não encontrada na página (meta tags ausentes)"
+  },
+  {
+   "status": "pendente",
+   "titulo": "Choque anafilático: entenda como um medicamento já utilizado pode provocar reação grave",
+   "fonte": "Jornal Correio",
+   "linkGoogle": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPZmVTWmxTazdub05YVE5sR2g1eTBqV3dxQlNyaWl1VWxxdF9oMW04eFNxdHhQczBsbmFXZXJyWG5yX2pmNHp3UGdVNFBudmpFeWNaclY1d2ZEOUtlQ1V0NXI2NDVGaXNRaFdPZ3lwR3M1RThyckoxeTY4QUEwZC1RWjM2aldnaDUzX19aQ056a010ZnM1a2FCTEdSWUNyRmNlSy1MVjRzemIyM0FBaERVNExRRDFZVmhjMTdQdThHeG1ZeFFHekpBZzhMYw?oc=5",
+   "motivo": "Google Notícias não forneceu assinatura de resolução para este link"
   }
  ],
  "excluidos": [
   {
    "status": "excluido",
    "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Chefe de polícia morre após reação alérgica ligada à síndrome alfa-gal nos EUA",
-   "fonte": "Portal MPA",
-   "url": "https://www.sistemampa.com.br/planeta-diario/chefe-de-policia-morre-apos-reacao-alergica-ligada-a-sindrome-alfa-gal-nos-eua/"
+   "titulo": "FMABC realiza \"Dia V\" para celebrar avanço no tratamento de crianças com alergia grave ao leite",
+   "fonte": "Portal G7 ABC",
+   "url": "https://g7abc.com.br/grande-abc/fmabc-realiza-dia-v-para-celebrar-avanco-no-tratamento-de-criancas-com-alergia-grave-ao-leite"
+  },
+  {
+   "status": "excluido",
+   "motivo": "veículo estrangeiro",
+   "titulo": "Uma picada de abelha causou choque anafilático em um homem de 91 anos.",
+   "fonte": "Vietnam.vn",
+   "url": "https://www.vietnam.vn/pt/mot-vet-ong-dot-gay-soc-phan-ve-o-cu-ong-91-tuoi"
   },
   {
    "status": "excluido",
    "motivo": "domínio fora da lista de mídia brasileira",
    "titulo": "Anvisa autoriza medicamento para tratar dermatite atópica em crianças a partir dos 2 anos",
    "fonte": "Rádio Clube de Canoinhas",
-   "url": "https://www.radioclubedecanoinhas.com.br/anvisa-autoriza-medicamento-para-tratar-dermatite-atopica-em-criancas-a-partir-dos-2-anos"
+   "url": "https://radioclubedecanoinhas.com.br/anvisa-autoriza-medicamento-para-tratar-dermatite-atopica-em-criancas-a-partir-dos-2-anos"
   },
   {
    "status": "excluido",
@@ -249,13 +270,6 @@
   },
   {
    "status": "excluido",
-   "motivo": "veículo estrangeiro",
-   "titulo": "Fórum Médico Internacional APAAACI 2026: Long Chau apresenta um modelo para a prevenção e o tratamento da asma brônquica.",
-   "fonte": "Vietnam.vn",
-   "url": "https://www.vietnam.vn/pt/dien-dan-y-khoa-quoc-te-apaaaci-2026-long-chau-gioi-thieu-mo-hinh-du-phong-va-quan-ly-hen-phe-quan"
-  },
-  {
-   "status": "excluido",
    "motivo": "domínio fora da lista de mídia brasileira",
    "titulo": "Mais de um terço dos bebês diagnosticados com alergia ao amendoim não apresentou reação em novo teste",
    "fonte": "News.med.br",
@@ -264,16 +278,16 @@
   {
    "status": "excluido",
    "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Campanha alerta para falta de medicamentos de dermatite atópica no SUS",
-   "fonte": "bra1.com.br",
-   "url": "https://www.bra1.com.br/geral/id-739830/campanha_alerta_para_falta_de_medicamentos_de_dermatite_atopica_no_sus"
+   "titulo": "Anafilaxia: os primeiros minutos da reação alérgica grave e os sinais que pedem socorro imediato",
+   "fonte": "Tua Saúde",
+   "url": "https://www.tuasaude.com/news/2026/12/06/anafilaxia-os-primeiros-minutos-da-reacao-alergica-grave-e-os-sinais-que-pedem-socorro-imediato/"
   },
   {
    "status": "excluido",
    "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Anafilaxia: os primeiros minutos da reação alérgica grave e os sinais que pedem socorro imediato",
-   "fonte": "Tua Saúde",
-   "url": "https://www.tuasaude.com/news/2026/12/06/anafilaxia-os-primeiros-minutos-da-reacao-alergica-grave-e-os-sinais-que-pedem-socorro-imediato/"
+   "titulo": "Como você pode desenvolver alergias depois de adulto",
+   "fonte": "BBC",
+   "url": "https://www.bbc.com/portuguese/articles/cwm25jv1r3vdo"
   }
  ]
 }
