@@ -1,15 +1,21 @@
 {
- "ultimaTentativa": "2026-12-17T17:01:45.737Z",
- "atualizadoEm": "2026-12-17T17:01:45.737Z",
+ "ultimaTentativa": "2026-12-18T16:35:20.521Z",
+ "atualizadoEm": "2026-12-18T16:35:20.521Z",
  "status": "ok",
  "totalCandidatos": 60,
- "totalVerificados": 8,
- "totalPendentes": 17,
- "totalExcluidos": 35,
- "falhasFonte": [
-  "https://saude.abril.com.br/feed/ HTTP 403"
- ],
+ "totalVerificados": 6,
+ "totalPendentes": 11,
+ "totalExcluidos": 43,
+ "falhasFonte": [],
  "itens": [
+  {
+   "status": "verificado",
+   "titulo": "Quais são os alimentos que mais causam alergia?",
+   "fonte": "Estadão",
+   "data": "2026-12-17T22:04:28.000Z",
+   "url": "https://www.estadao.com.br/web-stories/pulsa/nutricao/quais-sao-os-alimentos-que-mais-causam-alergia-nprm/",
+   "verificado": true
+  },
   {
    "status": "verificado",
    "titulo": "Prefeitura de Santarém confirma a morte de paciente em decorrência de asma",
@@ -89,23 +95,15 @@
    "data": "2026-12-07T16:16:00.000Z",
    "url": "https://www.metropoles.com/saude/maratonista-confunde-coceira-com-alergia-e-descobre-ter-linfoma-de-hodgkin",
    "verificado": true
-  },
-  {
-   "status": "verificado",
-   "titulo": "Gripe, alergia ou dengue? Como diferenciar os sintomas no verão",
-   "fonte": "VEJA SÃO PAULO",
-   "data": "2026-12-06T11:00:16.000Z",
-   "url": "https://vejasp.abril.com.br/saude/gripe-alergia-ou-dengue-como-diferenciar-os-sintomas-no-verao/",
-   "verificado": true
   }
  ],
  "pendentes": [
   {
    "status": "pendente",
-   "titulo": "O dano na camada protetora dos vasos sanguíneos abre vias frente à anafilaxia",
-   "fonte": "Demócrata",
-   "linkGoogle": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNWWFQSk05VDB4TTlIWmFtQTN2UER2RDR3VV9NcmxlNHBQS2FUbFk5amdXMkFCMC04RGVSVnRvZ1pKRGp1X05xRGMwZjlLVWwtMjNpOXROd0xkbWdCb0xvSGtCWTlVUnBfclY0MERDUkJjdG9XMnI0bkJ2a1Y0TERqczZ5eDdTSEQ0by1lVnBpeFU5T2dod0dJRHNWaTA2ekhOR2ZpaXlSS21oVmF6SnYzMkRB0gG3AUFVX3lxTFBPdFdoM1plazNOTF9sQXYtU1V0WFYwSk43aDlqMVFacDZkblFOM01nelF3cGZkVXNKRUV0ODF0ejlfaG9WaExEVUtDZHROVDR3V1FJWG01OUtkWVdJbFVtcF9RdEM1SmFZRmdTRVBCTUw1MVZGVjBLUUc0N1ZBbGVTbTRxOFhJWGdreEFVN3hERlZPTDZZN2pydWY4OGNRb0dnTXd2bkxxWGVPbXpFbUxrRHBCM1R6dw?oc=5",
-   "motivo": "Google Notícias não forneceu assinatura de resolução para este link"
+   "titulo": "Conheça os alimentos que mais causam alergia",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/em-alta/web-stories/pulsa/nutricao/quais-sao-os-alimentos-que-mais-causam-alergia-nprm/",
+   "motivo": "data de publicação não encontrada na página (meta tags ausentes)"
   },
   {
    "status": "pendente",
@@ -123,20 +121,6 @@
   },
   {
    "status": "pendente",
-   "titulo": "FMABC realiza \"Dia V\" para celebrar avanço no tratamento de crianças com alergia grave ao leite",
-   "fonte": "Portal G7 ABC",
-   "linkGoogle": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxObTZRMS1MT1ZuUmhVYjI0U01BQm5mSWNwbjk5UDNOQm80bjFyV0thVEtJWkhBZHRDVzNNU3ByRjcwbzdNWXlpT2tKcG55S254aWtBSG5fSDRVNUN6SnVqb29VejlEc0kwVktKclZUbEg4UHJjblpIWGI1N01rbnZVOUhBMnVLX3RBTzFBQ3BUUVJCZVFacDJQMEdlb05TeTdIRl9RaUZpNmNLYlpVZ1JxeDFWQ3Zab3JWZFUtUWdKSllXTG8?oc=5",
-   "motivo": "Google Notícias não forneceu assinatura de resolução para este link"
-  },
-  {
-   "status": "pendente",
-   "titulo": "A dermatite atópica procura uma brecha na agenda política: PSOE, PP e Vox coincidem em exigir uma estratégia nacional",
-   "fonte": "Demócrata",
-   "linkGoogle": "https://news.google.com/rss/articles/CBMipAJBVV95cUxONzlOZE13LTJQdFVZVm9nZmNwenprYlpXLURBN01sRVNfUk53bnBvX2pMWlU3Uncza0hjNTYxeEdVeU9xbVZtQ2dQWnFONk1Nb1lWd3ZiS2xNaWk2QzVOSXRfa0NQeXM2Z19venB3T04zUEZwS010c2lhNWo3MElXeko3SWoxclhXVnFOVHRBNWpoZ3E3ZnkyaHhRamh2RHp0b3I1aEp1ODNPVjc5OXN2VUFZYk51dmlwS1RoQ0ktTFZmbl9NaV9wNmxtTnVfeVJmQXc1dWhRRGF2SEl1LU1LZUNLbkpsNGJ4VER3VGVfWS1OcngzWjFTdVdzaHc4N0VBUWw5MGNBSUtMNWhYd3E1WjN3THdBcXpzN194R1BkdnpmZ0Jn0gGqAkFVX3lxTE1UNTU1WDR1ZVh2SXQ0bWVJZFNHVXRneWtZSENpR1JKV1liU0ZFc1k4TGJwU3MwMDRWVkx1QS00UHdWc3loU1c0X1hfNklzOF9LajJHenR4TGhXNGtGa2VqZy1DN1dlUDFqWmJUY1ZKbjNfQ1RqRUNCVXEwLXB4SXpBeFFsWW9QbkFTN2pCZndfVksyS2IzZWJMODUzWWlOZDZXSGVOM2xET0R2Z2hvdDdacnlXUlc4T19wXzViTWx2WXUxU3ZBSTlSZF91UTlWY0ZIYjdjTnZsNjVjWnVlVFdMZnR4ODcxS0ZxU3NhYTVxOW1rZV8xaVluZExFcUl2SnNjaVlHQzZBTDY5SHBseDk2UjdETTYyT01jRVNwTGVIQ2thUGh6UE9nMXc?oc=5",
-   "motivo": "Google Notícias não forneceu assinatura de resolução para este link"
-  },
-  {
-   "status": "pendente",
    "titulo": "Homem dos EUA que morreu após comer carne tinha alergia rara causada por carrapatos",
    "fonte": "Globo",
    "url": "https://revistagalileu.globo.com/saude/noticia/2026/12/homem-dos-eua-que-morreu-apos-comer-carne-tinha-alergia-rara-causada-por-carrapatos.ghtml",
@@ -144,31 +128,17 @@
   },
   {
    "status": "pendente",
-   "titulo": "Vozes do Advocacy apresenta a campanha sobre Dermatite Atópica e faz apelo para disponibilização da medicação no SUS",
-   "fonte": "O LIBERAL REGIONAL",
-   "linkGoogle": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxOZmItZFZRUjhrWDZwRVVvYW9SbjdqOXM4Y0FmUG03elZFb2YtcVB2T2dKdmFuYS13LTRxN1pYSGlXU2dwYXo4M2kyR2huRXlVUE1qcFV1Y1pSNElDdFh2bF81SkhUR1Y1bklObS0wQ21tNU9wU2xTdENkLTZmUjU2aUZhN0Eyb0loNWJOUHNYTFFuY3l1Q0w5N1o5bmZtZTlfcjQtSXlTaFN4Mk00LVpiRDRma2lQdGpQelgtVFBaMkVscWkyVl9YMHV2bWNtZ283dXNXVjZDYVE2eHdWbE9FYUJCc2hNSlZXR2c?oc=5",
+   "titulo": "Jovem que teve reação alérgica grave após cheirar pimenta é internada novamente",
+   "fonte": "G1",
+   "linkGoogle": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQYWJhZ1RIQ1lLWHFWblhEczlnM2VKZXlET0xOQlJiRE16aUQwa1FFNUVCQ3J2QkZnOWNZNUJmakdxcXhERFAtU2pyb1VPM1pJM0RobFJ1UzUyVllpb1JNdFhVNElBeGJzYkFrcVdRN3Zscy1JSExNMmNNdThYYVhsd2UzeDM2dzlwZzdlT3RSWUxpRTFNcFpRU3lJVzR2VTRWb2k3emZwZ2ZyWmRxX2hRNVBFOFlTSlcxSmFKbUJJZThhNTU2a3ExbThURUtLelNId251MnlUVVdILWhGcEpDckJR0gHwAUFVX3lxTE1pa3JMTjNiMGxHT1lKM0hiZVJBbTdvZlBSSDg2bURldTVaYnkxS1BvMUcyWWU5V0pDcmVaVXZwSkM2d1dqU21OUExnWFJrb3RBNnhqWkdtN3ZlSFpIX3M5Qkd0dV93MktLNzlkeWtTS2ljTDJXQURCYzU4QmN0emlkLXZwZ1V5SVhSZUFkb291LTZvYW02dVBQV3l2RU0yRFAyY19JaE1KUVFRbHp3d3BoOEp5UGFsTHkzS0xhNjhxOUd4T2c5bVRqTGV4amZPVDUzVGpuVHdtNmE3NXhNZUtVMVF3OXRqTGF5ZGZVbnVuMw?oc=5",
    "motivo": "Google Notícias não forneceu assinatura de resolução para este link"
   },
   {
    "status": "pendente",
-   "titulo": "Anvisa amplia uso de medicamentos contra bronquiolite, dermatite atópica e mieloma múltiplo",
-   "fonte": "Âncora 1",
-   "linkGoogle": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxObk5oUjJkM090M2hfb19VVmtMb2hsQ0hZdnYzNEN3eEJpMjcwUFk0NTEyc1dpSWdzOWVacTJESlowc1dobWZ6c2p2U21MZWgycFladWRWWkh5aGxJSEZHbVhOeEhaTnN3ZmJJN1pGbjR5dWpncUxnS0FzaDAycmxRclJaeDRZS2RIT084WFU0M2FkeG9qQXJ4UEdIampJVEtpS2Vmb1RyaXZPUHUtOTBBeXlJTVBmbngt?oc=5",
-   "motivo": "Google Notícias não forneceu assinatura de resolução para este link"
-  },
-  {
-   "status": "pendente",
-   "titulo": "Homem morre por reação alérgica após ser picado por formiga em Goiás",
-   "fonte": "CNN Brasil",
-   "linkGoogle": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPNnFFeExyckVURlZFMndUbE9hZDk2bEpaTEl6UEhqRjRBSkxheVNydEVXM29rNGZUQTRtVFJ4ZEJwSE8yWkxZdHJzVm5wRGNGVDFaaEpraGI1U0lpOGdlU3VDNk9LYXhRSHRhdFAtLVZ5d3UyY1dXaldmYzgxMk5lUWpBY2pfRXNVcm9Qb3ZoaTJJVjQxeDBsdGU0Qk9MbmNIcEF0QXZXTkcyVWVtdDgwaXJ1UVc0V0pMZkIwUGk3N0Q?oc=5",
-   "motivo": "Google Notícias não forneceu assinatura de resolução para este link"
-  },
-  {
-   "status": "pendente",
-   "titulo": "Alergia alimentar na infância: o que combinar antes da ceia?",
-   "fonte": "Sala da Notícia",
-   "linkGoogle": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNTUEzZUdjckVtN1BsYTM4SUdTNlN6dURRUEJLVHhBNDlaM2JRVGt1VEZLRGJlM1hjWTRPMHhLS1ZFbTlSWllVMlo3Z2h3TnhjbGR4N0htOXYtZFdfZlhCSk5qeHVMRnlBRE16U1lXTF9QM00wOTJWTm1XWGE3QjJNZEZPQlJNWVpnZmZ4VE14WVhvVVNLaVY2eDNVZzNQTWd2a1BHdzdjbEZwc3Rp?oc=5",
-   "motivo": "Google Notícias não forneceu assinatura de resolução para este link"
+   "titulo": "Anvisa amplia uso de remédios para vírus respiratório e dermatite atópica",
+   "fonte": "UOL Notícias",
+   "url": "https://noticias.uol.com.br/saude/ultimas-noticias/redacao/2026/12/14/anvisa-amplia-uso-de-remedios-para-virus-respiratorio-e-dermatite.ghtm",
+   "motivo": "página retornou HTTP 403"
   },
   {
    "status": "pendente",
@@ -179,9 +149,9 @@
   },
   {
    "status": "pendente",
-   "titulo": "Campanha alerta para falta de medicamentos de dermatite atópica no SUS",
-   "fonte": "bra1.com.br",
-   "linkGoogle": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPbmM4TkZqUGpzUS15a2hiRFNJX3dNWHk4UC1CajVwMUVZMjl2WWNVX0tZNjhNWG5QNXM5TjQ3MV9GWmNoMllPNGpqZ2kwYk9lZzZZY285Y1R0MmJoOXZ6NkxaZ01YRlBKcEtWRjltUUk4cWQyeFI5REdNM1B3RWtaanJfLU54aE5sNkFfQmEyNkJiSXdzOEppT3ZzRWEtN3VFS1hXLVREaDU2b0ZyTGJj?oc=5",
+   "titulo": "Cuidados com a dermatite atópica é tema do Alô Alece dessa terça-feira",
+   "fonte": "ALECE",
+   "linkGoogle": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQNl9pVnJsRHFnVUZ5WFN3emcyWmZGOVE1VmtRenQ5c0VEVk1TTjBBRXQtU1h5R0poWXVTdHd0MnpxR0hzZVJYWndhVjlwdlJKN2phRFJtRjIyUjNhNVVNU2VQNUFMRkNKMDg0bDctWEl6NzRIWkplQUlzd25faDUyRHpJMUsxVjBsRFd4b2d5dDRwQTNLbGxxZm5kWU9HR2lmZUNNWWZyb29lUkM3Ullj?oc=5",
    "motivo": "Google Notícias não forneceu assinatura de resolução para este link"
   },
   {
@@ -193,24 +163,10 @@
   },
   {
    "status": "pendente",
-   "titulo": "Campanha cobra remédios de dermatite atópica parados há 1 ano no SUS",
-   "fonte": "TV Sim Brasil",
-   "linkGoogle": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOMzY3TjBwdE1Oek9KVEFDTFFGa2dPSGhNZWZ2clFsWmtPXzhzV2lObi1tQlVNOUZIR0NCbHhyVXptWUpjSFJ1LU4zQVlNUmhQa2FyRVVnenBMblppNjlQM1dxMUdaQzl5SjFxYUlmS1FfajNCaTRPdWxkUFlGMng4bzBjZTNpaXBDUjlHTXp6SlAzd2FvRDhBZHBWMVV1WE52bUpQZGJEQTNHUUd2ckJmVEo4NUNiOWJ1bEE?oc=5",
-   "motivo": "Google Notícias não forneceu assinatura de resolução para este link"
-  },
-  {
-   "status": "pendente",
-   "titulo": "Calor, ar-condicionado e baixa umidade podem agravar rinite alérgica; veja como evitar crises",
-   "fonte": "Jornal Correio",
-   "linkGoogle": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNMjNEV1RQVzdaVzVEYXBKQ1lUX1RqU3hscWY0VE1uYV94cHlMYThyTGJBNkgxM1ZvYUhiWU5xZTdRUlJXSi1RRkZRYkUxWElxNV9GVWRMTjFlWVhwdjVEY0haNHljWEkxckM2TmJDSWJaNUxHQU9mc2RnN3Q0VnNfOXZLVTFGdUJfYy15a3VvX19YVFpCNmZSX2lnYUpMcElCY3FqdGpIOVV2akpSZV9pOC1YdS0xRmFRQ28yY0NjUG9UNklQSEc4MUZKYlpWNEhIanc?oc=5",
-   "motivo": "Google Notícias não forneceu assinatura de resolução para este link"
-  },
-  {
-   "status": "pendente",
    "titulo": "Tempestades provocadas pelo El Niño podem desencadear crises de asma",
    "fonte": "Band",
-   "linkGoogle": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPRHAyazlBeFE4T0VPLVJZclo3T0o2aE1LdWc2aENrQXNUakJKVG9JeUV1MkdER1pjN1lETG5vbnRtNk9fak9TbzRrMXFBY3E3ZGFpT2hWd2NXVlBOZ3daQnV3REQ3TEtQbXlTVi0zQmNQdjdYLWRWeG53WGFCVEVLMVJHQndhX1FYRFBja3RjdDNmcmdQZkxhbFp6WXMwSUE?oc=5",
-   "motivo": "Google Notícias não forneceu assinatura de resolução para este link"
+   "url": "https://www.band.com.br/saude/tempestades-provocadas-pelo-el-nino-podem-desencadear-crises-de-asma",
+   "motivo": "página retornou HTTP 403"
   },
   {
    "status": "pendente",
@@ -224,15 +180,22 @@
   {
    "status": "excluido",
    "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Presentes de beleza no fim do ano exigem atenção à fórmula para evitar alergias e erros na escolha",
-   "fonte": "al1.com.br",
-   "url": "https://al1.com.br/noticias/noticias/214942-presentes-de-beleza-no-fim-do-ano-exigem-atencao-a-formula-para-evitar-alergias-e-erros-na-escolha"
+   "titulo": "FMABC realiza “Dia V” para celebrar avanço no tratamento de crianças com alergia grave ao leite",
+   "fonte": "Fundação do ABC",
+   "url": "https://fuabc.org.br/noticias/fmabc-realiza-dia-v-para-celebrar-avanco-no-tratamento-de-criancas-com-alergia-grave-ao-leite/"
+  },
+  {
+   "status": "excluido",
+   "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "Sinais de asma e alergias podem ser detectados já nas primeiras semanas de vida do bebê",
+   "fonte": "bra1.com.br",
+   "url": "https://www.bra1.com.br/geral/id-751204/sinais_de_asma_e_alergias_podem_ser_detectados_ja_nas_primeiras_semanas_de_vida_do_bebe"
   },
   {
    "status": "excluido",
    "motivo": "domínio fora da lista de mídia brasileira",
    "titulo": "Anvisa aprova novo tratamento para crianças com dermatite atópica moderada a grave",
-   "fonte": "paisefilhos.com.br",
+   "fonte": "Pais e Filhos",
    "url": "https://paisefilhos.com.br/crianca/anvisa-aprova-novo-tratamento-para-criancas-com-dermatite-atopica-moderada-a-grave/"
   },
   {
@@ -241,6 +204,13 @@
    "titulo": "Angioedema hereditário: lanadelumab aprovado para profilaxia de crises a partir dos 12 anos",
    "fonte": "Vera Health",
    "url": "https://verahealth.ai/pt/news/hereditary-angioedema-lanadelumab-approved-for-attack-prophylaxis-in-ages-12-and"
+  },
+  {
+   "status": "excluido",
+   "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "Fmabc realiza ‘Dia V’ para celebrar tratamento de crianças com alergia ao leite",
+   "fonte": "Repórter Diário",
+   "url": "https://www.reporterdiario.com.br/noticia/3945476/fmabc-realiza-dia-v-para-celebrar-tratamento-de-criancas-com-alergia-ao-leite/"
   },
   {
    "status": "excluido",
@@ -273,6 +243,13 @@
   {
    "status": "excluido",
    "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "Vozes do Advocacy apresenta a campanha sobre Dermatite Atópica e faz apelo para disponibilização da medicação no SUS",
+   "fonte": "O LIBERAL REGIONAL",
+   "url": "https://lr1.com.br/cidades/aracatuba/vozes-do-advocacy-apresenta-a-campanha-sobre-dermatite-atopica-e-faz-apelo-para-disponibilizacao-da-medicacao-no-sus/"
+  },
+  {
+   "status": "excluido",
+   "motivo": "domínio fora da lista de mídia brasileira",
    "titulo": "Alergia alimentar na vida adulta: os mitos que podem colocar a saúde em risco",
    "fonte": "Tua Saúde",
    "url": "https://www.tuasaude.com/news/2026/12/15/alergia-alimentar-vida-adulta-mitos-podem-colocar-saude/"
@@ -283,6 +260,13 @@
    "titulo": "Oferecer amendoim e leite na infância reduz alergia no sangue aos 7 anos",
    "fonte": "Tribuna do Paraná",
    "url": "https://www.tribunapr.com.br/saude-e-bem-estar/oferecer-amendoim-e-leite-na-infancia-reduz-alergia-no-sangue-aos-7-anos/"
+  },
+  {
+   "status": "excluido",
+   "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "Anvisa amplia uso de medicamentos contra bronquiolite, dermatite atópica e mieloma múltiplo",
+   "fonte": "Âncora 1",
+   "url": "https://ancora1.com/noticias/anvisa-amplia-uso-de-medicamentos-contra-bronquiolite-dermatite-atpica-e-mieloma-mltiplo"
   },
   {
    "status": "excluido",
@@ -300,17 +284,17 @@
   },
   {
    "status": "excluido",
-   "motivo": "veículo estrangeiro",
-   "titulo": "Especialistas exigem no Senado priorizar a dermatite atópica moderada não controlada",
-   "fonte": "Demócrata",
-   "url": "https://www.democrata.es/pt/saude/especialistas-exigem-no-senado-priorizar-a-dermatite-atopica-moderada-nao-controlada/"
-  },
-  {
-   "status": "excluido",
    "motivo": "domínio fora da lista de mídia brasileira",
    "titulo": "Instituto de Alergia e Doenças Infecciosas dos EUA oferece oportunidade de colaboração para jovens pesquisadores",
    "fonte": "Agência FAPESP",
    "url": "https://agencia.fapesp.br/instituto-de-alergia-e-doencas-infecciosas-dos-eua-oferece-oportunidade-de-colaboracao-para-jovens-pesquisadores/59813"
+  },
+  {
+   "status": "excluido",
+   "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "Alergia alimentar na infância: o que combinar antes da ceia?",
+   "fonte": "Sala da Notícia",
+   "url": "https://portal.saladanoticia.com.br/noticia/86071/alergia-alimentar-na-infancia-o-que-combinar-antes-da-ceia"
   },
   {
    "status": "excluido",
@@ -332,34 +316,6 @@
    "titulo": "Como você pode desenvolver alergias depois de adulto",
    "fonte": "G1",
    "url": "https://g1.globo.com/saude/noticia/2026/12/06/como-voce-pode-desenvolver-alergias-depois-de-adulto.ghtml"
-  },
-  {
-   "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Diretriz dos EUA de urticária crônica inclui novas terapias",
-   "fonte": "Afya | Home",
-   "url": "https://portal.afya.com.br/dermatologia/diretriz-dos-eua-de-urticaria-cronica-inclui-novas-terapias"
-  },
-  {
-   "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Dermatite atópica: campanha cobra remédios do Ministério da Saúde",
-   "fonte": "Agora RN",
-   "url": "https://agorarn.com.br/saude/campanha-dermatite-atopica-ministerio-saude/"
-  },
-  {
-   "status": "excluido",
-   "motivo": "publicação fora da janela de 7 dias",
-   "titulo": "Asma ou bronquite? Entenda as diferenças e saiba como identificar",
-   "fonte": "Terra",
-   "url": "https://www.terra.com.br/vida-e-estilo/saude/asma-ou-bronquite-entenda-as-diferencas-e-saiba-como-identificar,85ca417164d10e0124db7f64bc513993sbhrv0it.html"
-  },
-  {
-   "status": "excluido",
-   "motivo": "publicação fora da janela de 7 dias",
-   "titulo": "Por que alimentos já conhecidos pelo corpo podem disparar reações alérgicas?",
-   "fonte": "Estadão",
-   "url": "https://www.estadao.com.br/pulsa/nutricao/por-que-alimentos-ja-conhecidos-pelo-corpo-podem-disparar-reacoes-alergicas/"
   }
  ]
 }
