@@ -1,8 +1,18 @@
 {
   "version": 1,
   "scope": "clinical-content",
-  "updatedAt": "2026-12-04",
+  "updatedAt": "2026-12-18",
   "items": [
+    {
+      "kind": "content",
+      "id": "d9c13bed8c3f",
+      "date": "2026-12-18",
+      "publishedAt": "2026-12-18T16:13:48.000Z",
+      "type": "Melhoria",
+      "category": "Imunizações",
+      "section": "imunizacoes",
+      "title": "Detalha doses, intervalos e elegibilidade COVID-19 por grupo — PNI dezembro 2026"
+    },
     {
       "kind": "content",
       "id": "ea285a13ae67",
