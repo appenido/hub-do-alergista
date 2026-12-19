@@ -1,11 +1,11 @@
 {
- "ultimaTentativa": "2026-12-18T16:35:20.521Z",
- "atualizadoEm": "2026-12-18T16:35:20.521Z",
+ "ultimaTentativa": "2026-12-19T15:39:46.935Z",
+ "atualizadoEm": "2026-12-19T15:39:46.935Z",
  "status": "ok",
  "totalCandidatos": 60,
  "totalVerificados": 6,
- "totalPendentes": 11,
- "totalExcluidos": 43,
+ "totalPendentes": 9,
+ "totalExcluidos": 45,
  "falhasFonte": [],
  "itens": [
   {
@@ -53,7 +53,7 @@
    "titulo": "Alergia alimentar pode causar reações graves e exige cuidados",
    "fonte": "G1",
    "data": "2026-12-14T11:47:24.000Z",
-   "url": "https://g1.globo.com/pe/pernambuco/bom-dia-pe/video/alergia-alimentar-pode-causar-reacoes-graves-e-exige-cuidados-15332028.ghtml",
+   "url": "https://g1.globo.com/google/amp/pe/pernambuco/bom-dia-pe/video/alergia-alimentar-pode-causar-reacoes-graves-e-exige-cuidados-15332028.ghtml",
    "verificado": true
   },
   {
@@ -100,6 +100,20 @@
  "pendentes": [
   {
    "status": "pendente",
+   "titulo": "Após gastar R$ 100 mil em plásticas, sósia de Mariah Carey sofre reação alérgica antes de cirurgia: 'Rosto torto'",
+   "fonte": "Globo",
+   "url": "https://revistaquem.globo.com/moda-e-beleza/estetica/noticia/2026/12/apos-gastar-r-100-mil-em-plasticas-sosia-de-mariah-carey-sofre-reacao-alergica-antes-de-cirurgia-rosto-torto.ghtml",
+   "motivo": "data de publicação não encontrada na página (meta tags ausentes)"
+  },
+  {
+   "status": "pendente",
+   "titulo": "Alergia alimentar: quais sinais indicam que é necessário buscar a emergência?",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/em-alta/pulsa/nutricao/alergia-alimentar-quais-sinais-indicam-que-e-necessario-buscar-a-emergencia/",
+   "motivo": "data de publicação não encontrada na página (meta tags ausentes)"
+  },
+  {
+   "status": "pendente",
    "titulo": "Conheça os alimentos que mais causam alergia",
    "fonte": "Estadão",
    "url": "https://www.estadao.com.br/em-alta/web-stories/pulsa/nutricao/quais-sao-os-alimentos-que-mais-causam-alergia-nprm/",
@@ -114,24 +128,10 @@
   },
   {
    "status": "pendente",
-   "titulo": "Alergia alimentar: quais sinais indicam que é necessário buscar a emergência?",
-   "fonte": "Estadão",
-   "url": "https://www.estadao.com.br/em-alta/pulsa/nutricao/alergia-alimentar-quais-sinais-indicam-que-e-necessario-buscar-a-emergencia/",
-   "motivo": "data de publicação não encontrada na página (meta tags ausentes)"
-  },
-  {
-   "status": "pendente",
    "titulo": "Homem dos EUA que morreu após comer carne tinha alergia rara causada por carrapatos",
    "fonte": "Globo",
    "url": "https://revistagalileu.globo.com/saude/noticia/2026/12/homem-dos-eua-que-morreu-apos-comer-carne-tinha-alergia-rara-causada-por-carrapatos.ghtml",
    "motivo": "data de publicação não encontrada na página (meta tags ausentes)"
-  },
-  {
-   "status": "pendente",
-   "titulo": "Jovem que teve reação alérgica grave após cheirar pimenta é internada novamente",
-   "fonte": "G1",
-   "linkGoogle": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQYWJhZ1RIQ1lLWHFWblhEczlnM2VKZXlET0xOQlJiRE16aUQwa1FFNUVCQ3J2QkZnOWNZNUJmakdxcXhERFAtU2pyb1VPM1pJM0RobFJ1UzUyVllpb1JNdFhVNElBeGJzYkFrcVdRN3Zscy1JSExNMmNNdThYYVhsd2UzeDM2dzlwZzdlT3RSWUxpRTFNcFpRU3lJVzR2VTRWb2k3emZwZ2ZyWmRxX2hRNVBFOFlTSlcxSmFKbUJJZThhNTU2a3ExbThURUtLelNId251MnlUVVdILWhGcEpDckJR0gHwAUFVX3lxTE1pa3JMTjNiMGxHT1lKM0hiZVJBbTdvZlBSSDg2bURldTVaYnkxS1BvMUcyWWU5V0pDcmVaVXZwSkM2d1dqU21OUExnWFJrb3RBNnhqWkdtN3ZlSFpIX3M5Qkd0dV93MktLNzlkeWtTS2ljTDJXQURCYzU4QmN0emlkLXZwZ1V5SVhSZUFkb291LTZvYW02dVBQV3l2RU0yRFAyY19JaE1KUVFRbHp3d3BoOEp5UGFsTHkzS0xhNjhxOUd4T2c5bVRqTGV4amZPVDUzVGpuVHdtNmE3NXhNZUtVMVF3OXRqTGF5ZGZVbnVuMw?oc=5",
-   "motivo": "Google Notícias não forneceu assinatura de resolução para este link"
   },
   {
    "status": "pendente",
@@ -146,20 +146,6 @@
    "fonte": "Estadão",
    "url": "https://www.estadao.com.br/tv/pulsa/alergia-alimentar-na-infancia-e-vida-adulta/",
    "motivo": "data de publicação não encontrada na página (meta tags ausentes)"
-  },
-  {
-   "status": "pendente",
-   "titulo": "Cuidados com a dermatite atópica é tema do Alô Alece dessa terça-feira",
-   "fonte": "ALECE",
-   "linkGoogle": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQNl9pVnJsRHFnVUZ5WFN3emcyWmZGOVE1VmtRenQ5c0VEVk1TTjBBRXQtU1h5R0poWXVTdHd0MnpxR0hzZVJYWndhVjlwdlJKN2phRFJtRjIyUjNhNVVNU2VQNUFMRkNKMDg0bDctWEl6NzRIWkplQUlzd25faDUyRHpJMUsxVjBsRFd4b2d5dDRwQTNLbGxxZm5kWU9HR2lmZUNNWWZyb29lUkM3Ullj?oc=5",
-   "motivo": "Google Notícias não forneceu assinatura de resolução para este link"
-  },
-  {
-   "status": "pendente",
-   "titulo": "Anafilaxia: os primeiros minutos da reação alérgica grave e os sinais que pedem socorro imediato",
-   "fonte": "Tua Saúde",
-   "linkGoogle": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOZjFJVmhyQWpuOVBvVk9CbmhTVjAxY1NDSGVEazBmWm9TdEdqUjhYUjY2UlN3WVdNaGF0UTVRVjk0czA1MTZ6MFRYZ3JlTUItQTFVWFhMekI3WWMxME5ZU3NibnVPRTFVYVN2NTd0cFVkNUJGejJ2eVJ3aDBHN0l1d1l6M05zamR1cDVCbkdSOE1LZWtoYmNlNDdmWnYtMGYxY2NxVENIMzcwMnNTdEtvS0MtMFNHVFVWQ2pJRWU4Z29FNDV3cEhqWExuaFB5VGQwNGxn?oc=5",
-   "motivo": "Google Notícias não forneceu assinatura de resolução para este link"
   },
   {
    "status": "pendente",
@@ -180,16 +166,23 @@
   {
    "status": "excluido",
    "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "FMABC realiza “Dia V” para celebrar avanço no tratamento de crianças com alergia grave ao leite",
-   "fonte": "Fundação do ABC",
-   "url": "https://fuabc.org.br/noticias/fmabc-realiza-dia-v-para-celebrar-avanco-no-tratamento-de-criancas-com-alergia-grave-ao-leite/"
+   "titulo": "Mãe transforma as alergias do filho em um negócio e é premiada pela ONU",
+   "fonte": "O Antagonista",
+   "url": "https://oantagonista.com.br/ladooa/entretenimento/mae-transforma-as-alergias-do-filho-em-um-negocio-e-e-premiada-pela-onu/"
+  },
+  {
+   "status": "excluido",
+   "motivo": "veículo estrangeiro",
+   "titulo": "Não subestime a coceira após tomar medicamentos; o risco de choque anafilático é potencialmente fatal.",
+   "fonte": "Vietnam.vn",
+   "url": "https://www.vietnam.vn/pt/dung-xem-nhe-con-ngua-sau-uong-thuoc-nguy-co-soc-phan-ve-de-doa-tinh-mang"
   },
   {
    "status": "excluido",
    "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Sinais de asma e alergias podem ser detectados já nas primeiras semanas de vida do bebê",
-   "fonte": "bra1.com.br",
-   "url": "https://www.bra1.com.br/geral/id-751204/sinais_de_asma_e_alergias_podem_ser_detectados_ja_nas_primeiras_semanas_de_vida_do_bebe"
+   "titulo": "FMABC realiza “Dia V” para celebrar avanço no tratamento de crianças com alergia grave ao leite",
+   "fonte": "Fundação do ABC",
+   "url": "https://fuabc.org.br/noticias/fmabc-realiza-dia-v-para-celebrar-avanco-no-tratamento-de-criancas-com-alergia-grave-ao-leite/"
   },
   {
    "status": "excluido",
@@ -207,24 +200,10 @@
   },
   {
    "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Fmabc realiza ‘Dia V’ para celebrar tratamento de crianças com alergia ao leite",
-   "fonte": "Repórter Diário",
-   "url": "https://www.reporterdiario.com.br/noticia/3945476/fmabc-realiza-dia-v-para-celebrar-tratamento-de-criancas-com-alergia-ao-leite/"
-  },
-  {
-   "status": "excluido",
    "motivo": "veículo estrangeiro",
    "titulo": "Uma picada de abelha causou choque anafilático em um homem de 91 anos.",
    "fonte": "Vietnam.vn",
    "url": "https://www.vietnam.vn/pt/mot-vet-ong-dot-gay-soc-phan-ve-o-cu-ong-91-tuoi"
-  },
-  {
-   "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Anvisa autoriza medicamento para tratar dermatite atópica em crianças a partir dos 2 anos",
-   "fonte": "Rádio Clube de Canoinhas",
-   "url": "https://www.radioclubedecanoinhas.com.br/anvisa-autoriza-medicamento-para-tratar-dermatite-atopica-em-criancas-a-partir-dos-2-anos"
   },
   {
    "status": "excluido",
@@ -291,6 +270,13 @@
   },
   {
    "status": "excluido",
+   "motivo": "publicação fora da janela de 7 dias",
+   "titulo": "Jovem que teve reação alérgica grave após cheirar pimenta é internada em Goiânia",
+   "fonte": "G1",
+   "url": "https://g1.globo.com/go/goias/noticia/2026/12/12/jovem-que-teve-reacao-alergica-grave-apos-cheirar-pimenta-e-internada-em-goiania.ghtml"
+  },
+  {
+   "status": "excluido",
    "motivo": "domínio fora da lista de mídia brasileira",
    "titulo": "Alergia alimentar na infância: o que combinar antes da ceia?",
    "fonte": "Sala da Notícia",
@@ -306,16 +292,16 @@
   {
    "status": "excluido",
    "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Alergia alimentar pode começar na vida adulta",
-   "fonte": "realnews.com.br",
-   "url": "https://realnews.com.br/alergia-alimentar-depois-de-adulto/"
+   "titulo": "Picada de mosquito que incha demais: quando a reação é alergia e quando merece atenção",
+   "fonte": "Tua Saúde",
+   "url": "https://www.tuasaude.com/news/2026/12/09/picada-mosquito-incha-demais-quando-reacao-alergia-quando/"
   },
   {
    "status": "excluido",
-   "motivo": "publicação fora da janela de 7 dias",
-   "titulo": "Como você pode desenvolver alergias depois de adulto",
-   "fonte": "G1",
-   "url": "https://g1.globo.com/saude/noticia/2026/12/06/como-voce-pode-desenvolver-alergias-depois-de-adulto.ghtml"
+   "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "Alergia alimentar pode começar na vida adulta",
+   "fonte": "realnews.com.br",
+   "url": "https://realnews.com.br/alergia-alimentar-depois-de-adulto/"
   }
  ]
 }
