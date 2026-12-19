@@ -21,7 +21,8 @@ test('Interações medicamentosas oferece apenas o link direto para o Medscape',
 test('a instalação do Hub deixa de carregar o verificador local', () => {
   assert.doesNotMatch(html, /interacoes-clinicas\.js|diColetarMeds|diAdicionarCampo/);
   const sw = carregar('sw.js');
-  assert.match(sw, /medscape-externo/);
+  assert.match(sw, /caches\.delete\(key\)/);
+  assert.match(sw, /!PATHS\.has\(url\.pathname\)/);
   assert.doesNotMatch(sw, /interacoes-clinicas\.js|interacoes-cima\.json/);
 });
 

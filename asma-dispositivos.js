@@ -154,7 +154,7 @@ function icon(type,small,maker){
  const body=SHAPES[type].replace(/url\(#(ink|teal|metal|gold)\)/g,(_m,n)=>'url(#'+id+'-'+n+')');
  return '<span class="asma-device'+(small?' asma-device-small':'')+'" title="'+htmlEscape(DEVICE_NAMES[type])+'" aria-label="'+htmlEscape(DEVICE_NAMES[type])+'"><svg role="img" aria-label="'+htmlEscape(DEVICE_NAMES[type])+'" viewBox="0 0 64 64">'+defs+body+'</svg></span>';
 }
-function norm(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();}
+function norm(s){return String(s||'').replace(/®/g,'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();}
 function badge(m){
  if(m==='sim')return '<span class="asma-mart asma-mart-yes">MART · bula</span>';
  if(m==='gina')return '<span class="asma-mart asma-mart-gina">MART · GINA / verificar bula</span>';

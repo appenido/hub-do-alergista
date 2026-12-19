@@ -17,11 +17,13 @@ test('Home oferece Medicamentos sem atalho isolado de Anti-histamínicos',()=>{
  assert.match(html,/<script src="\/medicamentos-catalogo\.js\?v=/);
  assert.match(html,/<link rel="stylesheet" href="\/medicamentos-catalogo\.css\?v=/);
 });
-test('Cálculo de dose abre no cartão e preserva as oito categorias anteriores',()=>{
+test('Cálculo de dose fica em Medicamentos e Fórmulas Infantis tem entrada própria na Home',()=>{
  const block=js.split('const CATS=[')[1].split('];')[0];
- for(const id of ['dose','anti','topicos','olhos','nasais','inalatoria','ibps','hidratantes','formulas'])
+ for(const id of ['dose','anti','topicos','olhos','nasais','inalatoria','ibps','hidratantes'])
   assert.match(block,new RegExp("id:'"+id+"'"));
- assert.equal((block.match(/\{id:'/g)||[]).length,9);
+ assert.equal((block.match(/\{id:'/g)||[]).length,8);
+ assert.doesNotMatch(block,/id:'formulas'/);
+ assert.match(read('formulas-infantis.js'),/quick\.dataset\.nav='formulasInfantis'/);
  assert.match(html,/id="page-antihistaminicos"><section id="ahApp"/);
  assert.match(js,/body\.appendChild\(original\)/);
  assert.match(js,/hubDoseMount\(body,doseCatalog\(\)\)/);
@@ -38,7 +40,7 @@ test('Preços não são inventados: somente oferta verificada',()=>{
  assert.match(js,/Conferir oferta e embalagem/);
 });
 test('Fichas expansíveis, potência e filtros dos emolientes',()=>{
- assert.match(js,/<details class="med-prod"/);
+ assert.match(js,/<details class="med-prod(?:\s|")/);
  assert.match(js,/Potência depende da concentração e do veículo/);
  assert.match(js,/Muito alta/);
  for(const f of ['data-med-budget','data-med-texture','data-med-area'])
