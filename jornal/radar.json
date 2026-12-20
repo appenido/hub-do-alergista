@@ -1,10 +1,10 @@
 {
- "ultimaTentativa": "2026-12-19T15:39:46.935Z",
- "atualizadoEm": "2026-12-19T15:39:46.935Z",
+ "ultimaTentativa": "2026-12-20T15:55:45.471Z",
+ "atualizadoEm": "2026-12-20T15:55:45.471Z",
  "status": "ok",
  "totalCandidatos": 60,
- "totalVerificados": 6,
- "totalPendentes": 9,
+ "totalVerificados": 5,
+ "totalPendentes": 10,
  "totalExcluidos": 45,
  "falhasFonte": [],
  "itens": [
@@ -53,7 +53,7 @@
    "titulo": "Alergia alimentar pode causar reações graves e exige cuidados",
    "fonte": "G1",
    "data": "2026-12-14T11:47:24.000Z",
-   "url": "https://g1.globo.com/google/amp/pe/pernambuco/bom-dia-pe/video/alergia-alimentar-pode-causar-reacoes-graves-e-exige-cuidados-15332028.ghtml",
+   "url": "https://g1.globo.com/pe/pernambuco/bom-dia-pe/video/alergia-alimentar-pode-causar-reacoes-graves-e-exige-cuidados-15332028.ghtml",
    "verificado": true
   },
   {
@@ -100,9 +100,9 @@
  "pendentes": [
   {
    "status": "pendente",
-   "titulo": "Após gastar R$ 100 mil em plásticas, sósia de Mariah Carey sofre reação alérgica antes de cirurgia: 'Rosto torto'",
-   "fonte": "Globo",
-   "url": "https://revistaquem.globo.com/moda-e-beleza/estetica/noticia/2026/12/apos-gastar-r-100-mil-em-plasticas-sosia-de-mariah-carey-sofre-reacao-alergica-antes-de-cirurgia-rosto-torto.ghtml",
+   "titulo": "Conheça os alimentos que mais causam alergia",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/em-alta/web-stories/pulsa/nutricao/quais-sao-os-alimentos-que-mais-causam-alergia-nprm/",
    "motivo": "data de publicação não encontrada na página (meta tags ausentes)"
   },
   {
@@ -114,17 +114,17 @@
   },
   {
    "status": "pendente",
-   "titulo": "Conheça os alimentos que mais causam alergia",
-   "fonte": "Estadão",
-   "url": "https://www.estadao.com.br/em-alta/web-stories/pulsa/nutricao/quais-sao-os-alimentos-que-mais-causam-alergia-nprm/",
+   "titulo": "Após gastar R$ 100 mil em plásticas, sósia de Mariah Carey sofre reação alérgica antes de cirurgia: 'Rosto torto'",
+   "fonte": "Globo",
+   "url": "https://revistaquem.globo.com/moda-e-beleza/estetica/noticia/2026/12/apos-gastar-r-100-mil-em-plasticas-sosia-de-mariah-carey-sofre-reacao-alergica-antes-de-cirurgia-rosto-torto.ghtml",
    "motivo": "data de publicação não encontrada na página (meta tags ausentes)"
   },
   {
    "status": "pendente",
-   "titulo": "Alergia alimentar: 10 mitos que podem colocar a saúde em risco",
-   "fonte": "Estadão",
-   "url": "https://www.estadao.com.br/em-alta/pulsa/nutricao/alergia-alimentar-10-mitos-que-podem-colocar-a-saude-em-risco/",
-   "motivo": "data de publicação não encontrada na página (meta tags ausentes)"
+   "titulo": "Uma picada de abelha causou choque anafilático em um homem de 91 anos.",
+   "fonte": "Vietnam.vn",
+   "linkGoogle": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBhbFpobVhEc1hBR3ByLWxsV3NnR2laQWZpZklLNmNRNEY4U3NpdV9UWXh1WE03dXdUS1hkVFZreWxJb1VEZWhHOC1sUVllck91N1NEOERibmlrSC1NZDFJaVlNNXB6NVUxX29GU0JaeEFiZm56NEJkX19jV2dZZlU?oc=5",
+   "motivo": "Google Notícias não forneceu assinatura de resolução para este link"
   },
   {
    "status": "pendente",
@@ -139,6 +139,13 @@
    "fonte": "UOL Notícias",
    "url": "https://noticias.uol.com.br/saude/ultimas-noticias/redacao/2026/12/14/anvisa-amplia-uso-de-remedios-para-virus-respiratorio-e-dermatite.ghtm",
    "motivo": "página retornou HTTP 403"
+  },
+  {
+   "status": "pendente",
+   "titulo": "Alergia alimentar: 10 mitos que podem colocar a saúde em risco",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/em-alta/pulsa/nutricao/alergia-alimentar-10-mitos-que-podem-colocar-a-saude-em-risco/",
+   "motivo": "data de publicação não encontrada na página (meta tags ausentes)"
   },
   {
    "status": "pendente",
@@ -166,9 +173,9 @@
   {
    "status": "excluido",
    "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Mãe transforma as alergias do filho em um negócio e é premiada pela ONU",
-   "fonte": "O Antagonista",
-   "url": "https://oantagonista.com.br/ladooa/entretenimento/mae-transforma-as-alergias-do-filho-em-um-negocio-e-e-premiada-pela-onu/"
+   "titulo": "FMABC celebra avanço no tratamento de crianças com alergia grave ao leite",
+   "fonte": "ABC em OFF",
+   "url": "https://abcemoff.com.br/fmabc-celebra-avanco-no-tratamento-de-criancas-com-alergia-grave-ao-leite/"
   },
   {
    "status": "excluido",
@@ -176,13 +183,6 @@
    "titulo": "Não subestime a coceira após tomar medicamentos; o risco de choque anafilático é potencialmente fatal.",
    "fonte": "Vietnam.vn",
    "url": "https://www.vietnam.vn/pt/dung-xem-nhe-con-ngua-sau-uong-thuoc-nguy-co-soc-phan-ve-de-doa-tinh-mang"
-  },
-  {
-   "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "FMABC realiza “Dia V” para celebrar avanço no tratamento de crianças com alergia grave ao leite",
-   "fonte": "Fundação do ABC",
-   "url": "https://fuabc.org.br/noticias/fmabc-realiza-dia-v-para-celebrar-avanco-no-tratamento-de-criancas-com-alergia-grave-ao-leite/"
   },
   {
    "status": "excluido",
@@ -197,13 +197,6 @@
    "titulo": "Angioedema hereditário: lanadelumab aprovado para profilaxia de crises a partir dos 12 anos",
    "fonte": "Vera Health",
    "url": "https://verahealth.ai/pt/news/hereditary-angioedema-lanadelumab-approved-for-attack-prophylaxis-in-ages-12-and"
-  },
-  {
-   "status": "excluido",
-   "motivo": "veículo estrangeiro",
-   "titulo": "Uma picada de abelha causou choque anafilático em um homem de 91 anos.",
-   "fonte": "Vietnam.vn",
-   "url": "https://www.vietnam.vn/pt/mot-vet-ong-dot-gay-soc-phan-ve-o-cu-ong-91-tuoi"
   },
   {
    "status": "excluido",
@@ -278,6 +271,13 @@
   {
    "status": "excluido",
    "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "Estudo encontra nichos imunes ocultos na dermatite atópica e psoríase",
+   "fonte": "Afya | Home",
+   "url": "https://portal.afya.com.br/dermatologia/estudo-encontra-nichos-imunes-ocultos-na-dermatite-atopica-e-psoriase"
+  },
+  {
+   "status": "excluido",
+   "motivo": "domínio fora da lista de mídia brasileira",
    "titulo": "Alergia alimentar na infância: o que combinar antes da ceia?",
    "fonte": "Sala da Notícia",
    "url": "https://portal.saladanoticia.com.br/noticia/86071/alergia-alimentar-na-infancia-o-que-combinar-antes-da-ceia"
@@ -292,16 +292,23 @@
   {
    "status": "excluido",
    "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Picada de mosquito que incha demais: quando a reação é alergia e quando merece atenção",
-   "fonte": "Tua Saúde",
-   "url": "https://www.tuasaude.com/news/2026/12/09/picada-mosquito-incha-demais-quando-reacao-alergia-quando/"
+   "titulo": "Alergia alimentar pode começar na vida adulta",
+   "fonte": "realnews.com.br",
+   "url": "https://realnews.com.br/alergia-alimentar-depois-de-adulto/"
+  },
+  {
+   "status": "excluido",
+   "motivo": "fonte institucional/científica, não jornalística",
+   "titulo": "Cuidados com a dermatite atópica é tema do Alô Alece dessa terça-feira",
+   "fonte": "ALECE",
+   "url": "https://www.al.ce.gov.br/noticias/54585-cuidados-com-a-dermatite-atopica-e-tema-do-alo-alece-dessa-terca-feira"
   },
   {
    "status": "excluido",
    "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Alergia alimentar pode começar na vida adulta",
-   "fonte": "realnews.com.br",
-   "url": "https://realnews.com.br/alergia-alimentar-depois-de-adulto/"
+   "titulo": "Eupraxia Pharmaceuticals atinge objetivo primário em estudo de Fase 2b contra esofagite eosinofílica",
+   "fonte": "ADVFN",
+   "url": "https://br.advfn.com/jornal/2026/12/eupraxia-pharmaceuticals-estudo-fase-2b-esofagite-eosinofilica"
   }
  ]
 }
