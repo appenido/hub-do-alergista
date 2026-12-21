@@ -348,15 +348,36 @@ function build(){
       btn.setAttribute('aria-controls','igcalcDetail');
       btn.setAttribute('aria-label','Abrir ficha de '+p.nome);
       var icon=el('span',null,'igcat-icon'),source=(typeof IG_LOGO!=='undefined'&&IG_LOGO[key]||''),src=(typeof IG_LOGO_IMG!=='undefined'&&IG_LOGO_IMG[source]||''),maker=(typeof IG_FABRICANTE!=='undefined'&&IG_FABRICANTE[key]||'');
+      var inlineHemobras=key==='hemobras_5'||key==='hemobras_10';
+      function appendFallback(){
+        var fallback=el('span',inlineHemobras?'Hemobrás':maker,'igcat-fallback');
+        if(inlineHemobras){
+          // Identificação tipográfica compacta; o status permanece no subtítulo.
+          icon.style.setProperty('padding','3px','important');
+          fallback.style.setProperty('font-size','10px','important');
+          fallback.style.setProperty('line-height','1.15','important');
+          fallback.style.setProperty('white-space','nowrap','important');
+          fallback.style.setProperty('overflow-wrap','normal','important');
+          fallback.style.setProperty('word-break','normal','important');
+          fallback.style.setProperty('hyphens','none','important');
+          fallback.style.setProperty('letter-spacing','-0.15px','important');
+        }
+        icon.appendChild(fallback);
+      }
       if(src){
         var im=el('img');im.src=src;im.alt='Logomarca '+maker;im.loading='lazy';im.decoding='async';
-        im.addEventListener('error',function(){icon.textContent='';icon.appendChild(el('span',maker,'igcat-fallback'));},{once:true});
+        im.addEventListener('error',function(){icon.textContent='';appendFallback();},{once:true});
         icon.appendChild(im);
-      }else icon.appendChild(el('span',maker,'igcat-fallback'));
+      }else appendFallback();
       btn.appendChild(icon);
       var txt=el('span',null,'igcat-copy');txt.appendChild(el('span',p.nome,'igcat-name'));txt.appendChild(el('span',maker,'igcat-maker'));txt.appendChild(el('span',(via==='IV'?'Intravenosa':'Subcutânea')+' · '+p.conc,'igcat-route'));btn.appendChild(txt);
+      if(inlineHemobras){
+        var title=txt.querySelector('.igcat-name');
+        title.style.setProperty('hyphens','none','important');
+        title.style.setProperty('word-break','normal','important');
+        title.style.setProperty('overflow-wrap','normal','important');
+      }
       btn.addEventListener('click',function(){
-        var inlineHemobras=key==='hemobras_5'||key==='hemobras_10';
         var mesmo=(!window.HubPages||inlineHemobras)&&current===key;
         // O mesmo cartão funciona como liga/desliga. Uma nova marca fecha a anterior.
         current=mesmo?null:key;
