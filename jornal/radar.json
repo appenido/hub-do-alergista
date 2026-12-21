@@ -1,13 +1,31 @@
 {
- "ultimaTentativa": "2026-12-20T15:55:45.471Z",
- "atualizadoEm": "2026-12-20T15:55:45.471Z",
+ "ultimaTentativa": "2026-12-21T20:01:27.203Z",
+ "atualizadoEm": "2026-12-21T20:01:27.203Z",
  "status": "ok",
  "totalCandidatos": 60,
- "totalVerificados": 5,
- "totalPendentes": 10,
- "totalExcluidos": 45,
- "falhasFonte": [],
+ "totalVerificados": 3,
+ "totalPendentes": 18,
+ "totalExcluidos": 39,
+ "falhasFonte": [
+  "https://news.google.com/rss/search?q=%22alergia%20alimentar%22%20OR%20%22alergia%20a%20medicamento%22&hl=pt-BR&gl=BR&ceid=BR:pt-419 HTTP 429"
+ ],
  "itens": [
+  {
+   "status": "verificado",
+   "titulo": "Sósia brasileira de Mariah Carey fica com o rosto torto após ter reação alérgica durante cirurgia; veja",
+   "fonte": "Terra",
+   "data": "2026-12-21T14:44:52.000Z",
+   "url": "https://www.terra.com.br/diversao/gente/sosia-brasileira-de-mariah-carey-fica-com-o-rosto-torto-apos-ter-reacao-alergica-durante-cirurgia-veja,d1256d6c2e938b38c77ea85c2fa7e023d4hwmxll.html",
+   "verificado": true
+  },
+  {
+   "status": "verificado",
+   "titulo": "Alergia à carne? Morte nos EUA levanta alerta sobre síndrome rara ligada a carrapatos",
+   "fonte": "Exame",
+   "data": "2026-12-21T10:00:58.000Z",
+   "url": "https://exame.com/ciencia/alergia-a-carne-morte-nos-eua-levanta-alerta-sobre-sindrome-rara-ligada-a-carrapatos/",
+   "verificado": true
+  },
   {
    "status": "verificado",
    "titulo": "Quais são os alimentos que mais causam alergia?",
@@ -79,32 +97,9 @@
    "data": "2026-12-13T09:42:57.207Z",
    "url": "https://g1.globo.com/go/goias/noticia/2026/12/13/mae-de-jovem-que-teve-reacao-alergica-grave-apos-cheirar-pimenta-se-emociona-apos-nova-internacao-ela-e-forte.ghtml",
    "verificado": true
-  },
-  {
-   "status": "verificado",
-   "titulo": "Após comer um sanduíche, homem morre de alergia rara à carne desencadeada por picadas de carrapato no Missouri",
-   "fonte": "R7",
-   "data": "2026-12-08T19:06:28.362Z",
-   "url": "https://noticias.r7.com/internacional/apos-comer-um-sanduiche-homem-morre-de-alergia-rara-a-carne-desencadeada-por-picadas-de-carrapato-no-missouri-08122026/",
-   "verificado": true
-  },
-  {
-   "status": "verificado",
-   "titulo": "Maratonista confunde coceira com alergia e descobre ter linfoma de Hodgkin",
-   "fonte": "Metrópoles",
-   "data": "2026-12-07T16:16:00.000Z",
-   "url": "https://www.metropoles.com/saude/maratonista-confunde-coceira-com-alergia-e-descobre-ter-linfoma-de-hodgkin",
-   "verificado": true
   }
  ],
  "pendentes": [
-  {
-   "status": "pendente",
-   "titulo": "Conheça os alimentos que mais causam alergia",
-   "fonte": "Estadão",
-   "url": "https://www.estadao.com.br/em-alta/web-stories/pulsa/nutricao/quais-sao-os-alimentos-que-mais-causam-alergia-nprm/",
-   "motivo": "data de publicação não encontrada na página (meta tags ausentes)"
-  },
   {
    "status": "pendente",
    "titulo": "Alergia alimentar: quais sinais indicam que é necessário buscar a emergência?",
@@ -114,24 +109,66 @@
   },
   {
    "status": "pendente",
-   "titulo": "Após gastar R$ 100 mil em plásticas, sósia de Mariah Carey sofre reação alérgica antes de cirurgia: 'Rosto torto'",
-   "fonte": "Globo",
-   "url": "https://revistaquem.globo.com/moda-e-beleza/estetica/noticia/2026/12/apos-gastar-r-100-mil-em-plasticas-sosia-de-mariah-carey-sofre-reacao-alergica-antes-de-cirurgia-rosto-torto.ghtml",
+   "titulo": "Conheça os alimentos que mais causam alergia",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/em-alta/web-stories/pulsa/nutricao/quais-sao-os-alimentos-que-mais-causam-alergia-nprm/",
    "motivo": "data de publicação não encontrada na página (meta tags ausentes)"
   },
   {
    "status": "pendente",
-   "titulo": "Uma picada de abelha causou choque anafilático em um homem de 91 anos.",
-   "fonte": "Vietnam.vn",
-   "linkGoogle": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBhbFpobVhEc1hBR3ByLWxsV3NnR2laQWZpZklLNmNRNEY4U3NpdV9UWXh1WE03dXdUS1hkVFZreWxJb1VEZWhHOC1sUVllck91N1NEOERibmlrSC1NZDFJaVlNNXB6NVUxX29GU0JaeEFiZm56NEJkX19jV2dZZlU?oc=5",
+   "titulo": "Após gastar R$ 100 mil em plásticas, sósia de Mariah Carey sofre reação alérgica antes de cirurgia: 'Rosto torto'",
+   "fonte": "Globo",
+   "linkGoogle": "https://news.google.com/rss/articles/CBMikAJBVV95cUxQYTcxbXFWTi1ib1IwYjUzUXpKYm5jR0luRUR1d29GbUZsaEphWG9qMXBNc05wNHR0eGdXVGdUUjc2YWgzOXVnb1RNb3hkdUpubUZ1WEVSa3h0R2F3cENBb0l3Vy1uZWp1d0dCQ3drR01QNEFMMkpweTRIcTRiVE9NN0x5b2JUQ1VrRTlQWVpBcVF6QWV0SHRqNGlVanhQSEpRNldFZFo4NWxGZ1FZNm5XaGp0N2hNc3dzc3hUMWluc0RVSFhibUctejV5WWZSN3ZNR2ZFTlZtd2NKbnI0QW5IVkhJdGNFSjRSTW50SWJJN3d3MVVEdXMxbFcyeVJ0R09nS1pTUG4wSk9vU01HMXZ0WtIBnwJBVV95cUxOVktJdUFySF9iVnN3bjZUSVlCdTZpYXRod1NLUktJOHJxbE5wNXVGVWtuMDZZc0VGTV9jX3ZSLUNFdjRGa2Rsb2VLZDJZMmNCY01meVF1T19RYjhJT2dUTlZNaER4X0xTNGZpMjltV1lnV3JSTUVxb0JQdC10Vm94R2pCc3pwc00xbkw3a2t5c3ZOT3RPTnE1cThWaUpPekxmcnMzTWZRWmxhSG9qMFB4Y0J3cnBuX2hoSkxmWmNZZUhQNm84M1p5RTA2QU9xZHoydTY0N2tMVDVJYmN2NEhCQ0JkTnk3RkljNTh2cWJZdjZjdmxVcy1SRklGQ21tTk9jSEpqMjZmbE5xYTcyWnVmWE03YmYxS05YWmJEZGZtTQ?oc=5",
+   "motivo": "Google Notícias não forneceu assinatura de resolução para este link"
+  },
+  {
+   "status": "pendente",
+   "titulo": "Angioedema hereditário: lanadelumab aprovado para profilaxia de crises a partir dos 12 anos",
+   "fonte": "Vera Health",
+   "linkGoogle": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPSXUxVWk1TVh5VE5COXlmRk8zUENHRS1CNFl1THRHa0o4OE02SHozUjRwVDQwcl9KZDdCcGdHdDZmU25CUUxJd0hKSENBNlBCenNrU29LUDhoZFN4VmFnUWJNeE9ORGVWY2pWVTd4QWlORG11N2FzVGdaUkROSFJZRXhja1I2em15aGswYUZCVTJTSERJZnJCZDdOLUpyeHZ5Mk1IX1NKbDVWLXh1TG9Z?oc=5",
+   "motivo": "Google Notícias não forneceu assinatura de resolução para este link"
+  },
+  {
+   "status": "pendente",
+   "titulo": "Prefeitura de Santarém confirma a morte de paciente em decorrência de asma",
+   "fonte": "G1",
+   "linkGoogle": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxORC1BSExrX1N3M1JkWldNZjIzejdndXNQV1kyU2dYSnM4aGhEbEJjTDFrWXBTOUdraDQyLVZuOUNZelRwWS1SVWFnZFl5d0duZEVEdC1pUktfMXBTbXpyV3Q3MnpDVnZRVXR2OUd4REpodzlSV1Y1UENHYUdCSGoxbW5Dc1NWY2o5QzlLaDJtMGo0R0l2M1d6WXJ2Ym94WWN2SDhOc0E3WGhSeWdTTFFJcG5jT3hUWVFlZl9uWW1KMGUxX3piaWo1Wl9xTDZXVXduaDVkRWIyTkQtaUpq0gHrAUFVX3lxTE0tT1NNSXVtN1ptcUpWSGVRbW9XLXY0V0NveldHbVpMbHplOGpzRk9qbDFXczI5TDdrc3VtRlVJUXF3eW9kWDU1Y2xYeWNNUjVONW52bHRjdUN6YWIwMHB1Ul9Wejl2VHVYZWlwXy1KYVZvaW1VbWVHZWlJMU0wWUwxeGJaaG9NekxjdGxaeE9RdlV0Z2tPNFc2Y1M2UmtLc1pmRUVUZkcyZkFyZEJCUlF1dmJHcG05VTZKdFRxUEp1QjBYZ1U3cXVhZExmd0ZFUXE0cDhKSF9vU0RBcExMcHZWdHUyeno1dkNlaVE?oc=5",
    "motivo": "Google Notícias não forneceu assinatura de resolução para este link"
   },
   {
    "status": "pendente",
    "titulo": "Homem dos EUA que morreu após comer carne tinha alergia rara causada por carrapatos",
    "fonte": "Globo",
-   "url": "https://revistagalileu.globo.com/saude/noticia/2026/12/homem-dos-eua-que-morreu-apos-comer-carne-tinha-alergia-rara-causada-por-carrapatos.ghtml",
-   "motivo": "data de publicação não encontrada na página (meta tags ausentes)"
+   "linkGoogle": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPU1Z4VjBFMXJlanhQaUdtcnp3VHI3enE3cGpTSUFtZWhtOXZPSjlhTURIb09MUmM3YjJvMEg3UlpFVF9NYlpIcXZycWs4ZjBRTzVwazVseWpoVWZZQ1lTTDhSTTdfbnNvN1BvTWl6TXhGWU9VTFh5aWVHX0gwZWk5c010NmxTREVPdFJOUzFzc2RlaG14VFZROWVEM2tIVjRiU3NOSnlXSVBlT2JKZ1Fpc09JMFZpQ21USWNTNWVGN1J0WU9WWGtnQ1hfNzJEU0JreURCNV90MGllNHhT0gHrAUFVX3lxTE5lRlVabmxXZEtEWlV2RlBjcm9jZTNTdVJmay0xN3dZOHEtUUttempGTkdORGZtbGdZblU4OG1ROWN3MVpfLVBIUDV2U04wZm9yRVY3ZjR2Qmo4ZVk0ZlhyUUJlRzZ0dWMzUDBoWWhzd0d5eEgxSVlESHliaWtXa0lTWWVBV05aZjBPakx6d19fNFp6UGFHR2dvd0xSNm1jNWp3OGt6cWpRNy1JTlNsYm1lblIwZHdUVU5UaFdSaDBZakNtcjA5dDNIdXd2OGUwZ0YyZnBUT3hOSklQY1N5ancyWXJXdXhvWmJEVTA?oc=5",
+   "motivo": "Google Notícias não forneceu assinatura de resolução para este link"
+  },
+  {
+   "status": "pendente",
+   "titulo": "Oferecer amendoim e leite na infância reduz alergia no sangue aos 7 anos",
+   "fonte": "Tribuna do Paraná",
+   "linkGoogle": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPZTFGWFJ4Q1VQMWVYTDdQZEdtV2cxUkFkd21aOU54b3pjbjJDNkx4N0pFYUotODJBTDRRSnVKTXgyX3ZsMExFWFJ3VkRrM1NMdDFUbDJpem5IX05WRy1RMllRai1mMEg4ZXlYNFFodUFPdVpJNkpoQnZOTkpHQU9Ud25iSGthdVJhQjBSUUt1VXNzdFJpNlNUc05oWFZydHI0eTIwZlhncWRWUE9tSTVQTkh6VGwtWWxWemVyV9IBwgFBVV95cUxOLUVnYVJFZThXb0NtMVFwYmtjOV9VdFRYaWNHTHVqemhoQkZnWVJwRDNzbkcyYkgyR0JkTmk0S0lPQ2poYUlRYmFvV3NHTnRYcnFtSHZQa1YySC1nc0g1dlpoNXhlY1laWWotWk1BZm92N3ZRV0lLcS1ValI1OGUzTjBNN0hHRVZGYm83Y01oY1FPYVF6anJPd2dxRzhKRk8xTHZMTTE2LWx3UUk4THc5WFFGcGF3Q3F5eFRtSERIbHZSUQ?oc=5",
+   "motivo": "Google Notícias não forneceu assinatura de resolução para este link"
+  },
+  {
+   "status": "pendente",
+   "titulo": "Anvisa amplia uso de medicamentos contra bronquiolite, dermatite atópica e mieloma múltiplo",
+   "fonte": "Âncora 1",
+   "linkGoogle": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxObk5oUjJkM090M2hfb19VVmtMb2hsQ0hZdnYzNEN3eEJpMjcwUFk0NTEyc1dpSWdzOWVacTJESlowc1dobWZ6c2p2U21MZWgycFladWRWWkh5aGxJSEZHbVhOeEhaTnN3ZmJJN1pGbjR5dWpncUxnS0FzaDAycmxRclJaeDRZS2RIT084WFU0M2FkeG9qQXJ4UEdIampJVEtpS2Vmb1RyaXZPUHUtOTBBeXlJTVBmbngt?oc=5",
+   "motivo": "Google Notícias não forneceu assinatura de resolução para este link"
+  },
+  {
+   "status": "pendente",
+   "titulo": "Santiago Quirce pede tratamentos mais eficientes para a asma grave e a rinossinusite",
+   "fonte": "Demócrata",
+   "linkGoogle": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOYkFiSk0welVmZ0VKSzFILWcyWXJERVJ6MkEwRElFNnh4M0kwNVRqRHJDbkhvRm5FRURWN1NuYzRUckw4Mi1NNmw4bXFOUk9xVVYza0JrWUF0aU83WXduVTF0N0hGdEVlMEhkbVVOR3ZnQ1R4NEoxSjg0WjJ3TUFZM1UwRHBpbW40UjhqT2cxX0lCa3JMVkN5RVM3WGVheUxxUlNyVElITkpYMllMcWxJOVFPMElMQWZMZkNN0gHAAUFVX3lxTE9yVzEtSmlkQzc3LUI3ZS1DMXgtTXFRUGZIRlUySk1uTy03MnRqNlA0OUs5MjJOU0I4WTc2RFdVazcwMTJ5UEFDMDFaSDJ1ZkU1czg1UEJieHc4V2M5a0xaajQ3cERPYTVqcDhkY3A0TzZUdllieFdCWWxYazBWRjhBZzZpN3UtSEtVSHBxekNmSVNhTEJXRkVKUENsVWxhSnhPU2VZaUxqaS1fRklDNzg5SDdyM2hCd1k5bkRELTZMLQ?oc=5",
+   "motivo": "Google Notícias não forneceu assinatura de resolução para este link"
+  },
+  {
+   "status": "pendente",
+   "titulo": "Pequeno Hariel enfrenta batalha contra dermatite atópica grave",
+   "fonte": "Terra",
+   "linkGoogle": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQbE0xVFUxUDFFWlZicEc5WGxQZ1gtTVQ1TFBpXzRyZjVYZ0NXMnBzX2RadFpXZEo0cmpDV29PZE9tdnhJM0kwT2J6Wm1HMnFaaHdyemF2OW1WdFptZnYtVmlLOWhDeUlOSW90WUNnVmZqeDNPNktvNWZHdmE2QUhSQlNCNXBFMEpwV0FJQVZ1YmNSMEVNZm8xRWIzT3c4a0cydDNqV0R6d3B2N1pvSTBEWXlCUGVXZzZfYy1NeGU2TG1wXzUyRklVT3BKR2V5YTN5WkcxMFppUE9Ldw?oc=5",
+   "motivo": "Google Notícias não forneceu assinatura de resolução para este link"
   },
   {
    "status": "pendente",
@@ -142,6 +179,13 @@
   },
   {
    "status": "pendente",
+   "titulo": "Jovem que teve reação alérgica grave após cheirar pimenta tem infecção e lesão na pele, diz padrasto",
+   "fonte": "G1",
+   "linkGoogle": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxQN2FrZG83bUFKYnVCekREVDhqSXdQRUJkQTlPcjVvUGxMMmRFVEtFdjF3ZjdXTjVtYXdzTmNTek5WbGdVR1haRlRzdUJJSTZYUnFQZGFNbjBtaEdsODJxcGhjZjRWWDBQMVpZY2tBRG9HV3VncHhudTI1dVU2UjBXRllSVkRBYkNHWWZ4MVlicmxOSUJiRDI2NUlXeXNpTFVpekE5emZIQlFSZGR1M1Zoa1IyMU1sbzVsX1JZd0M4Y2RvWDRxWERPUU95R21EMkJxZ3U2UEJOcjNVbjMtSTFqY0RuTFBBVWpmaXfSAfgBQVVfeXFMTTN0X2J6d01nWWFmRE5kalpoWE9sbDJwUWEzVEhleUU4Y2tGLXhlWTlyZV8td19fTXJRNHJieFVYUU9BUGFlcjJ3aUJJVGZRSmtJM1oya1c2bHlqNWZndlZuR1lBbkJLOVB6TFpFVFlPVGVuTkJwU2QwU3p5VXU1VWZ4OTNkdmd3T3lLOUtyajRRMVVsVjNlbl9rc2lqUjBSM2FaLUNyZE52STZJZHI1TFd2NDVDbUlra2s3V2lBV2Z5Y2hsb3QwcXFTZHAtcDNXZy1pODRTWkdONUtjOFJUWHJoRFFKbjA2SmpfemVNY1VRdFFmekdHWEM?oc=5",
+   "motivo": "Google Notícias não forneceu assinatura de resolução para este link"
+  },
+  {
+   "status": "pendente",
    "titulo": "Alergia alimentar: 10 mitos que podem colocar a saúde em risco",
    "fonte": "Estadão",
    "url": "https://www.estadao.com.br/em-alta/pulsa/nutricao/alergia-alimentar-10-mitos-que-podem-colocar-a-saude-em-risco/",
@@ -149,10 +193,24 @@
   },
   {
    "status": "pendente",
-   "titulo": "Alergia alimentar na infância e vida adulta",
-   "fonte": "Estadão",
-   "url": "https://www.estadao.com.br/tv/pulsa/alergia-alimentar-na-infancia-e-vida-adulta/",
-   "motivo": "data de publicação não encontrada na página (meta tags ausentes)"
+   "titulo": "Anafilaxia: os primeiros minutos da reação alérgica grave e os sinais que pedem socorro imediato",
+   "fonte": "Tua Saúde",
+   "linkGoogle": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOZjFJVmhyQWpuOVBvVk9CbmhTVjAxY1NDSGVEazBmWm9TdEdqUjhYUjY2UlN3WVdNaGF0UTVRVjk0czA1MTZ6MFRYZ3JlTUItQTFVWFhMekI3WWMxME5ZU3NibnVPRTFVYVN2NTd0cFVkNUJGejJ2eVJ3aDBHN0l1d1l6M05zamR1cDVCbkdSOE1LZWtoYmNlNDdmWnYtMGYxY2NxVENIMzcwMnNTdEtvS0MtMFNHVFVWQ2pJRWU4Z29FNDV3cEhqWExuaFB5VGQwNGxn?oc=5",
+   "motivo": "Google Notícias não forneceu assinatura de resolução para este link"
+  },
+  {
+   "status": "pendente",
+   "titulo": "Campanha cobra medicamentos para dermatite atópica no SUS",
+   "fonte": "Senado Federal",
+   "linkGoogle": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOTkppb0xBb2FUblFwRVhIUVNYaTlpWk9SUl9DUW0teW8tY2kwTjJnMUlvV3NSMVJqS1p1d1d6TTRyRl92RldaZnBUaDQyeFF1ZmFDaGYyQ1RkRm1aekRoMlZTN01EdXQzM25HM2pBNENOY3hESWJYRWgwTjg3SDI0RW94RHdUV2g5Y0hjTC14THR6cXIwQ2VfaFVIc0dPUGk1RmxJdmswcGFuM0UxXzFmZW1aWnB2ZWVjWnk4?oc=5",
+   "motivo": "Google Notícias não forneceu assinatura de resolução para este link"
+  },
+  {
+   "status": "pendente",
+   "titulo": "Diretriz dos EUA de urticária crônica inclui novas terapias",
+   "fonte": "Afya | Home",
+   "linkGoogle": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOaGQwY09icUMzc1RfX1h1UmVyc1lyeU84QzdzMmp6Z2JraFI2Vmt4MGhzR3BrZkN1LUVzQThacmZvckNHMWE2cHZvMDBXd242V2hpTThCeTFJMUt0WlBBX2RzQjZQWjJMQ0I4TjhpMWc2V0ZtRnVOaF96czFjaUJHV2hzWkNSZ2h2cGdSZG1kX09URWN2eG1RNFFGQXFPLTE3?oc=5",
+   "motivo": "Google Notícias não forneceu assinatura de resolução para este link"
   },
   {
    "status": "pendente",
@@ -170,6 +228,20 @@
   }
  ],
  "excluidos": [
+  {
+   "status": "excluido",
+   "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "Após gastar R$ 100 mil em plásticas, sósia brasileira de Mariah Carey sofre reação alérgica durante cirurgia",
+   "fonte": "Jornal Correio",
+   "url": "https://www.correio24horas.com.br/em-alta/apos-gastar-r-100-mil-em-plasticas-sosia-brasileira-de-mariah-carey-sofre-reacao-alergica-durante-cirurgia-1226"
+  },
+  {
+   "status": "excluido",
+   "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "Natação é o melhor esporte para quem tem asma? O que é mito e o que tem base",
+   "fonte": "Tua Saúde",
+   "url": "https://www.tuasaude.com/news/2026/12/21/natacao-melhor-esporte-quem-tem-asma-mito-tem/"
+  },
   {
    "status": "excluido",
    "motivo": "domínio fora da lista de mídia brasileira",
@@ -193,10 +265,10 @@
   },
   {
    "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Angioedema hereditário: lanadelumab aprovado para profilaxia de crises a partir dos 12 anos",
-   "fonte": "Vera Health",
-   "url": "https://verahealth.ai/pt/news/hereditary-angioedema-lanadelumab-approved-for-attack-prophylaxis-in-ages-12-and"
+   "motivo": "veículo estrangeiro",
+   "titulo": "O dano na camada protetora dos vasos sanguíneos abre vias frente à anafilaxia",
+   "fonte": "Demócrata",
+   "url": "https://www.democrata.es/pt/saude/o-dano-na-camada-protetora-dos-vasos-sanguineos-abre-vias-frente-a-anafilaxia/"
   },
   {
    "status": "excluido",
@@ -215,37 +287,9 @@
   {
    "status": "excluido",
    "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Vozes do Advocacy apresenta a campanha sobre Dermatite Atópica e faz apelo para disponibilização da medicação no SUS",
-   "fonte": "O LIBERAL REGIONAL",
-   "url": "https://lr1.com.br/cidades/aracatuba/vozes-do-advocacy-apresenta-a-campanha-sobre-dermatite-atopica-e-faz-apelo-para-disponibilizacao-da-medicacao-no-sus/"
-  },
-  {
-   "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
    "titulo": "Alergia alimentar na vida adulta: os mitos que podem colocar a saúde em risco",
    "fonte": "Tua Saúde",
    "url": "https://www.tuasaude.com/news/2026/12/15/alergia-alimentar-vida-adulta-mitos-podem-colocar-saude/"
-  },
-  {
-   "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Oferecer amendoim e leite na infância reduz alergia no sangue aos 7 anos",
-   "fonte": "Tribuna do Paraná",
-   "url": "https://www.tribunapr.com.br/saude-e-bem-estar/oferecer-amendoim-e-leite-na-infancia-reduz-alergia-no-sangue-aos-7-anos/"
-  },
-  {
-   "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Anvisa amplia uso de medicamentos contra bronquiolite, dermatite atópica e mieloma múltiplo",
-   "fonte": "Âncora 1",
-   "url": "https://ancora1.com/noticias/anvisa-amplia-uso-de-medicamentos-contra-bronquiolite-dermatite-atpica-e-mieloma-mltiplo"
-  },
-  {
-   "status": "excluido",
-   "motivo": "veículo estrangeiro",
-   "titulo": "Santiago Quirce pede tratamentos mais eficientes para a asma grave e a rinossinusite",
-   "fonte": "Demócrata",
-   "url": "https://www.democrata.es/pt/saude/santiago-quirce-pede-tratamentos-mais-eficientes-para-a-asma-grave-e-a-rinossinusite/"
   },
   {
    "status": "excluido",
@@ -271,20 +315,6 @@
   {
    "status": "excluido",
    "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Estudo encontra nichos imunes ocultos na dermatite atópica e psoríase",
-   "fonte": "Afya | Home",
-   "url": "https://portal.afya.com.br/dermatologia/estudo-encontra-nichos-imunes-ocultos-na-dermatite-atopica-e-psoriase"
-  },
-  {
-   "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Alergia alimentar na infância: o que combinar antes da ceia?",
-   "fonte": "Sala da Notícia",
-   "url": "https://portal.saladanoticia.com.br/noticia/86071/alergia-alimentar-na-infancia-o-que-combinar-antes-da-ceia"
-  },
-  {
-   "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
    "titulo": "Mais de um terço dos bebês diagnosticados com alergia ao amendoim não apresentou reação em novo teste",
    "fonte": "News.med.br",
    "url": "https://www.news.med.br/medical-journal/mais-de-um-terco-dos-bebes-diagnosticados-com-alergia-ao-amendoim-nao-apresentou-reacao-em-novo-teste"
@@ -292,9 +322,9 @@
   {
    "status": "excluido",
    "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Alergia alimentar pode começar na vida adulta",
-   "fonte": "realnews.com.br",
-   "url": "https://realnews.com.br/alergia-alimentar-depois-de-adulto/"
+   "titulo": "Estudo encontra nichos imunes ocultos na dermatite atópica e psoríase",
+   "fonte": "Afya | Home",
+   "url": "https://portal.afya.com.br/dermatologia/estudo-encontra-nichos-imunes-ocultos-na-dermatite-atopica-e-psoriase"
   },
   {
    "status": "excluido",
@@ -309,6 +339,34 @@
    "titulo": "Eupraxia Pharmaceuticals atinge objetivo primário em estudo de Fase 2b contra esofagite eosinofílica",
    "fonte": "ADVFN",
    "url": "https://br.advfn.com/jornal/2026/12/eupraxia-pharmaceuticals-estudo-fase-2b-esofagite-eosinofilica"
+  },
+  {
+   "status": "excluido",
+   "motivo": "fonte institucional/científica, não jornalística",
+   "titulo": "Boletim: Prevenção à asma no inverno / Consulta pública para o Rodoanel Norte / Cemig vai enviar fatura por e-mail",
+   "fonte": "Agência Minas",
+   "url": "https://www.agenciaminas.mg.gov.br/multimidia/audio/boletim-prevencao-a-asma-no-inverno-consulta-publica-para-o-rodoanel-norte-cemig-vai-enviar-fatura-por-e-mail-80524"
+  },
+  {
+   "status": "excluido",
+   "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "Como você pode desenvolver alergias depois de adulto",
+   "fonte": "BBC",
+   "url": "https://www.bbc.com/portuguese/articles/cwm25jv1r3vdo"
+  },
+  {
+   "status": "excluido",
+   "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "Campanha cobra compra de medicamentos para crianças e adolescentes com dermatite atópica pelo SUS",
+   "fonte": "BNews RN",
+   "url": "https://www.bnewsrn.com.br/noticias/geral/campanha-cobra-compra-de-medicamentos-para-criancas-e-adolescentes-com-dermatite-atopica-pelo-sus.html"
+  },
+  {
+   "status": "excluido",
+   "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "Campanha cobra remédios de dermatite atópica parados há 1 ano no SUS",
+   "fonte": "TV Sim Brasil",
+   "url": "https://tvsimbrasil.com.br/brasil/saude/noticia/2026/12/03/campanha-cobra-remedios-dermatite-atopica-parados-1-ano-sus"
   }
  ]
 }
