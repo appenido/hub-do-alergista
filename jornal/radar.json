@@ -1,11 +1,11 @@
 {
- "ultimaTentativa": "2026-12-22T17:49:12.771Z",
- "atualizadoEm": "2026-12-22T17:49:12.771Z",
+ "ultimaTentativa": "2026-12-23T17:41:49.179Z",
+ "atualizadoEm": "2026-12-23T17:41:49.179Z",
  "status": "ok",
  "totalCandidatos": 60,
- "totalVerificados": 3,
- "totalPendentes": 9,
- "totalExcluidos": 48,
+ "totalVerificados": 2,
+ "totalPendentes": 7,
+ "totalExcluidos": 51,
  "falhasFonte": [],
  "itens": [
   {
@@ -100,13 +100,6 @@
  "pendentes": [
   {
    "status": "pendente",
-   "titulo": "Alergia alimentar: quais sinais indicam que é necessário buscar a emergência?",
-   "fonte": "Estadão",
-   "url": "https://www.estadao.com.br/em-alta/pulsa/nutricao/alergia-alimentar-quais-sinais-indicam-que-e-necessario-buscar-a-emergencia/",
-   "motivo": "data de publicação não encontrada na página (meta tags ausentes)"
-  },
-  {
-   "status": "pendente",
    "titulo": "Conheça os alimentos que mais causam alergia",
    "fonte": "Estadão",
    "url": "https://www.estadao.com.br/em-alta/web-stories/pulsa/nutricao/quais-sao-os-alimentos-que-mais-causam-alergia-nprm/",
@@ -114,16 +107,9 @@
   },
   {
    "status": "pendente",
-   "titulo": "Após gastar R$ 100 mil em plásticas, sósia de Mariah Carey sofre reação alérgica antes de cirurgia: 'Rosto torto'",
-   "fonte": "Globo",
-   "url": "https://revistaquem.globo.com/moda-e-beleza/estetica/noticia/2026/12/apos-gastar-r-100-mil-em-plasticas-sosia-de-mariah-carey-sofre-reacao-alergica-antes-de-cirurgia-rosto-torto.ghtml",
-   "motivo": "data de publicação não encontrada na página (meta tags ausentes)"
-  },
-  {
-   "status": "pendente",
-   "titulo": "Homem dos EUA que morreu após comer carne tinha alergia rara causada por carrapatos",
-   "fonte": "Globo",
-   "url": "https://revistagalileu.globo.com/saude/noticia/2026/12/homem-dos-eua-que-morreu-apos-comer-carne-tinha-alergia-rara-causada-por-carrapatos.ghtml",
+   "titulo": "Alergia alimentar: quais sinais indicam que é necessário buscar a emergência?",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/em-alta/pulsa/nutricao/alergia-alimentar-quais-sinais-indicam-que-e-necessario-buscar-a-emergencia/",
    "motivo": "data de publicação não encontrada na página (meta tags ausentes)"
   },
   {
@@ -166,30 +152,51 @@
   {
    "status": "excluido",
    "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Ceia de Natal: até colher compartilhada pode provocar reação alérgica, confira",
-   "fonte": "O Liberal",
-   "url": "https://www.oliberal.com/para/ceia-de-natal-ate-colher-compartilhada-pode-provocar-reacao-alergica-confira-1.1206590"
+   "titulo": "Tomografia com contraste: por que perguntam sobre alergia, rins e metformina antes do exame",
+   "fonte": "Tua Saúde",
+   "url": "https://www.tuasaude.com/news/2026/12/23/tomografia-contraste-perguntam-sobre-alergia-rins-metformina-antes/"
   },
   {
    "status": "excluido",
    "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Hospital de Pouso Alegre usa prótese especial em paciente com alergia a metais",
-   "fonte": "Gazeta De Varginha",
-   "url": "https://www.gazetadevarginha.com.br/post/hospital-de-pouso-alegre-usa-pr%C3%B3tese-especial-em-paciente-com-alergia-a-metais"
+   "titulo": "Alergia a medicamentos? Saiba como reconhecer os sinais e prevenir complicações",
+   "fonte": "Conexão Tocantins",
+   "url": "https://conexaoto.com.br/2026/12/23/alergia-a-medicamentos-saiba-como-reconhecer-os-sinais-e-prevenir-complicacoes"
   },
   {
    "status": "excluido",
    "motivo": "veículo estrangeiro",
-   "titulo": "AEPNAA busca que mais comunidades aprovem medidas escolares contra a anafilaxia em 2027",
-   "fonte": "Demócrata",
-   "url": "https://www.democrata.es/pt/saude/aepnaa-busca-que-mais-comunidades-aprovem-medidas-escolares-contra-a-anafilaxia-em-2027/"
+   "titulo": "O frio intenso pode causar acronecrose das extremidades e choque anafilático em pessoas com doenças autoimunes.",
+   "fonte": "Vietnam.vn",
+   "url": "https://www.vietnam.vn/pt/ret-dam-co-the-khien-nguoi-mac-benh-tu-mien-hoai-tu-dau-chi-soc-phan-ve"
   },
   {
    "status": "excluido",
    "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Sósia de Mariah Carey sofre reação alérgica durante cirurgia facial na Turquia",
-   "fonte": "MundoBA",
-   "url": "https://mundoba.com.br/entretenimento/sosia-de-mariah-carey-sofre-reacao-alergica-durante-cirurgia-facial-na-turquia/"
+   "titulo": "Ceia de Natal: como evitar reações alérgicas a alimentos e riscos de contaminação cruzada",
+   "fonte": "Belém.com.br",
+   "url": "https://belem.com.br/noticia/21268/ceia-de-natal-como-evitar-reacoes-alergicas-a-alimentos-e-riscos-contaminacao-cruzada"
+  },
+  {
+   "status": "excluido",
+   "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "Existe alergia ao ar-condicionado? Entenda por que algumas crianças espirram quando o aparelho é ligado",
+   "fonte": "Sala da Notícia",
+   "url": "https://portal.saladanoticia.com.br/noticia/87899/existe-alergia-ao-ar-condicionado-entenda-por-que-algumas-criancas-espirram-quando-o-aparelho-e-ligado"
+  },
+  {
+   "status": "excluido",
+   "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "Anafilaxia na infância: saiba quais sinais exigem atenção",
+   "fonte": "Jornal O Sul",
+   "url": "https://www.osul.com.br/anafilaxia-na-infancia-saiba-quais-sinais-exigem-atencao/"
+  },
+  {
+   "status": "excluido",
+   "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "Ceia de Natal: até colher compartilhada pode provocar reação alérgica, confira",
+   "fonte": "O Liberal",
+   "url": "https://www.oliberal.com/para/ceia-de-natal-ate-colher-compartilhada-pode-provocar-reacao-alergica-confira-1.1206590"
   },
   {
    "status": "excluido",
@@ -214,10 +221,10 @@
   },
   {
    "status": "excluido",
-   "motivo": "veículo estrangeiro",
-   "titulo": "Não subestime a coceira após tomar medicamentos; o risco de choque anafilático é potencialmente fatal.",
-   "fonte": "Vietnam.vn",
-   "url": "https://www.vietnam.vn/pt/dung-xem-nhe-con-ngua-sau-uong-thuoc-nguy-co-soc-phan-ve-de-doa-tinh-mang"
+   "motivo": "publicação fora da janela de 7 dias",
+   "titulo": "Rinite, asma e alergias alimentares podem ter ligação com a dermatite atópica",
+   "fonte": "Terra",
+   "url": "https://www.terra.com.br/vida-e-estilo/saude/rinite-asma-e-alergias-alimentares-podem-ter-ligacao-com-a-dermatite-atopica,c45e31b3fbf3035f3f00183e2d13e89bda62kjlg.html"
   },
   {
    "status": "excluido",
@@ -228,10 +235,24 @@
   },
   {
    "status": "excluido",
+   "motivo": "veículo estrangeiro",
+   "titulo": "O dano na camada protetora dos vasos sanguíneos abre vias frente à anafilaxia",
+   "fonte": "Demócrata",
+   "url": "https://www.democrata.es/pt/saude/o-dano-na-camada-protetora-dos-vasos-sanguineos-abre-vias-frente-a-anafilaxia/"
+  },
+  {
+   "status": "excluido",
    "motivo": "domínio fora da lista de mídia brasileira",
    "titulo": "Angioedema hereditário: lanadelumab aprovado para profilaxia de crises a partir dos 12 anos",
    "fonte": "Vera Health",
    "url": "https://verahealth.ai/pt/news/hereditary-angioedema-lanadelumab-approved-for-attack-prophylaxis-in-ages-12-and"
+  },
+  {
+   "status": "excluido",
+   "motivo": "publicação fora da janela de 7 dias",
+   "titulo": "Prefeitura de Santarém confirma a morte de paciente em decorrência de asma",
+   "fonte": "G1",
+   "url": "https://g1.globo.com/pa/para/videos-bom-dia-para/video/prefeitura-de-santarem-confirma-a-morte-de-paciente-em-decorrencia-de-asma-15339310.ghtml"
   },
   {
    "status": "excluido",
@@ -267,41 +288,6 @@
    "titulo": "Santiago Quirce pede tratamentos mais eficientes para a asma grave e a rinossinusite",
    "fonte": "Demócrata",
    "url": "https://www.democrata.es/pt/saude/santiago-quirce-pede-tratamentos-mais-eficientes-para-a-asma-grave-e-a-rinossinusite/"
-  },
-  {
-   "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Saúde Imunológica #9: Duração do tratamento com imunoglobulina depende do tipo de imunodeficiência",
-   "fonte": "Jornal da USP",
-   "url": "https://jornal.usp.br/podcast/saude-imunologica-9-duracao-do-tratamento-com-imunoglobulina-depende-do-tipo-de-imunodeficiencia/"
-  },
-  {
-   "status": "excluido",
-   "motivo": "publicação fora da janela de 7 dias",
-   "titulo": "Alergia alimentar pode causar reações graves e exige cuidados",
-   "fonte": "G1",
-   "url": "https://g1.globo.com/pe/pernambuco/bom-dia-pe/video/alergia-alimentar-pode-causar-reacoes-graves-e-exige-cuidados-15332028.ghtml"
-  },
-  {
-   "status": "excluido",
-   "motivo": "publicação fora da janela de 7 dias",
-   "titulo": "Jovem que teve reação alérgica grave após cheirar pimenta tem infecção e lesão na pele, diz padrasto",
-   "fonte": "G1",
-   "url": "https://g1.globo.com/go/goias/noticia/2026/12/14/jovem-que-teve-reacao-alergica-grave-apos-cheirar-pimenta-tem-infeccao-e-lesao-na-pele-diz-padrasto.ghtml"
-  },
-  {
-   "status": "excluido",
-   "motivo": "publicação fora da janela de 7 dias",
-   "titulo": "Pequeno Hariel enfrenta batalha contra dermatite atópica grave",
-   "fonte": "Terra",
-   "url": "https://www.terra.com.br/noticias/pequeno-hariel-enfrenta-batalha-contra-dermatite-atopica-grave,41aff966dad48131123c3f3b0854d26db6m2v814.html"
-  },
-  {
-   "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Instituto de Alergia e Doenças Infecciosas dos EUA oferece oportunidade de colaboração para jovens pesquisadores",
-   "fonte": "Agência FAPESP",
-   "url": "https://agencia.fapesp.br/instituto-de-alergia-e-doencas-infecciosas-dos-eua-oferece-oportunidade-de-colaboracao-para-jovens-pesquisadores/59813"
   }
  ]
 }
