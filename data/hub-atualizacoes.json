@@ -1,8 +1,18 @@
 {
   "version": 1,
   "scope": "clinical-content",
-  "updatedAt": "2026-12-18",
+  "updatedAt": "2026-12-23",
   "items": [
+    {
+      "kind": "content",
+      "id": "43a15b8156dd",
+      "date": "2026-12-23",
+      "publishedAt": "2026-12-23T17:33:53.000Z",
+      "type": "Melhoria",
+      "category": "Medicamentos",
+      "section": "medicamentos",
+      "title": "Atualiza indicação Anvisa e posologia pediátrica do lebriquizumabe — 14/12/2026"
+    },
     {
       "kind": "content",
       "id": "d9c13bed8c3f",
