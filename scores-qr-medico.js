@@ -1,37 +1,18 @@
-/* Scores por QR — último resultado preservado por score; sessão retomável em navegações. */
+/* Scores por QR — resultados e sessões só existem nesta página do Hub. */
 (function(){
 'use strict';
 const API="https://jpdtqtenlivxgjkyizcg.supabase.co/functions/v1/score-qr";
 const SB="https://jpdtqtenlivxgjkyizcg.supabase.co";
 const KEY="sb_publishable_CzAI8BUm2Po7CfobLlxv8A_NtuTil8j";
-const RESULT_KEY="hub_score_qr_last_v2";
-const SESSION_KEY="hub_score_qr_sessions_v2";
+// A navegação interna mantém o documento. Recarregar cria mapas vazios,
+// sem resultado nem chave de leitura para recuperar envios da página anterior.
+const results=new Map(), sessions=new Map();
+for(const key of ["hub_score_qr_last_v2","hub_score_qr_sessions_v2"]){
+ try{localStorage.removeItem(key);}catch(_){/* Armazenamento bloqueado. */}
+}
 const enabled=new Set(["act","uct","dlqi","vasolfato","vasprurido","snot22"]);
 let client=null, channel=null, active=null, timer=null, poll=null, counter=0;
 const d=id=>document.getElementById(id);
-const lastFallback={},sessionFallback={};
-function fromStorage(name,fallback){
- try{const v=JSON.parse(localStorage.getItem(name)||"{}");return v&&typeof v==="object"&&!Array.isArray(v)?v:fallback;}
- catch(_){return fallback;}
-}
-function toStorage(name,object){
- try{localStorage.setItem(name,JSON.stringify(object));}catch(_){}
-}
-function storedLast(key){return fromStorage(RESULT_KEY,lastFallback)[key]||null;}
-function storeLast(key,value){
- const all=fromStorage(RESULT_KEY,lastFallback);all[key]=value;lastFallback[key]=value;toStorage(RESULT_KEY,all);
-}
-function storedSession(key){
- const s=fromStorage(SESSION_KEY,sessionFallback)[key];
- return s&&s.score===key&&typeof s.token==="string"&&
- /^[a-f0-9]{64}$/.test(s.readSecret||"")&&
- /^score-qr-[a-f0-9]{48}$/.test(s.topic||"")&&
- Number.isFinite(Number(s.expiresAt))?s:null;
-}
-function storeSession(s){
- const all=fromStorage(SESSION_KEY,sessionFallback);all[s.score]=s;
- sessionFallback[s.score]=s;toStorage(SESSION_KEY,all);
-}
 function stopNetwork(){
  if(timer){clearTimeout(timer);timer=null;}
  if(poll){clearInterval(poll);poll=null;}
@@ -47,9 +28,13 @@ function status(message,isError){
  if(n){n.textContent=message;n.style.color=isError?"#ad3730":"#415b6b";}
 }
 function restoreLast(key){
- const out=d("score-qr-result"), value=storedLast(key);
+ const out=d("score-qr-result"), value=results.get(key);
  if(!out)return;
- if(!value||!value.scoreText){out.classList.remove("show");return;}
+ if(!value?.scoreText){
+   out.classList.remove("show");
+   for(const node of out.children)node.textContent="";
+   return;
+ }
  out.style.background=value.color||"linear-gradient(135deg,#0d1f2d,#17697a)";
  d("score-qr-res-n").textContent=value.scoreText;
  d("score-qr-res-lbl").textContent="Último resultado recebido · "+value.label;
@@ -57,7 +42,7 @@ function restoreLast(key){
  let when="";
  try{when=new Date(value.receivedAt).toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"});}
  catch(_){}
- d("score-qr-date").textContent="Recebido em "+when+" · permanece disponível ao sair e voltar à tela.";
+ d("score-qr-date").textContent="Recebido em "+when+" · O resultado será apagado ao recarregar a página.";
  out.classList.add("show");
 }
 function acceptResult(payload,id){
@@ -74,16 +59,16 @@ function acceptResult(payload,id){
  if(!Number.isFinite(total)||!Number.isFinite(extracted)||Math.abs(extracted-total)>0.051)return;
  const receivedAt=typeof payload.submittedAt==="string"&&Number.isFinite(Date.parse(payload.submittedAt))
    ?payload.submittedAt:new Date().toISOString();
- const previous=storedLast(active);
+ const previous=results.get(active);
  if(previous&&previous.clearedAt&&Date.parse(receivedAt)<=Date.parse(previous.clearedAt))return;
  if(previous&&previous.receivedAt&&Date.parse(receivedAt)<Date.parse(previous.receivedAt))return;
- storeLast(active,{
+ results.set(active,{
    scoreText:calculated.score,label:calculated.lbl,description:calculated.desc,
    color:calculated.color,receivedAt
  });
  restoreLast(active);
  const old=d("mResult");if(old)old.classList.remove("show");
- status("Respostas recebidas. O último resultado ficará salvo neste navegador.",false);
+ status("Respostas recebidas. Registre o resultado antes de recarregar a página.",false);
 }
 async function request(action,body){
  const response=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json","apikey":KEY},
@@ -131,15 +116,15 @@ function resumeSession(s,id){
  const ms=Number(s.expiresAt)-Date.now();
  if(ms<=0){disableQR();status("QR Code anterior expirado. O último resultado permanece disponível.",false);return;}
  showQR(s,id);
- status("QR Code retomado. Ele permanece válido até o término dos 15 minutos, mesmo após sair e voltar à tela.",false);
+ status("QR Code ativo por até 15 minutos. Mantenha esta página aberta até receber as respostas.",false);
  client=window.supabase.createClient(SB,KEY,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
  channel=client.channel(s.topic,{config:{private:false,broadcast:{self:false}}});
  channel.on("broadcast",{event:"score-result"},message=>acceptResult(message.payload,id));
  channel.subscribe(state=>{
    if(id!==counter)return;
-   if(state==="SUBSCRIBED")status("QR Code ativo. O último resultado aparece abaixo e não será perdido ao navegar.",false);
+   if(state==="SUBSCRIBED")status("QR Code ativo. Você pode navegar pelo Hub sem recarregar a página.",false);
    else if(state==="CHANNEL_ERROR"||state==="TIMED_OUT"||state==="CLOSED")
-     status("Recepção em tempo real interrompida. As respostas permanecem recuperáveis pelo servidor.",true);
+     status("Conexão em tempo real interrompida. Mantenha a página aberta para receber as respostas.",true);
  });
  // Consulta de recuperação também cobre falhas do canal em tempo real.
  poll=setInterval(()=>{if(id===counter&&active===s.score)recover(s,id);},8000);
@@ -161,13 +146,13 @@ async function createSession(key,id){
       throw new Error("A sessão retornada pelo servidor está incompleta.");
    const s={token:data.token,topic:data.topic,readSecret:data.readSecret,
      score:key,expiresAt:Number(data.expiresAt)};
-   storeSession(s);
+   sessions.set(key,s);
    resumeSession(s,id);
  }catch(e){if(id===counter)status(e.message||"Falha ao gerar QR Code.",true);}
  finally{if(id===counter&&button)button.disabled=false;}
 }
 async function boot(key,id){
- const s=storedSession(key);
+ const s=sessions.get(key);
  if(s){
    // Recupera primeiro o envio ocorrido enquanto a tela estava fechada.
    await recover(s,id);
@@ -181,7 +166,7 @@ function appendPanel(key){
  const panel=document.createElement("section");panel.id="score-qr-panel";
  panel.style.cssText="background:#f5fafb;border:1px solid #b6d8df;border-radius:12px;padding:13px;margin:13px 0;color:#0d1f2d;text-align:center";
  panel.innerHTML='<div style="font-size:14px;font-weight:750">Preenchimento pelo paciente via QR Code</div>'
- +'<p style="font-size:11px;line-height:1.6;margin:7px 0 10px;color:#496878">O paciente responde no celular e o último resultado permanece disponível neste navegador, mesmo após fechar esta tela. O QR Code vale 15 minutos; envios feitos enquanto você navega pelo Hub podem ser recuperados ao retornar. Sem nome ou cadastro do paciente.</p>'
+ +'<p style="font-size:11px;line-height:1.6;margin:7px 0 10px;color:#496878">O paciente responde no celular, sem se identificar. O QR Code vale 15 minutos. Você pode sair deste score e voltar pelo Hub. Se recarregar a página, o resultado será apagado e será preciso usar o novo QR Code.</p>'
  +'<div id="score-qr-image" style="display:flex;justify-content:center;align-items:center;width:min(100%,296px);padding:12px;margin:10px auto;min-height:0;border:1px solid #dae5e9;border-radius:14px;background:#fff;overflow:hidden"></div>'
  +'<div id="score-qr-result" class="score-result" style="margin:10px auto 12px;padding:18px 14px" role="status" aria-live="polite" aria-atomic="true"><div class="res-n" id="score-qr-res-n">—</div><div class="res-lbl" id="score-qr-res-lbl">—</div><div class="res-desc" id="score-qr-res-desc">—</div><div id="score-qr-date" style="font-size:11px;margin-top:10px;opacity:.9"></div></div>'
  +'<div id="score-qr-status" role="status" aria-live="polite" style="font-size:11.5px;min-height:34px;line-height:1.5;color:#496878">Preparando sessão…</div>'
@@ -191,14 +176,14 @@ function appendPanel(key){
  d("score-qr-renovar").addEventListener("click",async e=>{
    e.stopPropagation();if(active!==key)return;
    const id=counter;
-   const prev=storedSession(key);if(prev)await recover(prev,id);
+   const prev=sessions.get(key);if(prev)await recover(prev,id);
    if(id!==counter||active!==key)return;
    stopNetwork();disableQR();await createSession(key,id);
  });
  d("score-qr-clear").addEventListener("click",e=>{
    e.stopPropagation();if(active!==key)return;
-   storeLast(key,{clearedAt:new Date().toISOString()});
-   restoreLast(key);status("Resultado removido deste navegador. Um novo envio poderá aparecer aqui.",false);
+   results.set(key,{clearedAt:new Date().toISOString()});
+   restoreLast(key);status("Resultado apagado. Um novo envio poderá aparecer aqui.",false);
  });
 }
 function activatePrurido(){
@@ -218,6 +203,8 @@ window.openScore=function(key){
  cleanup();
  original.apply(this,arguments);
  if(key==="vasprurido")activatePrurido();
+ // Evita que o navegador restaure respostas manuais ao reabrir a rota do score.
+ d("mFields")?.querySelectorAll("input, select, textarea").forEach(field=>field.setAttribute("autocomplete","off"));
  if(!enabled.has(key))return;
  active=key;
  appendPanel(key);
