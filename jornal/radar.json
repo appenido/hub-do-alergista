@@ -1,11 +1,11 @@
 {
- "ultimaTentativa": "2026-12-23T17:41:49.179Z",
- "atualizadoEm": "2026-12-23T17:41:49.179Z",
+ "ultimaTentativa": "2026-12-24T17:30:34.902Z",
+ "atualizadoEm": "2026-12-24T17:30:34.902Z",
  "status": "ok",
  "totalCandidatos": 60,
  "totalVerificados": 2,
- "totalPendentes": 7,
- "totalExcluidos": 51,
+ "totalPendentes": 16,
+ "totalExcluidos": 42,
  "falhasFonte": [],
  "itens": [
   {
@@ -128,17 +128,59 @@
   },
   {
    "status": "pendente",
+   "titulo": "Alergia alimentar na infância: o que combinar antes da ceia?",
+   "fonte": "Sala da Notícia",
+   "linkGoogle": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNTUEzZUdjckVtN1BsYTM4SUdTNlN6dURRUEJLVHhBNDlaM2JRVGt1VEZLRGJlM1hjWTRPMHhLS1ZFbTlSWllVMlo3Z2h3TnhjbGR4N0htOXYtZFdfZlhCSk5qeHVMRnlBRE16U1lXTF9QM00wOTJWTm1XWGE3QjJNZEZPQlJNWVpnZmZ4VE14WVhvVVNLaVY2eDNVZzNQTWd2a1BHdzdjbEZwc3Rp?oc=5",
+   "motivo": "Google Notícias não forneceu assinatura de resolução para este link"
+  },
+  {
+   "status": "pendente",
    "titulo": "Alergia alimentar na infância e vida adulta",
    "fonte": "Estadão",
-   "url": "https://www.estadao.com.br/tv/pulsa/alergia-alimentar-na-infancia-e-vida-adulta/",
-   "motivo": "data de publicação não encontrada na página (meta tags ausentes)"
+   "linkGoogle": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNVm5JU1F1QUNwMFlZcEI1bzFBcjg4RENiVlduZnR4X2ZxZmwtUElkUkFzdXNDYnI4NmJnMmhwNGlYUGNJMmFyb2VLZE85WjhRejRCZVhNY2hOOV9KX1dLOEhzTllLUzhmU0doblB6clBydjVuVHd5MWxQdDhVQXAzMEhlX3ZoUlU?oc=5",
+   "motivo": "Google Notícias não forneceu assinatura de resolução para este link"
+  },
+  {
+   "status": "pendente",
+   "titulo": "Estudo encontra nichos imunes ocultos na dermatite atópica e psoríase",
+   "fonte": "Afya | Home",
+   "linkGoogle": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOUWtIOW9JaU0wdlBMTXRwYUp0NXBNSHVRQlpSX29ERk1sUlpzMFFmSDN2elA4c1hKZFRNdW1EUkJYa3MxNC1rRFVyVlZmejRFUC1YRFVTejFkQXRXZVJfSHRkazhXc3Y5SHRZajJwOW5UYUZNRzdCLUVoS2gtM3RBaGxScUUtZzhJUEpIcFBYWEJESFVWRjh4aGhiUDluM1U3UzBMRkxyRjVsaDlvaXc?oc=5",
+   "motivo": "Google Notícias não forneceu assinatura de resolução para este link"
+  },
+  {
+   "status": "pendente",
+   "titulo": "Dermatite atópica: campanha cobra remédios do Ministério da Saúde",
+   "fonte": "Agora RN",
+   "linkGoogle": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5FNHlRbkpCVFpEeW82NWk0NzZIX21aYXVmSG5jRnVER2hIU2lLX2RKUHpKYzVvRlBFOC1sT2tld25iNFlOU3pHdDhjdU9HUWhnN0t6eHNpMEVQYU43eFVvTFNKMllqbktheG5ZY3RHYjRkWi1YZ1l0U28xckZudw?oc=5",
+   "motivo": "Google Notícias não forneceu assinatura de resolução para este link"
+  },
+  {
+   "status": "pendente",
+   "titulo": "Rondônia é destaque em encontro nacional sobre preceptoria em Alergia à Proteína do Leite de Vaca",
+   "fonte": "ro.gov.br",
+   "linkGoogle": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPZWpIQXlYVWhJazh5NDl3empRRTBNekgzNnl1VWtYNW5mSWhGWlZKbWxzU05BRmF2d2ZJSlNfZVp3aldQVlQ5LUs1XzRlQTlwdU1KeklLSWRBYUQwOTY5cC1RemxUZ1BjX19lM212ai1YWVBJX1ljb19tZWJ0VHExa296QXRDTzZBLXdDRHhLTlJUYURZSFd4bUV0dFNwSmdvblJWdzYxdXY5NjdzTDFJYVJXcTFTUEF2LWdIRzJFTkl3RUE?oc=5",
+   "motivo": "Google Notícias não forneceu assinatura de resolução para este link"
   },
   {
    "status": "pendente",
    "titulo": "Tempestades provocadas pelo El Niño podem desencadear crises de asma",
    "fonte": "Band",
-   "url": "https://www.band.com.br/saude/tempestades-provocadas-pelo-el-nino-podem-desencadear-crises-de-asma",
-   "motivo": "página retornou HTTP 403"
+   "linkGoogle": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPRHAyazlBeFE4T0VPLVJZclo3T0o2aE1LdWc2aENrQXNUakJKVG9JeUV1MkdER1pjN1lETG5vbnRtNk9fak9TbzRrMXFBY3E3ZGFpT2hWd2NXVlBOZ3daQnV3REQ3TEtQbXlTVi0zQmNQdjdYLWRWeG53WGFCVEVLMVJHQndhX1FYRFBja3RjdDNmcmdQZkxhbFp6WXMwSUE?oc=5",
+   "motivo": "Google Notícias não forneceu assinatura de resolução para este link"
+  },
+  {
+   "status": "pendente",
+   "titulo": "Campanha alerta para impacto da dermatite atópica e cobra disponibilização de medicamentos no SUS",
+   "fonte": "GDia",
+   "linkGoogle": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQcVdXSmN3N2F5dlYteThGUnRoT0dWNXkxS3JGWDJiWWFEcXJXSDBPWVlEa1hfbzJSVFVKay1hNjE5WWdWUy1Zdmhpc2pxc1BFWHk2cG56OWRnM2NXd2JrM0daMlh3VWx0NDUxOUpjQmpzQUdBUlROZVlySUhNdE9hRGlkRDFhZllXX1FfQ0QyeUZlandzTVBmQ1JWX3VWeWRCSkZST1ZxVWZMRTBtQkdVMnNWZDFCd0lhUjdrOF8zQnZSSENxQ2t4MkR3?oc=5",
+   "motivo": "Google Notícias não forneceu assinatura de resolução para este link"
+  },
+  {
+   "status": "pendente",
+   "titulo": "Por que o camarão muitas vezes está envolvido em alergias fatais?",
+   "fonte": "Estadão",
+   "linkGoogle": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPTXRmZDBfNkVlWG5GTk1xM1dQREh5ck5KU3VlR2djeV9uYV9ON19FMkpxSEZiaEpxTU5Hemotd05XWGVVZjFISFJaMUFObHJtc0xYZ3R3Qkx2b2VYMUZLNzh6WTk2dzRybUJ3RWVXM2ZLdEkxOFB3SUxKWEVGcFlYUi1va21tbXkxZW9xenNHdUFfeWptb0I2UnRpc1BTaVNhTkJJTzFZbzdZcDjSAbABQVVfeXFMUE4zbjNqNm5COHJUbHpTVFJ4RFZUalE4YkZxUTNKbS1UYnVKaDZROW1JbE9GSWNNUDBPa3o0ZDJWcDVmd0lDUE55ZFFLc2kwbjA1N25ncm9Qd3NaSGEtSXJSeTEycHBpLTlUWThzOUo1ckMxWHFYVGZuRE1reEVmQjYycnkwUFp5SWktaENjcGQ5YlQ1dDBDZEtqX1VlZEZmS2s1aGduOTh2UkpPM3NkTnU?oc=5",
+   "motivo": "Google Notícias não forneceu assinatura de resolução para este link"
   },
   {
    "status": "pendente",
@@ -146,6 +188,27 @@
    "fonte": "O GLOBO",
    "url": "https://oglobo.globo.com/ela/noticia/2026/11/27/ana-castela-aparece-com-labios-inchados-alergia-pode-ser-confundida-com-preenchimento.ghtml",
    "motivo": "data de publicação não encontrada na página (meta tags ausentes)"
+  },
+  {
+   "status": "pendente",
+   "titulo": "Choque anafilático: entenda como um medicamento já utilizado pode provocar reação grave",
+   "fonte": "Jornal Correio",
+   "linkGoogle": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPZmVTWmxTazdub05YVE5sR2g1eTBqV3dxQlNyaWl1VWxxdF9oMW04eFNxdHhQczBsbmFXZXJyWG5yX2pmNHp3UGdVNFBudmpFeWNaclY1d2ZEOUtlQ1V0NXI2NDVGaXNRaFdPZ3lwR3M1RThyckoxeTY4QUEwZC1RWjM2aldnaDUzX19aQ056a010ZnM1a2FCTEdSWUNyRmNlSy1MVjRzemIyM0FBaERVNExRRDFZVmhjMTdQdThHeG1ZeFFHekpBZzhMYw?oc=5",
+   "motivo": "Google Notícias não forneceu assinatura de resolução para este link"
+  },
+  {
+   "status": "pendente",
+   "titulo": "ATS 2026: Corticoide inalatório de resgate na asma",
+   "fonte": "Afya | Home",
+   "linkGoogle": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPbmY2MVlzR0dFaV9tUVJPcmFESnlZT0NlYTdDcGdINGFheUF0QllpTUtZT1h1YmpLX0QwTkpvLUFuNEx2Nzlkc3RKeWZIUE85WDhRZjdHUWI4YVQ0VkpHSVZiNUJjdTBINElTUXdxMGQ2V2wyN3pwZU9rWk82eW9sWVFUSmhObG9nVXAwaEtQcFBRMDBJa19PTHhB?oc=5",
+   "motivo": "Google Notícias não forneceu assinatura de resolução para este link"
+  },
+  {
+   "status": "pendente",
+   "titulo": "Dermatite atópica em peles negras: os desafios entre o reconhecimento dos sinais e o diagnóstico",
+   "fonte": "Mundo Negro",
+   "linkGoogle": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNbTNVV0tfSzBMYkRMMHNsWjR5bkR0a09fbUVwNHE5Y2FMTGp6Y3NFMVc5VzlYV01MZ3RrN09KMUNoa3A0bC1oUHZFZXhQM0o5dHdCcDB1Z0l2TkszdzlCY1prNTlzTjlncDhMdnpVTWMwN1ROdTNaMktKVkRJTkkwQV9n0gGHAUFVX3lxTE10ODFCN1VNWHNnMXJJVHdLell6VGtQRFVGRGRSRkZHMW5ZNWYySmdmRVNFNG5JV3ZNN20ybXhFZ2tPYmpfM0o1S0FnWTM4aC1DalZ4a25PTkZWUWZuaVZ0dXk0VnJEM083Z09tVllqZFV6Zzg1Um9iV0JoakUwSjJDVFhfYW1idw?oc=5",
+   "motivo": "Google Notícias não forneceu assinatura de resolução para este link"
   }
  ],
  "excluidos": [
@@ -180,9 +243,9 @@
   {
    "status": "excluido",
    "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Existe alergia ao ar-condicionado? Entenda por que algumas crianças espirram quando o aparelho é ligado",
-   "fonte": "Sala da Notícia",
-   "url": "https://portal.saladanoticia.com.br/noticia/87899/existe-alergia-ao-ar-condicionado-entenda-por-que-algumas-criancas-espirram-quando-o-aparelho-e-ligado"
+   "titulo": "Asma brônquica em crianças",
+   "fonte": "Fundación Valle del Lili",
+   "url": "https://valledellili.org/pt/Carta-do-departamento-de-sa%C3%BAde-sobre-asma-br%C3%B4nquica-em-crian%C3%A7as./"
   },
   {
    "status": "excluido",
@@ -197,13 +260,6 @@
    "titulo": "Ceia de Natal: até colher compartilhada pode provocar reação alérgica, confira",
    "fonte": "O Liberal",
    "url": "https://www.oliberal.com/para/ceia-de-natal-ate-colher-compartilhada-pode-provocar-reacao-alergica-confira-1.1206590"
-  },
-  {
-   "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Após gastar R$ 100 mil em plásticas, sósia brasileira de Mariah Carey sofre reação alérgica durante cirurgia",
-   "fonte": "Jornal Correio",
-   "url": "https://www.correio24horas.com.br/em-alta/apos-gastar-r-100-mil-em-plasticas-sosia-brasileira-de-mariah-carey-sofre-reacao-alergica-durante-cirurgia-1226"
   },
   {
    "status": "excluido",
@@ -230,15 +286,8 @@
    "status": "excluido",
    "motivo": "domínio fora da lista de mídia brasileira",
    "titulo": "Anvisa aprova novo tratamento para crianças com dermatite atópica moderada a grave",
-   "fonte": "Pais e Filhos",
+   "fonte": "paisefilhos.com.br",
    "url": "https://paisefilhos.com.br/crianca/anvisa-aprova-novo-tratamento-para-criancas-com-dermatite-atopica-moderada-a-grave/"
-  },
-  {
-   "status": "excluido",
-   "motivo": "veículo estrangeiro",
-   "titulo": "O dano na camada protetora dos vasos sanguíneos abre vias frente à anafilaxia",
-   "fonte": "Demócrata",
-   "url": "https://www.democrata.es/pt/saude/o-dano-na-camada-protetora-dos-vasos-sanguineos-abre-vias-frente-a-anafilaxia/"
   },
   {
    "status": "excluido",
@@ -264,16 +313,16 @@
   {
    "status": "excluido",
    "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Alergia alimentar na vida adulta: os mitos que podem colocar a saúde em risco",
-   "fonte": "Tua Saúde",
-   "url": "https://www.tuasaude.com/news/2026/12/15/alergia-alimentar-vida-adulta-mitos-podem-colocar-saude/"
+   "titulo": "Oferecer amendoim e leite na infância reduz alergia no sangue aos 7 anos",
+   "fonte": "Tribuna do Paraná",
+   "url": "https://www.tribunapr.com.br/saude-e-bem-estar/oferecer-amendoim-e-leite-na-infancia-reduz-alergia-no-sangue-aos-7-anos/"
   },
   {
    "status": "excluido",
    "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Oferecer amendoim e leite na infância reduz alergia no sangue aos 7 anos",
-   "fonte": "Tribuna do Paraná",
-   "url": "https://www.tribunapr.com.br/saude-e-bem-estar/oferecer-amendoim-e-leite-na-infancia-reduz-alergia-no-sangue-aos-7-anos/"
+   "titulo": "Alergia alimentar na vida adulta: os mitos que podem colocar a saúde em risco",
+   "fonte": "Tua Saúde",
+   "url": "https://www.tuasaude.com/news/2026/12/15/alergia-alimentar-vida-adulta-mitos-podem-colocar-saude/"
   },
   {
    "status": "excluido",
@@ -288,6 +337,20 @@
    "titulo": "Santiago Quirce pede tratamentos mais eficientes para a asma grave e a rinossinusite",
    "fonte": "Demócrata",
    "url": "https://www.democrata.es/pt/saude/santiago-quirce-pede-tratamentos-mais-eficientes-para-a-asma-grave-e-a-rinossinusite/"
+  },
+  {
+   "status": "excluido",
+   "motivo": "publicação fora da janela de 7 dias",
+   "titulo": "Alergia alimentar pode causar reações graves e exige cuidados",
+   "fonte": "G1",
+   "url": "https://g1.globo.com/pe/pernambuco/bom-dia-pe/video/alergia-alimentar-pode-causar-reacoes-graves-e-exige-cuidados-15332028.ghtml"
+  },
+  {
+   "status": "excluido",
+   "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "Saúde Imunológica #9: Duração do tratamento com imunoglobulina depende do tipo de imunodeficiência",
+   "fonte": "Jornal da USP",
+   "url": "https://jornal.usp.br/podcast/saude-imunologica-9-duracao-do-tratamento-com-imunoglobulina-depende-do-tipo-de-imunodeficiencia/"
   }
  ]
 }
