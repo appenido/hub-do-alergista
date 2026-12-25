@@ -365,7 +365,7 @@ function telaPrivacidade(){
   const wrap=document.createElement('section');wrap.id='hub-privacidade';
   wrap.style.cssText='margin:14px 12px;padding:13px;border:1px solid #dbe5eb;border-radius:12px;background:white;';
   const h=document.createElement('h3');h.textContent='Privacidade e segurança';h.style.cssText='font-size:14px;line-height:1.4;font-weight:650;margin:0 0 7px;color:#0d1f2d';wrap.appendChild(h);
-  const p=document.createElement('p');p.textContent='O conteúdo permanece público. Cadastros, listas e novos registros clínicos de pacientes estão desativados. As calculadoras funcionam sem salvar dados. Registros históricos anteriores não foram excluídos e dependem de procedimento específico para acesso ou eliminação.';p.style.cssText='font-size:11px;line-height:1.45;color:#495866;margin:0 0 7px;';wrap.appendChild(p);
+  const p=document.createElement('p');p.textContent='O acesso ao Hub exige login. Cadastros, listas e novos registros clínicos de pacientes estão desativados. As calculadoras funcionam sem salvar dados. Registros históricos anteriores não foram excluídos e dependem de procedimento específico para acesso ou eliminação.';p.style.cssText='font-size:11px;line-height:1.45;color:#495866;margin:0 0 7px;';wrap.appendChild(p);
   function add(label,fn){
     const b=document.createElement('button');b.type='button';b.textContent=label;
     b.style.cssText='display:block;width:100%;text-align:left;padding:8px 10px;margin-top:5px;border:1px solid #dbe5eb;border-radius:8px;background:#f5f9fa;color:#0d1f2d;font-family:inherit;font-size:11.5px;line-height:1.4;font-weight:500;cursor:pointer;';
@@ -484,6 +484,7 @@ function instalarConta(){
   #contaHub p,#contaHub footer{text-align:center;margin:16px 0 0;font-size:13px;color:#536b7d}
   #contaHub #formLogin p{display:flex;align-items:center;gap:12px;margin-top:20px}
   #contaHub #formLogin p:before,#contaHub #formLogin p:after{content:'';flex:1;height:1px;background:#deeaef}
+  #contaHub footer:has(#voltarHub[hidden]){display:none}
   #contaHub footer button{color:#435f73;min-height:44px}
   #contaHub [role=status]:not(:empty){margin:12px 0;color:#773b19}
   #contaHub button:disabled{opacity:.6}
@@ -502,17 +503,16 @@ function instalarConta(){
   <p>Usamos seus dados para identificar sua conta e manter contato. <a href="/privacidade.html" target="_blank" rel="noopener">Privacidade</a></p>
   <div role="status" id="cadErr"></div><button class="auth-btn">Criar conta</button></form>
   <form id="formRedefinirSenha" style="display:none"><h2>Redefinir senha</h2>${campo('novaSenhaHub','Nova senha (mínimo de 12 caracteres)','new-password','password')}${campo('novaSenhaConfirmacaoHub','Confirmar senha','new-password','password')}<div role="status" id="novaSenhaErrHub"></div><button class="auth-btn" id="btnSalvarNovaSenhaHub">Salvar nova senha</button></form>
-  <footer><button type="button" id="voltarHub">Voltar para entrar</button><button type="button" id="livreHub">Continuar sem conta</button></footer></article>`;
+  <footer><button type="button" id="voltarHub">Voltar para entrar</button></footer></article>`;
   document.body.append(modal);
   const el=id=>document.getElementById(id);
   const perfil=document.createElement('button');
   perfil.id='hubContaBtn';
-  const aviso=[...document.querySelectorAll('#page-mais div')].find(d=>d.textContent.trim().startsWith('Acesso livre, sem login')&&!d.children.length);
+  const aviso=[...document.querySelectorAll('#page-mais div')].find(d=>d.id==='hubContaSlot' || d.textContent.trim().startsWith('Acesso livre, sem login')&&!d.children.length);
   if(aviso)aviso.replaceWith(perfil);else el('page-perfil').prepend(perfil);
   function exibir(id){
     for(const form of modal.querySelectorAll('form'))form.style.display=form.id===id?'':'none';
     el('voltarHub').hidden=id==='formLogin';
-    el('livreHub').hidden=id!=='formLogin';
     modal.querySelectorAll('input[autocomplete$="-password"]').forEach(i=>{i.value='';i.type='password';i.nextElementSibling.setAttribute('aria-pressed','false');i.nextElementSibling.setAttribute('aria-label','Mostrar senha')});
     modal.setAttribute('aria-label',el(id).querySelector('h2').textContent);
     if(!modal.open)modal.showModal();
@@ -538,7 +538,8 @@ function instalarConta(){
   window._bloquearApp=()=>{
     perfil.textContent='Entrar ou criar conta';
     perfil.onclick=()=>exibir('formLogin');
-    if(!sessionStorage.getItem('hubVisitante')&&!location.search&&!location.hash)exibir('formLogin');
+    document.documentElement.classList.remove('hub-auth-ok');
+    exibir('formLogin');
   };
   function atualizarCategoria(){
     const esp=el('cadEspecialidade');
@@ -560,9 +561,10 @@ function instalarConta(){
   el('btnReenviarConfirmacao').onclick=window.reenviarConfirmacaoHub;
   el('criarHub').onclick=()=>{el('cadEmail').value=el('loginEmail').value;exibir('formCad')};
   el('voltarHub').onclick=()=>{recuperacaoPendente=null;exibir('formLogin')};
-  el('livreHub').onclick=()=>{sessionStorage.setItem('hubVisitante','1');modal.close()};
   modal.addEventListener('keydown',event=>{if(event.key==='Enter')event.stopPropagation()},true);
-  modal.oncancel=e=>{e.preventDefault();if(el('formLogin').style.display==='none')el('voltarHub').click();else el('livreHub').click()};
+  modal.onclose=()=>{if(!document.documentElement.classList.contains('hub-auth-ok'))exibir('formLogin')};
+  modal.oncancel=e=>{e.preventDefault();if(el('formLogin').style.display==='none')el('voltarHub').click();};
+  window._bloquearApp();
   const tipo=new URLSearchParams(location.hash.slice(1)).get('type')||new URLSearchParams(location.search).get('type');
   if(['signup','email','recovery'].includes(tipo)){
     limparCredenciais();
