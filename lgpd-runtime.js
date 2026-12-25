@@ -460,25 +460,34 @@ function instalarConta(){
   modal.id='contaHub';
   const campo=(id,label,auto,type='text')=>`<label>${label}<span><input id="${id}" name="${id}" autocomplete="${auto}" type="${type}" required ${auto==='new-password'?'minlength="12"':''} ${type==='tel'?'pattern="[0-9 ()+.-]{10,22}"':''}>${type==='password'?'<button type="button" aria-label="Mostrar senha" aria-pressed="false"><svg viewBox="0 0 24 24" width="23" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button>':''}</span></label>`;
   modal.innerHTML=`<style>
-  #contaHub{margin:auto;border:0;background:#f2f6fa;color:#102936;width:min(100%,460px);max-width:100%;padding:0;border-radius:24px;max-height:94dvh;font:15px/1.45 Manrope,sans-serif}
-  #contaHub::backdrop{background:#08273dcc;backdrop-filter:blur(7px)}
-  #contaHub article{padding:32px 26px}
-  #contaHub header{display:flex;align-items:center;gap:11px;font-size:18px;font-weight:800}
-  #contaHub h2{font-size:29px;margin:25px 0 18px;color:#102936}
-  #contaHub label{display:block;font-size:13px;font-weight:700;margin:12px 0 4px}
+  #contaHub{margin:auto;padding:0;border:0;border-radius:26px;width:min(434px,96vw);max-width:100%;max-height:94dvh;overflow:auto;overscroll-behavior:contain;background:radial-gradient(ellipse at 100% 0,#d3f4ef,transparent 52%),#eff5fa;color:#102f43;font:14px/1.5 Manrope,system-ui,sans-serif;box-shadow:0 28px 80px #001d3540}
+  #contaHub::backdrop{background:#08273dd9;backdrop-filter:blur(9px)}
+  #contaHub article{padding:30px 22px 22px}
+  #contaHub header{display:flex;align-items:center;justify-content:center;gap:11px;font-size:18px;font-weight:800;letter-spacing:-.45px;margin-bottom:24px}
+  #contaHub header img{border-radius:12px;box-shadow:0 4px 12px #00546724}
+  #contaHub form{background:white;border:1px solid #e0ebef;border-radius:22px;padding:clamp(17px,5.5vw,26px);box-shadow:0 12px 32px #103d5510}
+  #contaHub h2{font:800 clamp(22px,6vw,25px)/1.3 Manrope,system-ui,sans-serif;letter-spacing:-.65px;margin:0 0 18px;color:#10344a}
+  #contaHub label{display:block;font-size:13px;font-weight:700;color:#304d60;margin:14px 0 0}
   #contaHub span{display:block;position:relative}
-  #contaHub input,#contaHub select{box-sizing:border-box;width:100%;background:white;color:#102936;font:normal 16px Manrope,sans-serif;padding:0 14px;border:1px solid #82939f;border-radius:13px;height:54px;margin-top:5px}
-  #contaHub span input{padding-right:48px}
-  #contaHub button,#contaHub a,#hubContaBtn{background:none;border:0;font:700 15px Manrope,sans-serif;color:#185d82;cursor:pointer;padding:12px 4px}
-  #contaHub span button{position:absolute;right:4px;top:7px;width:44px}
-  #contaHub [aria-pressed=true]{color:#06826f}
-  #contaHub :focus-visible{outline:3px solid #2786ac;outline-offset:2px}
-  #contaHub .auth-btn,#contaHub .outline{display:block;width:100%;border:2px solid #205f86;border-radius:40px;padding:14px;margin:12px 0;background:#205f86;color:white;font-size:17px}
-  #contaHub .outline{background:transparent;color:#205f86}
-  #contaHub p,#contaHub footer{text-align:center;margin-top:18px;font-size:14px}
+  #contaHub input,#contaHub select{box-sizing:border-box;width:100%;background:#f9fbfd;color:#102936;font:400 16px Manrope,system-ui,sans-serif;padding:0 13px;border:1px solid #c7d6df;border-radius:12px;height:48px;margin-top:6px}
+  #contaHub span:has(button) input{padding-right:46px}
+  #contaHub button,#contaHub a,#hubContaBtn{background:none;border:0;font:700 13px/1.45 Manrope,system-ui,sans-serif;color:#096975;cursor:pointer;padding:11px 0}
+  #contaHub span button{position:absolute;right:2px;top:8px;width:44px;height:44px;display:grid;place-items:center;color:#536d7d}
+  #contaHub span svg{width:20px}
+  #contaHub span [aria-pressed=true]{color:#008174}
+  #contaHub :focus-visible{outline:2px solid #13847b;outline-offset:2px}
+  #contaHub :is(input,select):focus{outline:none;background:white;border-color:#26968f;box-shadow:0 0 0 3px #12998b17}
+  #contaHub #btnRecuperarSenha{display:block;margin-left:auto;min-height:44px}
+  #contaHub .auth-btn,#contaHub .outline{display:block;width:100%;border:1px solid transparent;border-radius:13px;padding:12px;margin:18px 0 0;background:linear-gradient(110deg,#103d59,#007a79);color:white;font-size:15px;min-height:48px;box-shadow:0 5px 12px #07546220}
+  #contaHub #btnEntrarHub{margin-top:5px}
+  #contaHub .outline{background:#f5fbfb;color:#08636b;border-color:#a5cdcc;box-shadow:none;margin-top:12px}
+  #contaHub p,#contaHub footer{text-align:center;margin:16px 0 0;font-size:13px;color:#536b7d}
+  #contaHub #formLogin p{display:flex;align-items:center;gap:12px;margin-top:20px}
+  #contaHub #formLogin p:before,#contaHub #formLogin p:after{content:'';flex:1;height:1px;background:#deeaef}
+  #contaHub footer button{color:#435f73;min-height:44px}
   #contaHub [role=status]:not(:empty){margin:12px 0;color:#773b19}
   #contaHub button:disabled{opacity:.6}
-  @media(max-width:500px){#contaHub{height:100dvh;max-height:100dvh;border-radius:0}#contaHub article{padding:calc(30px + env(safe-area-inset-top)) 24px 40px}}
+  @media(max-width:500px){#contaHub{width:100%;height:100dvh;max-height:100dvh;border-radius:0}#contaHub article{padding:calc(clamp(24px,7dvh,72px) + env(safe-area-inset-top)) clamp(12px,4.6vw,22px) 24px;max-width:440px;margin:auto}}
   </style><article><header><img src="/logo-premium-192.png" width="38" height="38" alt="">Hub do Alergista</header>
   <form id="formLogin"><h2>Entrar</h2>${campo('loginEmail','E-mail','username','email')}${campo('loginSenha','Senha','current-password','password')}
   <button id="btnRecuperarSenha" type="button">Esqueci a senha</button>
