@@ -127,7 +127,7 @@ window.reenviarConfirmacaoHub=async function(){
   const btn=document.getElementById('btnReenviarConfirmacao');
   if(btn)btn.disabled=true;
   try{
-    const r=await fetch(SB+'/auth/v1/resend',{
+    const r=await fetch(SB+'/auth/v1/resend?redirect_to=https%3A%2F%2Fhubdoalergista.pages.dev%2F',{
       method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},
       body:JSON.stringify({type:'signup',email})
     });
@@ -179,20 +179,7 @@ window.abrirCadastroExistente=function(){
   const aviso=document.getElementById('cadErr');
   if(aviso)aviso.textContent='Seu cadastro anterior pode estar salvo apenas neste navegador. Para voltar a entrar com segurança, crie uma conta com esse e-mail e confirme a mensagem que receber.';
 };
-function mostrarRecuperacaoSenha(){
-  const tela=document.getElementById('authScreen');
-  const form=document.getElementById('formRedefinirSenha');
-  if(!tela||!form)return;
-  tela.style.display='flex';
-  ['formLogin','formCad','formCodigo'].forEach(id=>{
-    const el=document.getElementById(id);if(el)el.style.display='none';
-  });
-  const tabs=document.querySelector('.auth-tabs');
-  if(tabs)tabs.style.display='none';
-  form.style.display='';
-  const senha=document.getElementById('novaSenhaHub');
-  if(senha)senha.focus();
-}
+function mostrarRecuperacaoSenha(){window.exibirRecuperacaoHub();}
 async function recuperarRetorno(){
   const hash=new URLSearchParams(location.hash.replace(/^#/,''));
   const search=new URLSearchParams(location.search);
@@ -271,7 +258,7 @@ window.fazerCadastro=async function(){
   if(senha!==get('cadSenha2')){aviso.textContent='As senhas não coincidem.';return;}
   const meta={app:'hub',nome,categoria:cat,
     especialidade:cat==='especialista'?esp:(typeof CATEGORIA_LABEL!=='undefined'?CATEGORIA_LABEL[cat]||cat:cat),
-    endereco:'',crm:'',rqe:null,interesses:(typeof _interessesSelecionados==='function'?_interessesSelecionados():[])};
+    telefone:get('cadTelefone').trim(),endereco:get('cadEndereco').trim(),crm:'',rqe:null,interesses:(typeof _interessesSelecionados==='function'?_interessesSelecionados():[])};
   aviso.textContent='Solicitando cadastro…';
   if(botao){botao.disabled=true;botao.textContent='Enviando…';}
   try{
@@ -298,7 +285,7 @@ window.fazerCadastro=async function(){
     }else{
       // O Supabase pode devolver 200 para um e-mail já cadastrado sem enviar e-mail.
       // Não presumir que a mensagem foi enviada; oferecer acesso à conta existente.
-      window._cadPendente={email,nome,meta};
+      
       if(typeof window._mostrarCodigo==='function')window._mostrarCodigo(email);
       const status=document.getElementById('cadEnvioStatus');
       if(status)status.textContent='Solicitação recebida. Se esta for uma nova conta, procure o código ou link de confirmação no e-mail e no spam. Caso já possua cadastro, utilize Entrar ou Esqueci minha senha.';
@@ -310,16 +297,16 @@ window.fazerCadastro=async function(){
       ?'Não foi possível conectar ao servidor de cadastro. Verifique a conexão e tente novamente.'
       :m||'Falha ao solicitar cadastro.';
   }finally{
-    if(botao){botao.disabled=false;botao.textContent='Criar conta →';}
+    if(botao){botao.disabled=false;botao.textContent='Criar conta';}
   }
 };
-const sairOriginal=window.fazerLogout;
+
 window.fazerLogout=function(){
   const a=lerAuth();
-  if(a.access)fetch(SB+'/auth/v1/logout',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+a.access}}).catch(()=>{});
+  if(a.access)fetch(SB+'/auth/v1/logout',{keepalive:true,method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+a.access}}).catch(()=>{});
   limparCredenciais();
   try{sessionStorage.removeItem('hub_snot22_hist');sessionStorage.removeItem('hub_uct_hist');}catch(_){}
-  if(typeof sairOriginal==='function')sairOriginal();
+  sessionStorage.removeItem('hubVisitante');location.reload();
   if(typeof window._bloquearApp==='function')window._bloquearApp();
 };
 /* Registro de questionários de pacientes e QR Code desativados. */
@@ -468,6 +455,111 @@ async function confirmarRetornoCadastro(){
     if(typeof window.abrirAuth==='function')window.abrirAuth('login');
   }
 }
+function instalarConta(){
+  const modal=document.createElement('dialog');
+  modal.id='contaHub';
+  const campo=(id,label,auto,type='text')=>`<label>${label}<span><input id="${id}" name="${id}" autocomplete="${auto}" type="${type}" required ${auto==='new-password'?'minlength="12"':''} ${type==='tel'?'pattern="[0-9 ()+.-]{10,22}"':''}>${type==='password'?'<button type="button" aria-label="Mostrar senha" aria-pressed="false"><svg viewBox="0 0 24 24" width="23" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button>':''}</span></label>`;
+  modal.innerHTML=`<style>
+  #contaHub{margin:auto;border:0;background:#f2f6fa;color:#102936;width:min(100%,460px);max-width:100%;padding:0;border-radius:24px;max-height:94dvh;font:15px/1.45 Manrope,sans-serif}
+  #contaHub::backdrop{background:#08273dcc;backdrop-filter:blur(7px)}
+  #contaHub article{padding:32px 26px}
+  #contaHub header{display:flex;align-items:center;gap:11px;font-size:18px;font-weight:800}
+  #contaHub h2{font-size:29px;margin:25px 0 18px;color:#102936}
+  #contaHub label{display:block;font-size:13px;font-weight:700;margin:12px 0 4px}
+  #contaHub span{display:block;position:relative}
+  #contaHub input,#contaHub select{box-sizing:border-box;width:100%;background:white;color:#102936;font:normal 16px Manrope,sans-serif;padding:0 14px;border:1px solid #82939f;border-radius:13px;height:54px;margin-top:5px}
+  #contaHub span input{padding-right:48px}
+  #contaHub button,#contaHub a,#hubContaBtn{background:none;border:0;font:700 15px Manrope,sans-serif;color:#185d82;cursor:pointer;padding:12px 4px}
+  #contaHub span button{position:absolute;right:4px;top:7px;width:44px}
+  #contaHub [aria-pressed=true]{color:#06826f}
+  #contaHub :focus-visible{outline:3px solid #2786ac;outline-offset:2px}
+  #contaHub .auth-btn,#contaHub .outline{display:block;width:100%;border:2px solid #205f86;border-radius:40px;padding:14px;margin:12px 0;background:#205f86;color:white;font-size:17px}
+  #contaHub .outline{background:transparent;color:#205f86}
+  #contaHub p,#contaHub footer{text-align:center;margin-top:18px;font-size:14px}
+  #contaHub [role=status]:not(:empty){margin:12px 0;color:#773b19}
+  #contaHub button:disabled{opacity:.6}
+  @media(max-width:500px){#contaHub{height:100dvh;max-height:100dvh;border-radius:0}#contaHub article{padding:calc(30px + env(safe-area-inset-top)) 24px 40px}}
+  </style><article><header><img src="/logo-premium-192.png" width="38" height="38" alt="">Hub do Alergista</header>
+  <form id="formLogin"><h2>Entrar</h2>${campo('loginEmail','E-mail','username','email')}${campo('loginSenha','Senha','current-password','password')}
+  <button id="btnRecuperarSenha" type="button">Esqueci a senha</button>
+  <div role="status" id="loginErr"></div><button hidden type="button" id="btnReenviarConfirmacao">Reenviar confirmação</button>
+  <button class="auth-btn" id="btnEntrarHub">Entrar</button><p>Primeira vez aqui?</p><button type="button" class="outline" id="criarHub">Criar conta</button></form>
+  <form id="formCad" style="display:none"><h2>Criar conta</h2>
+  ${campo('cadNome','Nome completo','name')}
+  <label>Categoria profissional<select id="cadCategoria" required><option value="">Selecione</option>${Object.entries(CATEGORIA_LABEL).map(([v,t])=>`<option value="${v}">${t}</option>`).join('')}</select></label>
+  ${campo('cadEspecialidade','Especialidade','off')}
+  ${campo('cadTelefone','Telefone com DDD','tel','tel')}${campo('cadEndereco','Endereço profissional completo','street-address')}
+  ${campo('cadEmail','E-mail','username','email')}${campo('cadSenha','Senha (mínimo de 12 caracteres)','new-password','password')}${campo('cadSenha2','Confirmar senha','new-password','password')}
+  <p>Usamos seus dados para identificar sua conta e manter contato. <a href="/privacidade.html" target="_blank" rel="noopener">Privacidade</a></p>
+  <div role="status" id="cadErr"></div><button class="auth-btn">Criar conta</button></form>
+  <form id="formRedefinirSenha" style="display:none"><h2>Redefinir senha</h2>${campo('novaSenhaHub','Nova senha (mínimo de 12 caracteres)','new-password','password')}${campo('novaSenhaConfirmacaoHub','Confirmar senha','new-password','password')}<div role="status" id="novaSenhaErrHub"></div><button class="auth-btn" id="btnSalvarNovaSenhaHub">Salvar nova senha</button></form>
+  <footer><button type="button" id="voltarHub">Voltar para entrar</button><button type="button" id="livreHub">Continuar sem conta</button></footer></article>`;
+  document.body.append(modal);
+  const el=id=>document.getElementById(id);
+  const perfil=document.createElement('button');
+  perfil.id='hubContaBtn';
+  const aviso=[...document.querySelectorAll('#page-mais div')].find(d=>d.textContent.trim().startsWith('Acesso livre, sem login')&&!d.children.length);
+  if(aviso)aviso.replaceWith(perfil);else el('page-perfil').prepend(perfil);
+  function exibir(id){
+    for(const form of modal.querySelectorAll('form'))form.style.display=form.id===id?'':'none';
+    el('voltarHub').hidden=id==='formLogin';
+    el('livreHub').hidden=id!=='formLogin';
+    modal.querySelectorAll('input[autocomplete$="-password"]').forEach(i=>{i.value='';i.type='password';i.nextElementSibling.setAttribute('aria-pressed','false');i.nextElementSibling.setAttribute('aria-label','Mostrar senha')});
+    modal.setAttribute('aria-label',el(id).querySelector('h2').textContent);
+    if(!modal.open)modal.showModal();
+    modal.scrollTop=0;
+  }
+  window.exibirRecuperacaoHub=()=>exibir("formRedefinirSenha");
+  window.authModo=window.abrirAuth=m=>exibir(m==='login'?'formLogin':'formCad');
+  window._mostrarCodigo=email=>{
+    exibir('formLogin');
+    el('loginEmail').value=email;
+    el('loginErr').textContent='Se a conta for nova, abra a mensagem de confirmação no seu e-mail. Confira também o spam.';
+    el('btnReenviarConfirmacao').hidden=false;
+  };
+  window._mostrarApp=()=>{
+    document.documentElement.classList.add('hub-auth-ok');
+    sessionStorage.removeItem('hubVisitante');
+    modal.close();
+    modal.querySelectorAll('form').forEach(f=>f.reset());
+    atualizarCategoria();
+    perfil.textContent='Sair da conta';
+    perfil.onclick=window.fazerLogout;
+  };
+  window._bloquearApp=()=>{
+    perfil.textContent='Entrar ou criar conta';
+    perfil.onclick=()=>exibir('formLogin');
+    if(!sessionStorage.getItem('hubVisitante')&&!location.search&&!location.hash)exibir('formLogin');
+  };
+  function atualizarCategoria(){
+    const esp=el('cadEspecialidade');
+    esp.disabled=el('cadCategoria').value!=='especialista';
+    esp.parentElement.parentElement.style.display=esp.disabled?'none':'';
+  }
+  el('cadCategoria').onchange=atualizarCategoria;
+  atualizarCategoria();
+  for(const b of modal.querySelectorAll('span button'))b.onclick=()=>{
+    const i=b.previousElementSibling,mostrar=i.type==='password';
+    i.type=mostrar?'text':'password';
+    b.setAttribute('aria-pressed',String(mostrar));
+    b.setAttribute('aria-label',mostrar?'Ocultar senha':'Mostrar senha');
+  };
+  for(const [id,fn] of [['formLogin',window.fazerLogin],['formCad',window.fazerCadastro],['formRedefinirSenha',window.redefinirSenhaHub]]){
+    el(id).onsubmit=e=>{e.preventDefault();if(!el(id).querySelector('.auth-btn').disabled)fn()};
+  }
+  el('btnRecuperarSenha').onclick=window.solicitarRecuperacaoSenha;
+  el('btnReenviarConfirmacao').onclick=window.reenviarConfirmacaoHub;
+  el('criarHub').onclick=()=>{el('cadEmail').value=el('loginEmail').value;exibir('formCad')};
+  el('voltarHub').onclick=()=>{recuperacaoPendente=null;exibir('formLogin')};
+  el('livreHub').onclick=()=>{sessionStorage.setItem('hubVisitante','1');modal.close()};
+  modal.addEventListener('keydown',event=>{if(event.key==='Enter')event.stopPropagation()},true);
+  modal.oncancel=e=>{e.preventDefault();if(el('formLogin').style.display==='none')el('voltarHub').click();else el('livreHub').click()};
+  const tipo=new URLSearchParams(location.hash.slice(1)).get('type')||new URLSearchParams(location.search).get('type');
+  if(['signup','email','recovery'].includes(tipo)){
+    limparCredenciais();
+    if(tipo==='recovery')recuperarRetorno();else confirmarRetornoCadastro();
+  }else validarSessaoNaAbertura();
+}
 function inicializar(){
   limparChavesLegadas();
   // Migrar somente as preferências não sensíveis antes de descartar as sessões anteriores.
@@ -479,10 +571,9 @@ function inicializar(){
       if(Array.isArray(ints))localStorage.setItem('hub_public_interesses',JSON.stringify(ints.slice(0,3)));
     }
   }catch(_){}
-  limparCredenciais();
   try{localStorage.removeItem('hub_users');}catch(_){}
   telaPrivacidade();
-  if(typeof window._mostrarApp==='function')window._mostrarApp();
+  instalarConta();
   if(typeof window.atualizarHero==='function')window.atualizarHero();
   if(typeof window.filtrarHomeArtigos==='function')window.filtrarHomeArtigos();
 }
