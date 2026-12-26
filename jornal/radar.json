@@ -1,6 +1,6 @@
 {
- "ultimaTentativa": "2026-12-25T17:28:13.730Z",
- "atualizadoEm": "2026-12-25T17:28:13.730Z",
+ "ultimaTentativa": "2026-12-26T16:44:50.594Z",
+ "atualizadoEm": "2026-12-26T16:44:50.594Z",
  "status": "ok",
  "totalCandidatos": 60,
  "totalVerificados": 2,
@@ -100,6 +100,13 @@
  "pendentes": [
   {
    "status": "pendente",
+   "titulo": "O frio intenso pode causar acronecrose das extremidades e choque anafilático em pessoas com doenças autoimunes.",
+   "fonte": "Vietnam.vn",
+   "linkGoogle": "https://news.google.com/rss/articles/CBMingFBVV95cUxNaE1lbzRkOERTd2JmTUx2dWh6XzR4ZHFaVlZhQkg1a2RqU2xUYjBSa0tfR0tkTlFnbTJHMXY2Xzg3cU94V1ZPRDRaMlNrNFpyckJVcElHNWw4OHpBT0xLZm5DaUg1R2UteDZVYThla2xtWlY5Y1dobkpORU5pN0p4WkhhRHJPY0Fabnl0VFNYblJlejh4TUZCRzJIbkdLUQ?oc=5",
+   "motivo": "Google Notícias não forneceu assinatura de resolução para este link"
+  },
+  {
+   "status": "pendente",
    "titulo": "Conheça os alimentos que mais causam alergia",
    "fonte": "Estadão",
    "url": "https://www.estadao.com.br/em-alta/web-stories/pulsa/nutricao/quais-sao-os-alimentos-que-mais-causam-alergia-nprm/",
@@ -139,16 +146,30 @@
    "fonte": "Band",
    "url": "https://www.band.com.br/saude/tempestades-provocadas-pelo-el-nino-podem-desencadear-crises-de-asma",
    "motivo": "página retornou HTTP 403"
-  },
-  {
-   "status": "pendente",
-   "titulo": "Ana Castela aparece com lábios inchados; alergia pode ser confundida com preenchimento?",
-   "fonte": "O GLOBO",
-   "url": "https://oglobo.globo.com/ela/noticia/2026/11/27/ana-castela-aparece-com-labios-inchados-alergia-pode-ser-confundida-com-preenchimento.ghtml",
-   "motivo": "data de publicação não encontrada na página (meta tags ausentes)"
   }
  ],
  "excluidos": [
+  {
+   "status": "excluido",
+   "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "Asma no frio: como você pode continuar treinando neste inverno.",
+   "fonte": "ProXCskiing",
+   "url": "https://www.proxcskiing.com/pt/treinamento/Asma-no-frio%3A-como-continuar-treinando-neste-inverno/"
+  },
+  {
+   "status": "excluido",
+   "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "Teve uma reação alérgica após comer? Saiba reconhecer os sinais de perigo",
+   "fonte": "Belém.com.br",
+   "url": "https://belem.com.br/noticia/21304/alergia-alimentar-reconhecer-sinais-anafilaxia"
+  },
+  {
+   "status": "excluido",
+   "motivo": "veículo estrangeiro",
+   "titulo": "Há pessoas que ficam com urticária quando apanham frio na pele",
+   "fonte": "SAPO",
+   "url": "https://foreveryoung.sapo.pt/ha-pessoas-que-ficam-com-urticaria-quando-apanham-frio-na-pele/"
+  },
   {
    "status": "excluido",
    "motivo": "veículo estrangeiro",
@@ -172,13 +193,6 @@
   },
   {
    "status": "excluido",
-   "motivo": "veículo estrangeiro",
-   "titulo": "O frio intenso pode causar acronecrose das extremidades e choque anafilático em pessoas com doenças autoimunes.",
-   "fonte": "Vietnam.vn",
-   "url": "https://www.vietnam.vn/pt/ret-dam-co-the-khien-nguoi-mac-benh-tu-mien-hoai-tu-dau-chi-soc-phan-ve"
-  },
-  {
-   "status": "excluido",
    "motivo": "domínio fora da lista de mídia brasileira",
    "titulo": "Ceia de Natal: como evitar reações alérgicas a alimentos e riscos de contaminação cruzada",
    "fonte": "Belém.com.br",
@@ -197,20 +211,6 @@
    "titulo": "Anafilaxia na infância: saiba quais sinais exigem atenção",
    "fonte": "Jornal O Sul",
    "url": "https://www.osul.com.br/anafilaxia-na-infancia-saiba-quais-sinais-exigem-atencao/"
-  },
-  {
-   "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Ceia de Natal: até colher compartilhada pode provocar reação alérgica, confira",
-   "fonte": "O Liberal",
-   "url": "https://www.oliberal.com/para/ceia-de-natal-ate-colher-compartilhada-pode-provocar-reacao-alergica-confira-1.1206590"
-  },
-  {
-   "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Após gastar R$ 100 mil em plásticas, sósia brasileira de Mariah Carey sofre reação alérgica durante cirurgia",
-   "fonte": "Jornal Correio",
-   "url": "https://www.correio24horas.com.br/em-alta/apos-gastar-r-100-mil-em-plasticas-sosia-brasileira-de-mariah-carey-sofre-reacao-alergica-durante-cirurgia-1226"
   },
   {
    "status": "excluido",
@@ -284,10 +284,10 @@
   },
   {
    "status": "excluido",
-   "motivo": "publicação fora da janela de 7 dias",
-   "titulo": "Alergia alimentar pode causar reações graves e exige cuidados",
-   "fonte": "G1",
-   "url": "https://g1.globo.com/pe/pernambuco/bom-dia-pe/video/alergia-alimentar-pode-causar-reacoes-graves-e-exige-cuidados-15332028.ghtml"
+   "motivo": "veículo estrangeiro",
+   "titulo": "Santiago Quirce pede tratamentos mais eficientes para a asma grave e a rinossinusite",
+   "fonte": "Demócrata",
+   "url": "https://www.democrata.es/pt/saude/santiago-quirce-pede-tratamentos-mais-eficientes-para-a-asma-grave-e-a-rinossinusite/"
   }
  ]
 }
