@@ -1,78 +1,65 @@
-import fs from 'node:fs';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+import {onRequest} from '../functions/_middleware.js';
 
-const runtime=fs.readFileSync('lgpd-runtime.js','utf8');
-const pagina=fs.readFileSync('index.html','utf8');
-const privacidade=fs.readFileSync('privacidade.html','utf8');
-const worker=fs.readFileSync('sw.js','utf8');
-
-// O Hub pode funcionar sem tela de login; nesse modo não deve restar um bloqueio de autenticação.
-// Mantemos os testes da rotina de login quando disponível, para evitar regressões de privacidade.
-const loginNaInterface = pagina.includes('id="btnEntrarHub"');
-if (loginNaInterface) {
-  assert(pagina.includes('id="btnRecuperarSenha"'));
-  assert(pagina.includes('id="btnReenviarConfirmacao"'));
-  assert(pagina.includes('id="btnCadastroAntigo"'));
-  assert(pagina.includes('id="formRedefinirSenha"'));
-} else {
-  assert(!pagina.includes('id="loginSenha"'));
-  assert(!pagina.includes('id="authScreen"'));
-  assert(pagina.includes('id="page-dashboard"'));
+const read=p=>fs.readFileSync(p,'utf8');
+const login=read('acesso.html'), home=read('index.html'), worker=read('sw.js');
+for(const field of ['login','signup','recover','reset','verify','profile','address','resend'])assert(login.includes('id="'+field+'"'));
+for(const script of ['acesso.js','sessao-hub.js','sw.js','lgpd-runtime.js'])new vm.Script(read(script));
+assert(home.includes('sessao-hub.js')&&home.includes('html:not(.hub-auth-ok)'));
+assert(!home.includes('Acesso livre, sem login'));
+assert(!worker.includes("'index.html'")&&!worker.includes("'./'"));
+assert(!worker.includes('cache.put') && worker.includes('caches.delete'));
+assert(read('privacidade.html').includes('body{font-size:12.5px'));
+assert(!read('acesso.js').includes('localStorage'));
+assert(!read('acesso.js').includes('sessionStorage'));
+const site='https://hub.example';
+const valid='__Host-hub_acesso=simulado';
+let complete=false;
+globalThis.fetch=async (url,{headers,body})=>{
+ if(url.endsWith('/user'))return headers.Authorization==='Bearer simulado'
+  ?Response.json({id:'exemplo',email:'teste@example.invalid',email_confirmed_at:'2026-12-01'})
+  :Response.json({},{status:401});
+ if(url.includes('grant_type=refresh_token'))return Response.json({access_token:'simulado',refresh_token:'rotativo'});
+ if(url.includes('/hub_perfis')){
+  if(body){
+   assert.equal(JSON.parse(body).usuario,'exemplo');
+   complete=true;return new Response(null,{status:204});
+  }
+  return Response.json(complete?[{usuario:'exemplo'}]:[]);
+ }
+ if(url.includes('logout'))return new Response(null,{status:204});
+ throw Error('Requisição inesperada');
+};
+function request(path,cookie='',data,origin=site){
+ return onRequest({
+  request:new Request(site+path,{method:data?'POST':'GET',headers:{Cookie:cookie,Origin:origin,'Content-Type':'application/json'},body:JSON.stringify(data)}),
+  next:async()=>new Response('painel',{headers:{'Content-Type':'text/html'}}),waitUntil:()=>{}
+ });
 }
-assert(runtime.includes("window.redefinirSenhaHub"));
-assert(runtime.includes("window.reenviarConfirmacaoHub"));
-assert(runtime.includes("font-size:11.5px;line-height:1.4"));
-assert(privacidade.includes('body{font-size:12.5px'));
-const versaoRuntime = pagina.match(/lgpd-runtime[.]js[?]v=([0-9-]+)/)?.[1];
-assert(versaoRuntime, 'Versão do runtime LGPD ausente no HTML');
-assert(worker.includes('lgpd-runtime.js?v='+versaoRuntime), 'Versão do runtime LGPD diferente entre HTML e service worker');
-new Function(runtime);
-
-function armazenamento(){
-  const dados=new Map();
-  return {getItem:key=>dados.get(key)||null,setItem:(key,value)=>dados.set(key,String(value)),
-    removeItem:key=>dados.delete(key),key:index=>[...dados.keys()][index],
-    get length(){return dados.size;}};
+for(const path of ['/','/index','/index.html','/scores','/crm']){
+ const r=await request(path);
+ assert.equal(r.status,302);assert.equal(r.headers.get('Location'),'/acesso');
+ assert.equal(await r.text(),'');
 }
-function cenario(correto){
-  const sessionStorage=armazenamento(),localStorage=armazenamento();
-  const campos={
-    loginEmail:{value:'usuario@example.com'},loginSenha:{value:'senha-simulada'},
-    loginErr:{textContent:''},btnEntrarHub:{textContent:'Entrar',disabled:false},
-    btnCadastroAntigo:{hidden:true},btnReenviarConfirmacao:{hidden:true},
-    authScreen:{style:{display:'flex'}}
-  };
-  const document={readyState:'loading',getElementById:id=>campos[id]||null,
-    addEventListener:()=>{},querySelector:()=>null};
-  const window={_salvarLocal:()=>{},_mostrarApp:()=>{},_atualizarInfoUsuario:()=>{},toast:()=>{}};
-  const fetch=async url=>{
-    if(url.includes('grant_type=password')){
-      return correto ? {ok:true,status:200,json:async()=>({
-        access_token:'cabecalho.payload.assinatura',refresh_token:'token-de-teste',
-        user:{user_metadata:{nome:'Pessoa de Teste'}}
-      })}:{ok:false,status:400,json:async()=>({error_code:'invalid_credentials'})};
-    }
-    return {ok:true,status:200,json:async()=>({})};
-  };
-  const executar=new Function('window','document','sessionStorage','localStorage','fetch',
-    'atob','alert','confirm','URLSearchParams','location','history',runtime);
-  executar(window,document,sessionStorage,localStorage,fetch,()=>JSON.stringify({exp:4102444800}),
-    ()=>{},()=>true,URLSearchParams,
-    {origin:'https://hubdoalergista.pages.dev',hash:'',search:'',pathname:'/'},
-    {replaceState:()=>{}});
-  return {window,campos,sessionStorage,localStorage};
-}
-
-const valido=cenario(true);
-await valido.window.fazerLogin();
-assert(valido.sessionStorage.getItem('hub_secure_auth'));
-assert(!valido.localStorage.getItem('hub_session').includes('token-de-teste'));
-assert.equal(valido.campos.loginSenha.value,'');
-assert.equal(valido.campos.authScreen.style.display,'none');
-
-const invalido=cenario(false);
-await invalido.window.fazerLogin();
-assert(invalido.campos.loginErr.textContent.includes('E-mail ou senha incorretos'));
-assert(!invalido.sessionStorage.getItem('hub_secure_auth'));
-
-console.log('Testes de login e privacidade concluídos com sucesso (simulação local).');
+for(const path of ['/acesso','/privacidade','/termos','/score-paciente.html','/uas7-paciente'])assert.equal((await request(path)).status,200);
+assert.equal((await request('/hub-conta','',{action:'estado'})).status,401);
+assert.equal((await request('/medicamentos-catalogo.js')).status,401);
+assert.equal((await request('/hub-conta',valid,{action:'estado'},'https://externo.example')).status,403);
+assert.equal((await request('/hub-conta','',{action:'entrar',access_token:'invalido',refresh_token:'x'})).status,401);
+const session=await request('/hub-conta','',{action:'entrar',access_token:'simulado',refresh_token:'r'});
+assert.equal(session.status,200);assert.equal((await session.json()).completo,false);
+for(const c of session.headers.getSetCookie())assert.match(c,/HttpOnly; Secure; SameSite=Lax/);
+assert.equal((await request('/',valid)).status,302);
+assert.equal((await request('/hub-conta',valid,{action:'salvar',uid:'outro'})).status,401);
+assert.equal((await request('/hub-conta',valid,{action:'salvar',uid:'exemplo',perfil:{usuario:'outro'}})).status,200);
+const authorized=await request('/',valid);
+assert.equal(await authorized.text(),'painel');
+assert.match(authorized.headers.get('Cache-Control'),/no-store/);
+const renewed=await request('/','__Host-hub_renovacao=teste');
+assert.equal(renewed.status,200);assert.equal(renewed.headers.getSetCookie().length,3);
+const logout=await request('/hub-conta',valid,{action:'sair'});
+assert.equal(logout.headers.getSetCookie().length,3);
+for(const c of logout.headers.getSetCookie())assert.match(c,/Max-Age=0/);
+console.log('Acesso, perfil, isolamento, renovação, saída e exceções de QR verificados.');
