@@ -7,6 +7,10 @@ const KEY='sb_publishable_CzAI8BUm2Po7CfobLlxv8A_NtuTil8j';
 const AUTH='hub_secure_auth';
 let refreshPending=null;
 let recuperacaoPendente=null;
+async function sincronizar(access){
+  const r=await fetch('/hub-session',{method:'POST',headers:{Authorization:'Bearer '+access},cache:'no-store'});
+  if(r.status!==204)throw Error('Não foi possível validar a sessão no servidor.');
+}
 function lerAuth(){try{return JSON.parse(sessionStorage.getItem(AUTH)||'{}');}catch(_){return {};}}
 function erro(msg){throw new Error(msg);}
 function limparCredenciais(){
@@ -40,6 +44,7 @@ async function token(){
     }).then(async r=>{const d=await r.json();if(!r.ok||!d.access_token||!d.refresh_token)erro('Sessão expirada. Faça login novamente.');
       const perfil=JSON.parse(localStorage.getItem('hub_session')||'{}');
       armazenarAuth(perfil.email,perfil.nome,d.access_token,d.refresh_token);
+      await sincronizar(d.access_token);
       return d.access_token;
     }).catch(e=>{limparCredenciais();throw e;}).finally(()=>{refreshPending=null;});
   }
@@ -301,7 +306,9 @@ window.fazerCadastro=async function(){
   }
 };
 
-window.fazerLogout=function(){
+window.fazerLogout=async function(){
+  window._bloquearApp();
+  await fetch('/hub-session',{method:'DELETE',keepalive:true}).catch(()=>{});
   const a=lerAuth();
   if(a.access)fetch(SB+'/auth/v1/logout',{keepalive:true,method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+a.access}}).catch(()=>{});
   limparCredenciais();
@@ -526,7 +533,26 @@ function instalarConta(){
     el('loginErr').textContent='Se a conta for nova, abra a mensagem de confirmação no seu e-mail. Confira também o spam.';
     el('btnReenviarConfirmacao').hidden=false;
   };
-  window._mostrarApp=()=>{
+  let timer;
+  window._mostrarApp=async ()=>{
+    const access=lerAuth().access;
+    if(!access)return;
+    if(document.documentElement.hasAttribute('data-login')){
+      try{
+        await sincronizar(access);
+        if(lerAuth().access!==access)return;
+        if(location.pathname==='/'||location.pathname==='/index.html')location.reload();
+        else location.replace('/');
+      }catch{
+        limparCredenciais();
+        el('loginErr').textContent='Não foi possível iniciar a sessão. Tente novamente.';
+      }
+      return;
+    }
+    try{await sincronizar(access)}catch{limparCredenciais();el('loginErr').textContent='Falha ao confirmar o acesso. Entre novamente.';return}
+    if(lerAuth().access!==access)return;
+    clearInterval(timer);
+    timer=setInterval(()=>token().catch(()=>window._bloquearApp()),30000);
     document.documentElement.classList.add('hub-auth-ok');
     sessionStorage.removeItem('hubVisitante');
     modal.close();
@@ -536,6 +562,7 @@ function instalarConta(){
     perfil.onclick=window.fazerLogout;
   };
   window._bloquearApp=()=>{
+    clearInterval(timer);
     perfil.textContent='Entrar ou criar conta';
     perfil.onclick=()=>exibir('formLogin');
     document.documentElement.classList.remove('hub-auth-ok');
