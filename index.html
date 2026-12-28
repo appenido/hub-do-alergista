@@ -1385,7 +1385,7 @@ _marcarGuiasPagas();
 </script>
 <script>
 (function(){
-  // Acesso livre: a sessão serve só para personalizar o app, nunca para bloquear.
+  // A sessão é validada pelo módulo de autenticação.
   var SESS_VER = 2;
   try{
     var s = JSON.parse(localStorage.getItem('hub_session')||'null');
@@ -1395,7 +1395,10 @@ _marcarGuiasPagas();
   }catch(e){}
 })();
 </script>
-<style id="hubPublicModeCSS">
+<style id="hubAccountCSS">
+html:not(.hub-auth-ok) body > :not(#contaHub){display:none!important}
+html:not(.hub-auth-ok) body{background:#eff5fa!important}
+
 #authScreen,[data-conta-btn]{display:none!important;}
 </style>
 <style id="uptodate-panel-styles">
@@ -1748,7 +1751,7 @@ _marcarGuiasPagas();
 
 <!-- ══ TELA DE LOGIN / CADASTRO ══ -->
 <script>
-window._mostrarApp=function(){document.documentElement.classList.add('hub-auth-ok');};
+window._mostrarApp=function(){};
 window._bloquearApp=function(){};
 </script>
 <!-- TOPBAR -->
@@ -4917,7 +4920,7 @@ window._bloquearApp=function(){};
       <div class="guide-card" data-nav="favoritos" style="cursor:pointer"><div style="display:flex;align-items:center;gap:12px"><span style="font-size:22px">🔖</span><div><div style="font-size:13.5px;font-weight:700;color:var(--navy)">Favoritos</div><div style="font-size:11.5px;color:var(--gray-500)">Artigos, scores e outros conteúdos salvos</div></div></div></div>
     </div>
     <div style="margin:16px 16px 0;background:#f8fafc;border:1px solid var(--gray-100);border-radius:13px;padding:14px 16px">
-      <div style="font-size:12px;color:var(--gray-500);line-height:1.5">Acesso livre, sem login. Preferências salvas neste dispositivo.</div>
+      <div id="hubContaSlot"></div>
     </div>
     <div style="height:80px"></div>
   </div>
@@ -11427,7 +11430,7 @@ function chatToggle(){
 })();
 </script>
 <script src="/artigos-premium.js?v=20261118-titulos-originais"></script>
-<script src="lgpd-runtime.js?v=20261104-8"></script>
+<script src="lgpd-runtime.js?v=20261225-login-required"></script>
 <script src="calendarios-imunizacoes.js?v=20261124-imunizacoes-premium1"></script>
 <script src="uptodate-ui.js?v=20261114-conferencia-6"></script>
 <script src="imunoglobulinas-calculadora.js?v=20261119-paginas1"></script>
