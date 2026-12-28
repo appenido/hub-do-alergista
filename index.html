@@ -14,7 +14,7 @@
 <link rel="icon" type="image/webp" sizes="512x512" href="logo-premium-512.webp?v=20261112-premium-1">
 <title>Hub do Alergista</title>
 <meta name="description" content="Hub do Alergista: protocolos clínicos, medicamentos, imunobiológicos, imunizações, escores, guidelines e ferramentas para Alergia e Imunologia.">
-<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://hubdoalergista.pages.dev/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
@@ -701,34 +701,6 @@ _marcarGuiasPagas();
 .res-desc{font-size:12px;color:rgba(255,255,255,.65);margin-top:9px;line-height:1.65;}
 .modal-disc{font-size:10.5px;color:var(--gray-300);font-style:italic;line-height:1.6;}
 
-/* ── TELA DE AUTH ── */
-#authScreen{
-  position:fixed;inset:0;z-index:9999;
-  background:linear-gradient(160deg,var(--navy) 0%,var(--teal) 100%);
-  display:none;
-  flex-direction:column;align-items:center;justify-content:flex-start;
-  padding:24px 20px;
-  overflow-y:auto;-webkit-overflow-scrolling:touch;
-}
-#authScreen .auth-logo{margin-top:auto;}
-#authScreen .auth-card{margin-bottom:auto;flex-shrink:0;}
-#authScreen.show{display:flex;}
-.auth-logo{display:flex;flex-direction:column;align-items:center;gap:10px;margin-bottom:32px;}
-.auth-logo-icon{width:58px;height:58px;background:rgba(255,255,255,.12);border-radius:16px;display:flex;align-items:center;justify-content:center;}
-.auth-logo-name{font-family:'DM Serif Display',serif;font-size:22px;color:#fff;letter-spacing:-.3px;}
-.auth-logo-sub{font-size:11px;color:rgba(255,255,255,.5);margin-top:-6px;letter-spacing:.05em}
-.auth-card{background:#fff;border-radius:20px;padding:24px 22px;width:100%;max-width:380px;box-shadow:0 24px 60px rgba(13,31,45,.35);}
-.auth-tabs{display:flex;gap:0;margin-bottom:20px;border:1px solid var(--gray-100);border-radius:10px;overflow:hidden;}
-.auth-tab{flex:1;padding:9px;font-family:'Manrope',sans-serif;font-size:12.5px;font-weight:700;border:none;background:transparent;cursor:pointer;color:var(--gray-300);transition:all .18s;}
-.auth-tab.active{background:var(--teal-mid);color:#fff;}
-.auth-field{margin-bottom:14px;}
-.auth-field label{display:block;font-size:11px;font-weight:700;color:var(--gray-500);margin-bottom:5px;}
-.auth-field input{width:100%;box-sizing:border-box;border:1.5px solid var(--gray-100);border-radius:10px;padding:11px 13px;font-family:'Manrope',sans-serif;font-size:14px;color:var(--navy);outline:none;transition:border-color .18s;}
-.auth-field input:focus{border-color:var(--teal-mid);}
-.auth-btn{width:100%;padding:13px;background:linear-gradient(135deg,var(--teal-mid),var(--teal));color:#fff;border:none;border-radius:11px;font-family:'Manrope',sans-serif;font-size:14px;font-weight:800;cursor:pointer;margin-top:4px;}
-.auth-err{font-size:12px;color:#c0392b;text-align:center;min-height:18px;margin-top:8px;}
-.auth-footer{font-size:10px;color:rgba(255,255,255,.35);text-align:center;margin-top:18px;line-height:1.6;}
-
 /* ── AI TABS ── */
 .ai-tab{
   display:flex;flex-direction:column;align-items:center;gap:3px;
@@ -1383,21 +1355,8 @@ _marcarGuiasPagas();
   location.replace('https://' + CANONICO + location.pathname + location.search + location.hash);
 })();
 </script>
-<script>
-(function(){
-  // Acesso livre: a sessão serve só para personalizar o app, nunca para bloquear.
-  var SESS_VER = 2;
-  try{
-    var s = JSON.parse(localStorage.getItem('hub_session')||'null');
-    if(!(s && s.exp && Date.now() < s.exp && s.v && s.v >= SESS_VER)){
-      localStorage.removeItem('hub_session');
-    }
-  }catch(e){}
-})();
-</script>
-<style id="hubPublicModeCSS">
-#authScreen,[data-conta-btn]{display:none!important;}
-</style>
+<style>html:not(.hub-auth-ok) body{visibility:hidden!important}</style>
+<script src="/sessao-hub.js?v=1"></script>
 <style id="uptodate-panel-styles">
 /* Radar editorial propositalmente compacto; artigos abaixo mantêm seu layout original. */
 .utd-panel{margin:4px 16px 12px;padding:11px 13px;border:1px solid #dce9ed;border-radius:12px;background:#fff;box-shadow:none}
@@ -1746,11 +1705,6 @@ _marcarGuiasPagas();
 </head>
 <body>
 
-<!-- ══ TELA DE LOGIN / CADASTRO ══ -->
-<script>
-window._mostrarApp=function(){document.documentElement.classList.add('hub-auth-ok');};
-window._bloquearApp=function(){};
-</script>
 <!-- TOPBAR -->
 <header class="topbar">
   <button class="tb-back" id="tbBack">‹</button>
@@ -4917,7 +4871,7 @@ window._bloquearApp=function(){};
       <div class="guide-card" data-nav="favoritos" style="cursor:pointer"><div style="display:flex;align-items:center;gap:12px"><span style="font-size:22px">🔖</span><div><div style="font-size:13.5px;font-weight:700;color:var(--navy)">Favoritos</div><div style="font-size:11.5px;color:var(--gray-500)">Artigos, scores e outros conteúdos salvos</div></div></div></div>
     </div>
     <div style="margin:16px 16px 0;background:#f8fafc;border:1px solid var(--gray-100);border-radius:13px;padding:14px 16px">
-      <div style="font-size:12px;color:var(--gray-500);line-height:1.5">Acesso livre, sem login. Preferências salvas neste dispositivo.</div>
+      <div style="font-size:12px;color:var(--gray-500);line-height:1.5"><button type="button" onclick="fazerLogout()" style="cursor:pointer;font:inherit;color:#115568;border:0;background:none">Sair da conta</button></div>
     </div>
     <div style="height:80px"></div>
   </div>
@@ -4943,7 +4897,7 @@ window._bloquearApp=function(){};
       </div>
     </div>
     <div style="margin:8px 16px 0;background:#fff;border:1px solid var(--gray-100);border-radius:13px;padding:16px">
-      <p style="font-size:12px;color:var(--gray-500);line-height:1.55;margin:0 0 12px">Escolha até 10 áreas de interesse para personalizar os artigos recentes. Não é necessário criar uma conta.</p>
+      <p style="font-size:12px;color:var(--gray-500);line-height:1.55;margin:0 0 12px">Escolha até 10 áreas de interesse para personalizar os artigos recentes.</p>
       <div id="perfInteresses" style="display:flex;flex-wrap:wrap;gap:6px"></div>
       <div id="perfMsg" role="status" aria-live="polite" style="font-size:11.5px;color:var(--teal-mid);margin:10px 0;min-height:14px"></div>
       <button type="button" onclick="salvarPerfil()" style="width:100%;background:var(--navy);border:none;color:#fff;border-radius:10px;padding:12px;font-family:'Manrope',sans-serif;font-size:13px;font-weight:700;cursor:pointer">Salvar preferências neste dispositivo</button>
@@ -5027,279 +4981,6 @@ function abrirLink(url){
   setTimeout(function(){ if(a.parentNode) a.parentNode.removeChild(a); }, 100);
 }
 
-/* ══════════════════════════════════════
-   AUTH — login / cadastro (localStorage)
-══════════════════════════════════════ */
-
-function authModo(modo){
-  var isLogin = (modo==='login');
-  document.getElementById('tabLogin').classList.toggle('active', isLogin);
-  document.getElementById('tabCad').classList.toggle('active', !isLogin);
-  var tabs = document.querySelector('.auth-tabs');
-  if(tabs) tabs.style.display = '';
-  var fc = document.getElementById('formCodigo');
-  if(fc) fc.style.display = 'none';
-  document.getElementById('formLogin').style.display = isLogin ? '' : 'none';
-  document.getElementById('formCad').style.display  = isLogin ? 'none' : '';
-}
-
-/* ── Confirmação de e-mail por código de 6 dígitos ── */
-var _cadPendente = null;   // {email, senha, nome, meta}
-
-function _mostrarCodigo(email){
-  var tabs = document.querySelector('.auth-tabs');
-  if(tabs) tabs.style.display = 'none';
-  document.getElementById('formLogin').style.display = 'none';
-  document.getElementById('formCad').style.display   = 'none';
-  document.getElementById('formCodigo').style.display = '';
-  var alvo = document.getElementById('codEmailAlvo');
-  if(alvo) alvo.textContent = 'o endereço informado no cadastro';
-  var inp = document.getElementById('codInput');
-  if(inp){ inp.value=''; inp.focus(); }
-}
-
-function confirmarCodigo(){
-  var err = document.getElementById('codErr');
-  var inp = document.getElementById('codInput');
-  var codigo = inp ? (inp.value||'').replace(/\D/g,'') : '';
-  err.style.color=''; err.textContent='';
-  if(!_cadPendente){ err.textContent='Sessão expirada. Refaça o cadastro.'; return; }
-  if(codigo.length !== 6){ err.textContent='Digite os 6 dígitos do código.'; return; }
-  err.textContent = 'Confirmando...';
-
-  fetch(SB_URL + '/auth/v1/verify', {
-    method:'POST', headers:_sbHeaders(),
-    body: JSON.stringify({type:'signup', email:_cadPendente.email, token:codigo})
-  }).then(function(r){ return r.json().then(function(j){ return {ok:r.ok, j:j}; }); })
-  .then(function(res){
-    if(!res.ok || !res.j.access_token){
-      var m = (res.j && (res.j.msg || res.j.error_description || res.j.message)) || 'Código inválido.';
-      if(/expired/i.test(m))  m = 'Código expirado. Toque em "Reenviar código".';
-      if(/invalid/i.test(m))  m = 'Código incorreto. Confira o e-mail e tente de novo.';
-      err.textContent = m; return;
-    }
-    _salvarLocal(_cadPendente.email, _cadPendente.meta);
-    _iniciarSessao(_cadPendente.email, _cadPendente.nome, res.j.access_token, res.j.refresh_token);
-    _cadPendente = null;
-  }).catch(function(){
-    err.textContent = 'Sem conexão para confirmar o código. Tente novamente.';
-  });
-}
-
-function voltarLoginCadastro(){
-  var pendente = _cadPendente;
-  authModo('login');
-  var email = document.getElementById('loginEmail');
-  if(email && pendente && pendente.email) email.value = pendente.email;
-  var senha = document.getElementById('loginSenha');
-  if(senha) senha.focus();
-  _cadPendente = null;
-}
-async function reenviarCodigo(){
-  var err = document.getElementById('codErr');
-  var btn = document.getElementById('btnReenviarCodigo');
-  if(!_cadPendente){ err.textContent='Volte ao cadastro ou entre com sua conta existente.'; return; }
-  err.style.color=''; err.textContent='Solicitando novo envio...';
-  if(btn) btn.disabled = true;
-  try{
-    var r = await fetch(SB_URL + '/auth/v1/resend?redirect_to=' + encodeURIComponent('https://hubdoalergista.pages.dev/'), {
-      method:'POST', headers:_sbHeaders(),
-      body: JSON.stringify({type:'signup', email:_cadPendente.email})
-    });
-    var dados = await r.json().catch(function(){ return {}; });
-    var code = String(dados.error_code || dados.error || '').toLowerCase();
-    if(r.status===429 || code.indexOf('rate_limit')>=0){
-      err.textContent='Limite de envios atingido. Aguarde antes de solicitar outra mensagem.';
-    }else if(code.indexOf('email_address_not_authorized')>=0){
-      err.textContent='O serviço de envio não está habilitado para este e-mail. O administrador precisa configurar SMTP próprio.';
-    }else if(!r.ok){
-      err.textContent='Não foi possível reenviar a confirmação ('+r.status+'). Contate o administrador se persistir.';
-    }else{
-      err.style.color='var(--teal-mid)';
-      err.textContent='Solicitação recebida. Se existir um cadastro pendente para este e-mail, confira entrada e spam. Contas já confirmadas não recebem novo código.';
-    }
-  }catch(e){
-    err.textContent='Não foi possível conectar ao servidor. Verifique a conexão e tente novamente.';
-  }finally{
-    if(btn) btn.disabled = false;
-  }
-}
-
-/* Autenticação por hash local removida (insegura). */
-
-var SB_URL = 'https://jpdtqtenlivxgjkyizcg.supabase.co';
-var SB_KEY = 'sb_publishable_CzAI8BUm2Po7CfobLlxv8A_NtuTil8j';
-
-function _sbHeaders(token){
-  var h = {'apikey': SB_KEY, 'Content-Type':'application/json'};
-  if(token) h['Authorization'] = 'Bearer ' + token;
-  return h;
-}
-function _sbToken(){
-  try{ return (JSON.parse(localStorage.getItem('hub_session')||'{}')).token || ''; }catch(e){ return ''; }
-}
-function _salvarLocal(email, dados){
-  try{
-    var users = JSON.parse(sessionStorage.getItem('hub_users')||'{}');
-    users[email] = Object.assign(users[email]||{}, dados);
-    sessionStorage.setItem('hub_users', JSON.stringify(users));
-  }catch(e){}
-}
-function _metaDoUsuario(user){
-  var m = (user && (user.user_metadata||user.raw_user_meta_data)) || {};
-  return {
-    nome: m.nome||'', categoria: m.categoria||'', especialidade: m.especialidade||'',
-    endereco: m.endereco||'', end: m.end||null, crm: m.crm||'', uf: m.uf||'', rqe: m.rqe||null,
-    interesses: m.interesses||[]
-  };
-}
-
-var CATEGORIA_LABEL = {
-  academico:   'Acadêmico(a) de Medicina',
-  generalista: 'Médico(a) generalista',
-  residente:   'Médico(a) residente',
-  especialista:'Médico(a) especialista',
-  alergista:   'Médico(a) alergista e imunologista'
-};
-
-function _cadCatMudou(){
-  var v = document.getElementById('cadCategoria').value;
-  var box = document.getElementById('cadEspBox');
-  if(box) box.style.display = (v==='especialista') ? '' : 'none';
-}
-function _rqeObrigatorio(cat){
-  return ['especialista','alergista'].indexOf(cat) !== -1;
-}
-
-function _crmObrigatorio(cat){
-  return ['residente','especialista','alergista'].indexOf(cat) !== -1;
-}
-
-function _perfCatMudou(){
-  var el = document.getElementById('perfCategoria');
-  var box = document.getElementById('perfEspBox');
-  if(el && box) box.style.display = (el.value==='especialista') ? '' : 'none';
-  var cat = el ? el.value : '';
-  var lab = document.getElementById('perfCrmLabel');
-  if(lab) lab.textContent = _crmObrigatorio(cat) ? 'CRM *' : 'CRM (opcional)';
-  var labUf = document.getElementById('perfUfLabel');
-  if(labUf) labUf.textContent = _crmObrigatorio(cat) ? 'Estado do CRM *' : 'Estado do CRM (opcional)';
-  var labRqe = document.getElementById('perfRqeLabel');
-  if(labRqe) labRqe.textContent = _rqeObrigatorio(cat) ? 'Número do RQE *' : 'Número do RQE (opcional)';
-}
-
-function fazerCadastro(){
-  var nome      = (document.getElementById('cadNome').value||'').trim();
-  var categoria = document.getElementById('cadCategoria').value||'';
-  var espEl     = document.getElementById('cadEspecialidade');
-  var especialidade = espEl ? (espEl.value||'').trim() : '';
-  var email     = (document.getElementById('cadEmail').value||'').trim().toLowerCase();
-  var senha     = document.getElementById('cadSenha').value||'';
-  var senha2    = document.getElementById('cadSenha2').value||'';
-  var err       = document.getElementById('cadErr');
-  err.style.color=''; err.textContent = '';
-  if(!nome)      { err.textContent='Informe seu nome completo.'; return; }
-  if(!categoria) { err.textContent='Selecione sua categoria profissional.'; return; }
-  if(categoria==='especialista' && !especialidade){ err.textContent='Informe sua especialidade.'; return; }
-  if(!email||!email.includes('@')) { err.textContent='E-mail inválido.'; return; }
-  if(senha.length<12) { err.textContent='Senha deve ter mínimo 12 caracteres.'; return; }
-  if(senha!==senha2) { err.textContent='As senhas não coincidem.'; return; }
-
-  var meta = {
-    app: 'hub',
-    nome: nome, categoria: categoria,
-    especialidade: (categoria==='especialista') ? especialidade : CATEGORIA_LABEL[categoria],
-    endereco:'', crm:'', rqe:null, interesses: _interessesSelecionados()
-  };
-  err.textContent = 'Criando conta...';
-
-  fetch(SB_URL + '/auth/v1/signup', {
-    method:'POST', headers:_sbHeaders(),
-    body: JSON.stringify({email:email, password:senha, data: meta})
-  }).then(function(r){ return r.json().then(function(j){ return {ok:r.ok, j:j}; }); })
-  .then(function(res){
-    if(!res.ok){
-      var m = (res.j && (res.j.msg || res.j.error_description || res.j.message)) || 'Erro ao criar conta.';
-      if(/already registered|already been registered/i.test(m)) m = 'E-mail já cadastrado. Faça login.';
-      err.textContent = m; return;
-    }
-    if(res.j.access_token){
-      _salvarLocal(email, meta);
-      _iniciarSessao(email, nome, res.j.access_token, res.j.refresh_token);
-    }else{
-      // Conta criada: falta confirmar com o código enviado por e-mail
-      _cadPendente = {email:email, senha:senha, nome:nome, meta:meta};
-      err.textContent = '';
-      _mostrarCodigo(email);
-    }
-  }).catch(function(){
-    err.textContent = 'Sem conexão. O cadastro requer autenticação segura.';
-  });
-}
-
-function fazerLogin(){
-  var email = (document.getElementById('loginEmail').value||'').trim().toLowerCase();
-  var senha = document.getElementById('loginSenha').value||'';
-  var err   = document.getElementById('loginErr');
-  err.style.color=''; err.textContent = '';
-  if(!email) { err.textContent='Informe o e-mail.'; return; }
-  if(!senha) { err.textContent='Informe a senha.'; return; }
-  err.textContent = 'Entrando...';
-
-  fetch(SB_URL + '/auth/v1/token?grant_type=password', {
-    method:'POST', headers:_sbHeaders(),
-    body: JSON.stringify({email:email, password:senha})
-  }).then(function(r){ return r.json().then(function(j){ return {ok:r.ok, j:j}; }); })
-  .then(function(res){
-    if(!res.ok || !res.j.access_token){
-      var m = (res.j && (res.j.msg || res.j.error_description || res.j.message)) || 'Erro ao entrar.';
-      if(/invalid login/i.test(m)) m = 'E-mail ou senha incorretos.';
-      if(/not confirmed/i.test(m)) m = 'Confirme seu e-mail pelo link que enviamos antes de entrar.';
-      err.textContent = m; return;
-    }
-    var meta = _metaDoUsuario(res.j.user);
-    _salvarLocal(email, meta);
-    _iniciarSessao(email, meta.nome || email, res.j.access_token, res.j.refresh_token);
-  }).catch(function(){err.textContent='Sem conexão. Tente novamente.';});
-}
-
-function _iniciarSessao(){ throw new Error('Módulo de autenticação seguro indisponível.'); }
-
-function fazerLogout(){
-  try{ localStorage.removeItem('hub_session'); }catch(e){}
-  if(typeof window._bloquearApp==='function') window._bloquearApp();
-  ['loginEmail','loginSenha'].forEach(function(id){var el=document.getElementById(id);if(el)el.value='';});
-  ['cadNome','cadEspecialidade','cadEmail','cadSenha','cadSenha2'].forEach(function(id){var el=document.getElementById(id);if(el)el.value='';});
-  var cadCat=document.getElementById('cadCategoria');if(cadCat)cadCat.value='';
-  var cadEspBox=document.getElementById('cadEspBox');if(cadEspBox)cadEspBox.style.display='none';
-  ['loginErr','cadErr'].forEach(function(id){var el=document.getElementById(id);if(el)el.textContent='';});
-  authModo('login');
-  _atualizarInfoUsuario();
-  if(typeof toast==='function') toast('👋','Você saiu da conta.');
-}
-
-function _iniciais(nome){
-  var p=(nome||'').trim().split(/\s+/).filter(Boolean);
-  if(!p.length) return '--';
-  return (p[0][0]+(p.length>1?p[p.length-1][0]:'')).toUpperCase();
-}
-
-/* A autenticação é obrigatória para acessar as áreas internas. */
-function abrirAuth(modo){
-  var a = document.getElementById('authScreen');
-  if(!a) return;
-  a.style.display = 'flex';
-  try{ authModo(modo || 'login'); }catch(e){}
-  window.scrollTo(0,0);
-}
-
-function fecharAuth(){
-  if(!document.documentElement.classList.contains('hub-auth-ok')) return;
-  var a = document.getElementById('authScreen');
-  if(a) a.style.display = 'none';
-}
-
-function _atualizarBotoesConta(){}
 function _atualizarInfoUsuario(){
   var av=document.getElementById('btnPerfil');if(av)av.textContent='⚙';
   try{filtrarHomeArtigos();}catch(e){}
@@ -6795,7 +6476,7 @@ document.addEventListener('DOMContentLoaded', atualizarHero);
 
 /* ── FOTO DO PERFIL / MENU ──────────────────── */
 function _fotoKey(){
-  try{ return 'hub_foto_' + (JSON.parse(localStorage.getItem('hub_session')||'{}').email||''); }catch(e){ return 'hub_foto_'; }
+  try{ return 'hub_foto_' + (window.hubContaId||''); }catch(e){ return 'hub_foto_'; }
 }
 function escolherFotoPerfil(){
   var inp = document.getElementById('perfFotoInput');
@@ -6868,19 +6549,6 @@ function _logosRevistas(){
 }
 document.addEventListener('DOMContentLoaded', _logosRevistas);
 setInterval(_logosRevistas, 2000);
-
-// Enter nos campos de login / cadastro
-document.addEventListener('DOMContentLoaded', function(){
-  ['loginEmail','loginSenha'].forEach(function(id){
-    var el=document.getElementById(id);
-    if(el) el.addEventListener('keydown',function(e){if(e.key==='Enter')fazerLogin();});
-  });
-  ['cadNome','cadEndereco','cadCrm','cadEspecialidade','cadRqeNum','cadEmail','cadSenha','cadSenha2'].forEach(function(id){
-    var el=document.getElementById(id);
-    if(el) el.addEventListener('keydown',function(e){if(e.key==='Enter')fazerCadastro();});
-  });
-  _atualizarInfoUsuario();
-});
 
 /* ── AI ASSISTANT ── */
 var _currentAI = 'claude';
@@ -9739,7 +9407,7 @@ function forumSelecionarCanal(canal){
 
 function forumIniciar(){
   var nome = FORUM_NOMES[FORUM_CANAL] || 'geral';
-  toast('💬', 'Nova discussão em ' + nome + ' — login da conta médica em breve.');
+  toast('💬', 'Nova discussão em ' + nome + ' — recurso em desenvolvimento.');
 }
 
 document.addEventListener('click', function(eF){
@@ -10894,7 +10562,7 @@ var CHAT_FAQ = [
    p:true,
    r:'A conta fica na nuvem, então funciona em qualquer celular ou navegador — basta entrar com o mesmo e-mail e senha. Use sempre hubdoalergista.pages.dev.'},
   {k:['perfil','editar','meus dados','crm meu','rqe'],
-   r:'Seus dados ficam em Meu perfil (toque nas suas iniciais ou na foto, no topo). Em "Editar dados cadastrais" você completa CRM, estado, RQE, especialidade e endereço. No cadastro só pedimos nome, categoria, e-mail e senha.'},
+   r:'Em Preferências, selecione Editar meu cadastro para atualizar seus dados profissionais e seu endereço.'},
   {k:['artigo','pubmed','guideline','diretriz','gina','eaaci','asbai'],
    r:'Em Artigos o feed vem do PubMed com o resumo oficial. Em Guidelines estão as diretrizes de referência (GINA, EAACI, ASBAI, entre outras).'},
   {k:['favorito','salvar'],
@@ -11041,7 +10709,7 @@ function chatToggle(){
    HUBFAV — favoritos universais e persistentes
    ========================================================= */
 (function(){
-  function _email(){ try{ return (JSON.parse(localStorage.getItem('hub_session')||'{}').email||'anon').toLowerCase(); }catch(e){ return 'anon'; } }
+  function _email(){ try{ return (window.hubContaId||'anon').toLowerCase(); }catch(e){ return 'anon'; } }
   function _key(){ return 'hub_favs_' + _email(); }
   function _load(){
     try{
@@ -11427,7 +11095,7 @@ function chatToggle(){
 })();
 </script>
 <script src="/artigos-premium.js?v=20261118-titulos-originais"></script>
-<script src="lgpd-runtime.js?v=20261104-8"></script>
+<script src="lgpd-runtime.js?v=20261228-1"></script>
 <script src="calendarios-imunizacoes.js?v=20261124-imunizacoes-premium1"></script>
 <script src="uptodate-ui.js?v=20261114-conferencia-6"></script>
 <script src="imunoglobulinas-calculadora.js?v=20261119-paginas1"></script>

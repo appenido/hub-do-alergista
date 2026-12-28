@@ -1,0 +1,58 @@
+*{box-sizing:border-box}
+:root{font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;color:#102e43;background:#eff5f6;--teal:#006d70}
+body{margin:0;display:grid;min-height:100svh;padding:3vw;place-items:center}
+[hidden]{display:none!important}
+main{display:grid;grid-template-columns:44fr 56fr;width:min(1020px,100%);min-height:670px;border-radius:26px;background:white;box-shadow:0 22px 65px #112f4917;overflow:hidden}
+aside{display:flex;flex-direction:column;justify-content:space-between;padding:44px 10%;color:white;background:radial-gradient(ellipse at 53% 45%,#07576a,transparent 56%),linear-gradient(145deg,#061a31,#0a394c 65%,#052339)}
+header{display:flex;align-items:center;gap:14px;font:26px Georgia,serif;letter-spacing:-.7px}
+.visual{margin:18px -12.5%}.visual svg{display:block;width:100%}
+.caption span,#step{font-size:11px;font-weight:700;letter-spacing:2px;color:#7ae5dd}
+.caption p{font:clamp(25px,2.15vw,31px)/1.27 Georgia,serif;letter-spacing:-.4px;margin:11px 0 0}
+section{display:grid;place-items:center;padding:46px 9%}
+.panel{width:100%;max-width:390px;min-width:0}
+h1{font-size:clamp(26px,3vw,33px);line-height:1.14;letter-spacing:-1.2px;margin:0;outline:none}
+#intro,small{font-size:15px;color:#516779;line-height:1.55;margin:10px 0 26px;overflow-wrap:anywhere}
+small{display:block;font-size:13px;margin:16px 0}
+label,legend{display:block;font-size:14px;font-weight:600;color:#233e52;padding:0}
+form>label,.pair,fieldset,#specialty,#rqeField{margin:0 0 17px}
+input,select,button{font:inherit;min-width:0}
+input:not([type=radio]),select{display:block;width:100%;height:49px;padding:0 13px;background:white;border:1px solid #bdced6;border-radius:11px;color:#102e43;font-size:16px;font-weight:400;margin-top:7px}
+input::placeholder{color:#728491;font-size:15px}
+input:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid #25b7b73d;outline-offset:2px;border-color:var(--teal)}
+input:focus:invalid[aria-invalid=true]{border-color:#b03938}
+button{cursor:pointer;background:none;border:0;font-size:15px;font-weight:650;color:var(--teal);display:flex;align-items:center;justify-content:center;gap:10px}
+button:disabled{opacity:.55;cursor:wait}
+.primary,.secondary{width:100%;height:50px;border-radius:11px}
+.primary{background:linear-gradient(115deg,#066c74,#008074);color:white;box-shadow:0 5px 14px #00716b21;margin-top:23px}
+.primary:hover{background:#005e61}.secondary{border:1px solid #77aaa9}
+.secondary:hover,fieldset label:hover{background:#f1fafa}
+a,.link{font-size:13px;color:var(--teal);text-underline-offset:3px}
+.link{padding:9px 0;margin:10px auto 0}
+.link:hover,a:hover{text-decoration:underline}
+.right{margin:-12px 0 -12px auto}
+.line,footer{display:flex;align-items:center;justify-content:center;gap:14px;color:#597080;font-size:13px}
+.line{margin:24px 0 18px}.line:before,.line:after{content:"";height:1px;background:#dbe5e8;flex:1}
+footer{margin-top:34px}footer a{color:#526a7b;text-decoration:none}
+#message:not(:empty){margin-top:14px;background:#fff3ee;color:#953f33;border-radius:10px;padding:12px;font-size:14px}
+#message.ok:not(:empty){color:#075653;background:#e5f8f5}
+#steps{margin-bottom:22px}#step{color:var(--teal);letter-spacing:1.4px}
+#steps div,.pair,fieldset div{display:flex;gap:10px}
+#steps i{margin-top:8px;height:4px;border-radius:4px;background:#deeaee;flex:1}#steps i.done{background:#098b85}
+.pair>label{min-width:0;flex:1}.pair:not(.inverse) label:last-child,.inverse label:first-child{flex:0 0 33%}
+fieldset{padding:0;border:0;min-width:0}fieldset div{margin-top:7px}
+fieldset label{cursor:pointer;flex:1;display:flex;gap:8px;align-items:center;border:1px solid #bdced6;border-radius:10px;padding:11px 14px;font-weight:500}
+fieldset label:has(:checked){border-color:var(--teal);color:var(--teal);background:#eaf9f7}
+input[type=radio]{margin:0;accent-color:var(--teal);width:17px;height:17px}
+.control{display:block;position:relative}.control>svg,.control button{position:absolute;top:50%;transform:translateY(-50%);color:#597484;left:15px}
+.control button{left:auto;right:3px;width:43px;height:43px}
+.control input:not([type=radio]){padding-left:45px}.control input[name=password],.control input[name=confirmation]{padding-right:48px}
+@media(max-width:760px){
+ body{padding:0;background:white;display:block}
+ main{display:block;min-height:100svh;border-radius:0;box-shadow:none}
+ aside{position:relative;overflow:hidden;padding:calc(27px + env(safe-area-inset-top)) 6% 27px}
+ header{font-size:23px;z-index:1;gap:11px}header img{width:43px;height:43px}
+ .caption{display:none}.visual{position:absolute;width:170px;right:-33px;top:-8px;opacity:.65;margin:0}
+ section{padding:32px 6% max(26px,env(safe-area-inset-bottom))}
+ #intro{margin-bottom:23px;font-size:14px}footer{margin-top:28px}
+}
+@media(max-width:374px){header{font-size:21px}.visual{right:-60px}.pair:not(.inverse) label:last-child{flex-basis:36%}}

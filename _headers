@@ -104,3 +104,17 @@
 
 /hub-atualizacoes.css
   Cache-Control: no-cache, max-age=0, must-revalidate
+
+/acesso
+  Cache-Control: private, no-store
+  Content-Security-Policy: default-src 'self'; connect-src 'self' https://jpdtqtenlivxgjkyizcg.supabase.co; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'
+
+/acesso.html
+  Cache-Control: private, no-store
+  Content-Security-Policy: default-src 'self'; connect-src 'self' https://jpdtqtenlivxgjkyizcg.supabase.co; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'
+
+/sessao-hub.js
+  Cache-Control: no-cache
+
+/acesso.js
+  Cache-Control: no-cache
