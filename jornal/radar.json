@@ -1,10 +1,10 @@
 {
- "ultimaTentativa": "2026-12-28T21:18:47.955Z",
- "atualizadoEm": "2026-12-28T21:18:47.955Z",
+ "ultimaTentativa": "2026-12-29T18:28:23.262Z",
+ "atualizadoEm": "2026-12-29T18:28:23.262Z",
  "status": "ok",
  "totalCandidatos": 60,
- "totalVerificados": 2,
- "totalPendentes": 6,
+ "totalVerificados": 1,
+ "totalPendentes": 7,
  "totalExcluidos": 52,
  "falhasFonte": [],
  "itens": [
@@ -121,13 +121,6 @@
   },
   {
    "status": "pendente",
-   "titulo": "Mais de um terço dos bebês diagnosticados com alergia ao amendoim não apresentou reação em novo teste",
-   "fonte": "News.med.br",
-   "linkGoogle": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOMGJxaUhEaXhyLVJYckdJQW11eFN1OFVzQy1XQXNMTXVOUGVLblh3ejRZcU5iWTNMMzVGLUtFS0ZtQ1Z0cTE2cDVGdWZxWnJJUF9NSF80UUVkY0FLa2ppbkcxaXo4YzAtQjJUa2hydjNnZU5rTy1iZ2YxMTUzWFZ5TXpJNDVMMnBRaF9ZNThSSDV5N1kwNEc0VzZBTThQbU5QbFg4YTU5Mm1pc1JQaEVaNklSUE5DZ3JUZFdRRlZsVFhfWko0dWlWOFp6UVo2cjdsMUdV?oc=5",
-   "motivo": "Google Notícias não forneceu assinatura de resolução para este link"
-  },
-  {
-   "status": "pendente",
    "titulo": "Alergia alimentar na infância e vida adulta",
    "fonte": "Estadão",
    "url": "https://www.estadao.com.br/tv/pulsa/alergia-alimentar-na-infancia-e-vida-adulta/",
@@ -139,9 +132,37 @@
    "fonte": "Estadão",
    "url": "https://www.estadao.com.br/em-alta/pulsa/medicina-e-estudos/e-asma-ou-bronquite-entender-a-diferenca-salva-vidas/",
    "motivo": "data de publicação não encontrada na página (meta tags ausentes)"
+  },
+  {
+   "status": "pendente",
+   "titulo": "Tempestades provocadas pelo El Niño podem desencadear crises de asma",
+   "fonte": "Band",
+   "url": "https://www.band.com.br/saude/tempestades-provocadas-pelo-el-nino-podem-desencadear-crises-de-asma",
+   "motivo": "página retornou HTTP 403"
+  },
+  {
+   "status": "pendente",
+   "titulo": "Ana Castela aparece com lábios inchados; alergia pode ser confundida com preenchimento?",
+   "fonte": "O GLOBO",
+   "url": "https://oglobo.globo.com/ela/noticia/2026/11/27/ana-castela-aparece-com-labios-inchados-alergia-pode-ser-confundida-com-preenchimento.ghtml",
+   "motivo": "data de publicação não encontrada na página (meta tags ausentes)"
   }
  ],
  "excluidos": [
+  {
+   "status": "excluido",
+   "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "Dermatite, alergia a picada de mosquito ou mpox? Descubra como diferenciar lesões na pele",
+   "fonte": "Banda B",
+   "url": "https://www.bandab.com.br/saude/dermatite-alergia-a-picada-de-mosquito-ou-mpox-descubra-como-diferenciar-lesoes-na-pele/"
+  },
+  {
+   "status": "excluido",
+   "motivo": "veículo estrangeiro",
+   "titulo": "Atenção para o risco de anafilaxia devido a um prato especial.",
+   "fonte": "Vietnam.vn",
+   "url": "https://www.vietnam.vn/pt/canh-bao-nguy-co-phan-ve-tu-mon-an-dac-san"
+  },
   {
    "status": "excluido",
    "motivo": "domínio fora da lista de mídia brasileira",
@@ -152,16 +173,16 @@
   {
    "status": "excluido",
    "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Policiais militares socorrem homem com reação alérgica grave em Guaratuba",
-   "fonte": "Litorânea",
-   "url": "https://litoranea.fm/policiais-militares-socorrem-homem-com-reacao-alergica-grave-em-guaratuba/"
-  },
-  {
-   "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
    "titulo": "Come camarão, tem forte reação alérgica e quase morre no Litoral do Paraná",
    "fonte": "Bem Paraná",
    "url": "https://www.bemparana.com.br/publicacao/blogs/plantaodepolicia/come-camarao-tem-forte-reacao-alergica-e-quase-morre-no-litoral-do-parana/"
+  },
+  {
+   "status": "excluido",
+   "motivo": "publicação fora da janela de 7 dias",
+   "titulo": "Fumo passivo aumenta risco de asma e dermatite em adolescentes",
+   "fonte": "Terra",
+   "url": "https://www.terra.com.br/vida-e-estilo/move-clube/saude/fumo-passivo-aumenta-risco-de-asma-e-dermatite-em-adolescentes,a76d91f65dbbc561dacec20b4fe8b22agtb2oi27.html"
   },
   {
    "status": "excluido",
@@ -200,6 +221,27 @@
   },
   {
    "status": "excluido",
+   "motivo": "publicação fora da janela de 7 dias",
+   "titulo": "Rinite alérgica: o que fazer para aliviar as crises?",
+   "fonte": "Terra",
+   "url": "https://www.terra.com.br/vida-e-estilo/move-clube/saude/rinite-alergica-o-que-fazer-para-aliviar-as-crises,8ce49c7dc6181968a1e90d031f3b0775zjbdfjga.html"
+  },
+  {
+   "status": "excluido",
+   "motivo": "publicação fora da janela de 7 dias",
+   "titulo": "Cada 1g de sal a mais na dieta aumenta risco de dermatite atópica",
+   "fonte": "Terra",
+   "url": "https://www.terra.com.br/vida-e-estilo/move-clube/saude/cada-1g-de-sal-a-mais-na-dieta-aumenta-risco-de-dermatite-atopica,067b55d46d34556b2092767fb049c1efqmlozo3a.html"
+  },
+  {
+   "status": "excluido",
+   "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "Especialistas alertam para alimentos natalinos que podem causar alergia",
+   "fonte": "Política Piauí",
+   "url": "https://politicapiaui.com.br/2026/12/24/especialistas-alertam-para-alimentos-natalinos-que-podem-causar-alergia/"
+  },
+  {
+   "status": "excluido",
    "motivo": "domínio fora da lista de mídia brasileira",
    "titulo": "Tomografia com contraste: por que perguntam sobre alergia, rins e metformina antes do exame",
    "fonte": "Tua Saúde",
@@ -235,13 +277,6 @@
   },
   {
    "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Natação é o melhor esporte para quem tem asma? O que é mito e o que tem base",
-   "fonte": "Tua Saúde",
-   "url": "https://www.tuasaude.com/news/2026/12/21/natacao-melhor-esporte-quem-tem-asma-mito-tem/"
-  },
-  {
-   "status": "excluido",
    "motivo": "publicação fora da janela de 7 dias",
    "titulo": "Quais são os alimentos que mais causam alergia?",
    "fonte": "Estadão",
@@ -253,34 +288,6 @@
    "titulo": "Anvisa aprova novo tratamento para crianças com dermatite atópica moderada a grave",
    "fonte": "paisefilhos.com.br",
    "url": "https://paisefilhos.com.br/crianca/anvisa-aprova-novo-tratamento-para-criancas-com-dermatite-atopica-moderada-a-grave/"
-  },
-  {
-   "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "FMABC celebra avanço no tratamento de crianças com alergia grave ao leite",
-   "fonte": "Fundação do ABC",
-   "url": "https://fuabc.org.br/noticias/fmabc-realiza-dia-v-para-celebrar-avanco-no-tratamento-de-criancas-com-alergia-grave-ao-leite/"
-  },
-  {
-   "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Angioedema hereditário: lanadelumab aprovado para profilaxia de crises a partir dos 12 anos",
-   "fonte": "Vera Health",
-   "url": "https://verahealth.ai/pt/news/hereditary-angioedema-lanadelumab-approved-for-attack-prophylaxis-in-ages-12-and"
-  },
-  {
-   "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Alergia alimentar na vida adulta: os mitos que podem colocar a saúde em risco",
-   "fonte": "Tua Saúde",
-   "url": "https://www.tuasaude.com/news/2026/12/15/alergia-alimentar-vida-adulta-mitos-podem-colocar-saude/"
-  },
-  {
-   "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Tratamento da FMABC permite que crianças com alergia grave voltem a consumir leite",
-   "fonte": "Diário do Grande ABC",
-   "url": "https://www.dgabc.com.br/Noticia/4374443/tratamento-da-fmabc-permite-que-criancas-com-alergia-grave-voltem-a-consumir-leite"
   }
  ]
 }
