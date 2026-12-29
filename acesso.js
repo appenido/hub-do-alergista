@@ -11,9 +11,9 @@ const areas='Medicina|Enfermagem|Farmácia|Fisioterapia|Nutrição|Odontologia|B
 const labels={
  login:['Acesse sua conta','Entre com seu e-mail e senha para continuar.'],
  signup:['Crie sua conta','Use um e-mail ao qual você tenha acesso.',1],
- verify:['Confira seu e-mail','Abra o link de confirmação ou digite o código recebido. Confira também a pasta de spam.',1],
+ verify:['Como continuar','Escolha a opção adequada para o seu e-mail.',1],
  recover:['Recupere sua senha','Informe seu e-mail para receber um link de recuperação.'],
- reset:['Defina uma nova senha','Escolha uma senha com pelo menos 12 caracteres.'],
+ reset:['Defina uma nova senha','Use uma senha diferente da anterior.'],
  profile:['Seu perfil','Informe seus dados de contato e sua área de atuação.',2],
  address:['Seu endereço','Informe seu endereço profissional ou, se for estudante, o endereço da instituição de ensino.',3]
 };
@@ -33,7 +33,11 @@ function show(id,desc){
  }
  const [title,subtitle,n]=labels[id];
  $('title').textContent=title;
- $('intro').textContent=desc||subtitle;
+ if(id==='verify'){
+   $('codePanel').open=false;
+   $('verify').reset();
+   $('intro').textContent=desc||email;
+ }else $('intro').textContent=desc||subtitle;
  $('steps').hidden=!n;
  $('step').textContent='ETAPA '+n+' DE 3';
  document.querySelectorAll('#steps i').forEach((i,k)=>i.classList.toggle('done',k<n));
@@ -110,7 +114,6 @@ function validate(form){
   else if(['rqe','crm'].includes(input.name)&&(!/^\d{1,9}$/.test(v)||!/[1-9]/.test(v)))msg='Digite somente o número do registro.';
   else if(['outra_area','especialidade','cidade','logradouro'].includes(input.name)&&v.length<2)msg='Preencha o campo por extenso.';
   else if(input.name==='confirmation'&&input.value!==form.elements.password.value)msg='As senhas precisam ser iguais.';
-  else if(input.name==='password'&&form.id!=='login'&&input.value.length<12)msg='Use pelo menos 12 caracteres.';
   input.setCustomValidity(msg);
  }
  return form.reportValidity();
@@ -122,14 +125,22 @@ async function auth(action,payload,bearer){
  const data=await res.json().catch(()=>({}));
  if(res.ok)return data;
  const code=data.error_code||data.code;
- if(code==='email_not_confirmed'){show('verify');throw Error('Confirme o e-mail para entrar. Você também pode solicitar um novo envio.');}
+ if(code==='email_not_confirmed'){
+   show('verify','Confirme o endereço '+email+' para entrar.');
+   throw Error('Se precisar de outra mensagem, toque em Reenviar confirmação.');
+ }
  if(res.status===429)throw Error('Limite de tentativas atingido. Aguarde alguns minutos antes de tentar novamente.');
- if(code==='weak_password')throw Error('Escolha uma senha mais forte, com letras, números e símbolos.');
+ // A política de senha é definida no serviço de autenticação.
+ const minimum=String(data.msg||data.message||data.error_description||'').match(/at least (\d{1,3}) characters/i);
+ if(code==='weak_password'||minimum){
+   if(minimum)throw Error('Use pelo menos '+minimum[1]+' caracteres na senha.');
+   throw Error('Escolha uma senha mais forte. Evite senhas comuns ou já utilizadas.');
+ }
  if(code==='same_password')throw Error('Escolha uma senha diferente da atual.');
  if(action.startsWith('token'))throw Error('Não foi possível entrar. Confira seu e-mail e sua senha.');
  if(action==='verify'||action==='user')throw Error('O link ou código é inválido ou expirou. Solicite outro.');
  if(code==='email_address_not_authorized'||code==='signup_disabled')throw Error('O cadastro não está disponível para este e-mail no momento. Se já tiver uma conta, use o login.');
- if(action.startsWith('signup')&&/already|exists/.test(code))throw Error('Tente entrar ou recuperar sua senha.');
+ if(action.startsWith('signup')&&/already|exists/.test(code))return {};
  throw Error('Não foi possível concluir a solicitação. Confira os dados e tente novamente mais tarde.');
 }
 async function api(action,body={}){
@@ -181,6 +192,8 @@ async function submit(form){
    const session=await auth('signup'+redirect,{...credentials,data:{app:'hub'}});
    form.reset();
    if(session.access_token)return start(session);
+   // Uma resposta de sucesso também pode representar um cadastro repetido.
+   // Não revelar se o e-mail está cadastrado nem prometer envio de um código.
    return show('verify');
  }
  case 'verify':return start(await auth('verify',{type:'signup',email,token:data.token}));
@@ -215,6 +228,7 @@ async function init(){
    if(type==='recovery'&&result.access_token){recovery=result.access_token;return show('reset');}
    return start(result);
  }
+ if(params.get('recuperar')==='1')return show('recover');
  const state=await api('perfil');
  if(state?.completo&&!edit)return openHub();
  if(state)hydrate(state);
@@ -243,10 +257,15 @@ document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{
  recovery='';show(b.dataset.go);
 });
 $('resend').onclick=()=>run(async()=>{
- await auth('resend'+redirect,{type:'signup',email});notice('Se a confirmação estiver pendente, você receberá uma nova mensagem.',true);
+ await auth('resend'+redirect,{type:'signup',email});notice('O reenvio vale apenas para cadastros pendentes. Se já confirmou o e-mail, entre ou recupere sua senha.',true);
 });
 document.querySelector('.leave').onclick=()=>run(async()=>{await api('sair');location.replace('/acesso');});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).catch(()=>{});
 window.addEventListener('pageshow',e=>{if(e.persisted)location.reload();});
+// Um link de e-mail pode voltar à mesma aba, mudando somente o fragmento.
+window.addEventListener('hashchange',()=>{
+ const hash=new URLSearchParams(location.hash.slice(1));
+ if(hash.has('error')||['signup','email','recovery'].includes(hash.get('type')))location.reload();
+});
 run(init);
 })();

@@ -56,3 +56,12 @@ input[type=radio]{margin:0;accent-color:var(--teal);width:17px;height:17px}
  #intro{margin-bottom:23px;font-size:14px}footer{margin-top:28px}
 }
 @media(max-width:374px){header{font-size:21px}.visual{right:-60px}.pair:not(.inverse) label:last-child{flex-basis:36%}}
+
+.next-action{border:1px solid #d3e1e5;border-radius:14px;padding:16px 18px 7px;margin-top:14px}
+.next-action h2{font-size:16px;letter-spacing:-.25px;margin:0 0 5px}
+.next-action p{font-size:14px;color:#465f70;line-height:1.5;margin:0 0 13px}
+.next-action .secondary{min-height:44px;height:auto;padding:10px}
+.next-action .link{margin-top:4px;min-height:42px}
+.next-action summary{cursor:pointer;color:var(--teal);font-size:14px;font-weight:650;padding:7px 0}
+.next-action details[open] summary{margin-bottom:8px}
+.next-action .primary{margin-top:12px}

@@ -14,6 +14,11 @@ assert(!worker.includes('cache.put') && worker.includes('caches.delete'));
 assert(read('privacidade.html').includes('body{font-size:12.5px'));
 assert(!read('acesso.js').includes('localStorage'));
 assert(!read('acesso.js').includes('sessionStorage'));
+// O servidor informa a política de senha. O reenvio não substitui a recuperação.
+assert(!/minlength="12"|12 caracteres|length\s*<\s*12/.test(login+read('acesso.js')));
+const nextSteps=login.split('<form id="verify"')[1].split('</form>')[0];
+for(const option of ['login','recover','signup'])assert(nextSteps.includes('data-go="'+option+'"'));
+assert(nextSteps.includes('autocomplete="one-time-code"'));
 const site='https://hub.example';
 const valid='__Host-hub_acesso=simulado';
 let complete=false;

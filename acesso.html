@@ -9,8 +9,8 @@
 <title>Acesso | Hub do Alergista</title>
 <link rel="icon" href="/logo-premium-192.png">
 <link rel="manifest" href="/manifest.json">
-<link rel="stylesheet" href="/acesso.css?v=1">
-<script src="/acesso.js?v=1" defer></script>
+<link rel="stylesheet" href="/acesso.css?v=20261229-2">
+<script src="/acesso.js?v=20261229-2" defer></script>
 </head>
 <body>
 <main>
@@ -47,17 +47,30 @@
    </form>
    <form id="signup" hidden method="post">
     <label>E-mail<input type="email" name="email" autocomplete="username" required placeholder="seu@email.com" maxlength="254"></label>
-    <label>Crie uma senha<input type="password" name="password" autocomplete="new-password" required minlength="12" placeholder="Pelo menos 12 caracteres"></label>
+    <label>Crie uma senha<input type="password" name="password" autocomplete="new-password" required placeholder="Digite sua senha"></label>
     <label>Confirme a senha<input type="password" name="confirmation" autocomplete="new-password" required placeholder="Repita a senha"></label>
     <small>Após confirmar o e-mail, você preencherá seu perfil e endereço. Consulte os <a href="/termos" target="_blank" rel="noopener">termos de uso</a> e o <a href="/privacidade" target="_blank" rel="noopener">aviso de privacidade</a>.</small>
     <button class="primary">Criar conta</button>
     <button class="link" type="button" data-go="login">Já tenho conta</button>
    </form>
    <form id="verify" hidden method="post">
-    <label>Código recebido por e-mail<input inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6,10}" name="token" required maxlength="10" placeholder="Digite o código"></label>
-    <button class="primary">Confirmar e-mail</button>
-    <button class="link" type="button" id="resend">Reenviar confirmação</button>
-    <button class="link" type="button" data-go="login">Voltar ao login</button>
+    <div class="next-action">
+     <h2>Já tem conta?</h2>
+     <p>Se o e-mail já foi confirmado, você não receberá outro código. Entre com a senha que já usava.</p>
+     <button class="secondary" type="button" data-go="login">Entrar com minha senha</button>
+     <button class="link" type="button" data-go="recover">Recuperar minha senha</button>
+    </div>
+    <div class="next-action">
+     <h2>Primeiro acesso?</h2>
+     <p>Abra o link de confirmação enviado por e-mail. Confira também a pasta de spam.</p>
+     <details id="codePanel">
+      <summary>Recebi um código</summary>
+      <label>Código do e-mail<input inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6,10}" name="token" required maxlength="10" placeholder="Digite o código"></label>
+      <button class="primary">Confirmar e-mail</button>
+     </details>
+     <button class="link" type="button" id="resend">Reenviar confirmação</button>
+    </div>
+    <button class="link" type="button" data-go="signup">Corrigir e-mail</button>
    </form>
    <form id="recover" hidden method="post">
     <label>E-mail cadastrado<input type="email" name="email" autocomplete="username" required placeholder="seu@email.com"></label>
@@ -65,7 +78,7 @@
     <button class="link" type="button" data-go="login">Voltar ao login</button>
    </form>
    <form id="reset" hidden method="post">
-    <label>Nova senha<input type="password" name="password" autocomplete="new-password" required minlength="12" placeholder="Pelo menos 12 caracteres"></label>
+    <label>Nova senha<input type="password" name="password" autocomplete="new-password" required placeholder="Digite a nova senha"></label>
     <label>Confirme a senha<input type="password" name="confirmation" autocomplete="new-password" required placeholder="Repita a senha"></label>
     <button class="primary">Salvar nova senha</button>
     <button class="link" type="button" data-go="login">Voltar ao login</button>
