@@ -22,7 +22,10 @@ assert(nextSteps.includes('autocomplete="one-time-code"'));
 const site='https://hub.example';
 const valid='__Host-hub_acesso=simulado';
 let complete=false;
-globalThis.fetch=async (url,{headers,body})=>{
+globalThis.fetch=async (url,{headers,body,redirect,signal})=>{
+ assert.equal(redirect,'manual');
+ assert(signal instanceof AbortSignal);
+ if(headers.Authorization==='Bearer redirecionado')return Response.redirect('https://externo.example');
  if(url.endsWith('/user'))return headers.Authorization==='Bearer simulado'
   ?Response.json({id:'exemplo',email:'teste@example.invalid',email_confirmed_at:'2026-12-01'})
   :Response.json({},{status:401});
@@ -52,6 +55,7 @@ for(const path of ['/acesso','/privacidade','/termos','/score-paciente.html','/u
 assert.equal((await request('/hub-conta','',{action:'estado'})).status,401);
 assert.equal((await request('/medicamentos-catalogo.js')).status,401);
 assert.equal((await request('/hub-conta',valid,{action:'estado'},'https://externo.example')).status,403);
+assert.equal((await request('/hub-conta','',{action:'entrar',access_token:'redirecionado',refresh_token:'x'})).status,503);
 assert.equal((await request('/hub-conta','',{action:'entrar',access_token:'invalido',refresh_token:'x'})).status,401);
 const session=await request('/hub-conta','',{action:'entrar',access_token:'simulado',refresh_token:'r'});
 assert.equal(session.status,200);assert.equal((await session.json()).completo,false);

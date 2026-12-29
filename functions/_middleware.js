@@ -49,8 +49,15 @@ function read(request,name) {
 async function call(path,access,body,extra={}) {
   const headers = {apikey:key,'Content-Type':'application/json',...extra};
   if(access) headers.Authorization = 'Bearer '+access;
-  return fetch(base+path,{method:body?'POST':'GET',headers,body:body?JSON.stringify(body):undefined,
-    redirect:'error',signal:AbortSignal.timeout(12000)});
+  // Pages Functions aceita redirecionamento manual. Nunca encaminhar credenciais a outro destino.
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),12000);
+  try{
+    const response=await fetch(base+path,{method:body?'POST':'GET',headers,
+      body:body?JSON.stringify(body):undefined,redirect:'manual',signal:controller.signal});
+    if(response.status>=300 && response.status<400)throw Error('redirect');
+    return response;
+  }finally{clearTimeout(timer);}
 }
 async function account(access) {
   if(!access) return null;
