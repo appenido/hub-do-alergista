@@ -1,11 +1,11 @@
 {
- "ultimaTentativa": "2026-12-29T18:28:23.262Z",
- "atualizadoEm": "2026-12-29T18:28:23.262Z",
+ "ultimaTentativa": "2026-12-30T18:13:36.332Z",
+ "atualizadoEm": "2026-12-30T18:13:36.332Z",
  "status": "ok",
  "totalCandidatos": 60,
- "totalVerificados": 1,
- "totalPendentes": 7,
- "totalExcluidos": 52,
+ "totalVerificados": 2,
+ "totalPendentes": 8,
+ "totalExcluidos": 50,
  "falhasFonte": [],
  "itens": [
   {
@@ -121,16 +121,16 @@
   },
   {
    "status": "pendente",
-   "titulo": "Alergia alimentar na infância e vida adulta",
-   "fonte": "Estadão",
-   "url": "https://www.estadao.com.br/tv/pulsa/alergia-alimentar-na-infancia-e-vida-adulta/",
-   "motivo": "data de publicação não encontrada na página (meta tags ausentes)"
+   "titulo": "Jovem que teve reação alérgica grave após cheirar pimenta é internada em Goiânia",
+   "fonte": "G1",
+   "linkGoogle": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOdHpSNHZhbnBXRnp0NnZCbWZMSVE2enQycVhWazN5Z28wa1liYWc1REs2d3dUcEpRTHV5X1d6M09ZbjhRbV9saFMwZlIyZUM1QmpnTDJaMGVMajR5STZVN25zcDNQRHpQbUNXTlIwWDlnejYyZEppQ2tWMFBqa1R3dGxQNG9KZFFLdjFHMmhGc0plTUxRUEE3bnJRQW14cnZIMTJ0bDh0UTlQbVQ5cWZEUWVNbTE5WWx2TlNwYXR5UlJZVXJsUDY2TnlYZnRpb1lj0gHfAUFVX3lxTE42T3hHVXBiTGJsdVhNSk1XRHRUNXcwUzE0Q3Y0YU45YW8yYTE3dnRTQ1BnZ0hDcEJETWZwTWtLQnlJM2JNM3QzUFNka051T2RZSHhzVndtT2lQVUpJem5rb3d6VThKdllTck9vWWY5TjdMVnFBRF9aVDEtWmRUekNzbHItNi1yOFNodW1uNFFNZldtaGRoY2x4Q3VfYUdmR2ZzX0NIMjdnM0t1MDVjSmJLTHZYT1c5X2NpTFJhS1BOTzMzWUZGdU42Vk1XSzlMQV9VOFlhOTJSWHpfUjR6RkU?oc=5",
+   "motivo": "Google Notícias não forneceu assinatura de resolução para este link"
   },
   {
    "status": "pendente",
-   "titulo": "É asma ou bronquite? Entender a diferença salva vidas",
+   "titulo": "Alergia alimentar na infância e vida adulta",
    "fonte": "Estadão",
-   "url": "https://www.estadao.com.br/em-alta/pulsa/medicina-e-estudos/e-asma-ou-bronquite-entender-a-diferenca-salva-vidas/",
+   "url": "https://www.estadao.com.br/tv/pulsa/alergia-alimentar-na-infancia-e-vida-adulta/",
    "motivo": "data de publicação não encontrada na página (meta tags ausentes)"
   },
   {
@@ -146,22 +146,43 @@
    "fonte": "O GLOBO",
    "url": "https://oglobo.globo.com/ela/noticia/2026/11/27/ana-castela-aparece-com-labios-inchados-alergia-pode-ser-confundida-com-preenchimento.ghtml",
    "motivo": "data de publicação não encontrada na página (meta tags ausentes)"
+  },
+  {
+   "status": "pendente",
+   "titulo": "Anafilaxia na infância: quais sinais exigem atenção?",
+   "fonte": "Terra",
+   "linkGoogle": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxPdkZBWmJJeC1sTng0SGpnbEljZENyWDZ0SVVENG9rT0Z1cFdqWkgwdVNVbVdtTG01M2psbDhmSHIyalVtNzJJV3dtWGRNU21hWWp2ZURRR2xSLXV0cTNhQTJVSXVQcklXSlB2aUVPdEZvc2sxV2lULVA3eTUySUR0R2xUb2dnVWdnWWJhZmlnbWFWSExBUFNwTmE5RXM0LVJEdzZxZm4yLUVLTmlESW1veGJheG8yQlhOcjhnNU9Lbk1IdjBXem5FLVJQS1M2akN3cW04NF9OMC1GQnBoTms1NmZicw?oc=5",
+   "motivo": "Google Notícias não forneceu assinatura de resolução para este link"
   }
  ],
  "excluidos": [
   {
    "status": "excluido",
    "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Dermatite, alergia a picada de mosquito ou mpox? Descubra como diferenciar lesões na pele",
-   "fonte": "Banda B",
-   "url": "https://www.bandab.com.br/saude/dermatite-alergia-a-picada-de-mosquito-ou-mpox-descubra-como-diferenciar-lesoes-na-pele/"
+   "titulo": "Asma nem sempre dá falta de ar: conheça outros sinais de alerta",
+   "fonte": "Guia da Farmácia",
+   "url": "https://guiadafarmacia.com.br/asma-nem-sempre-da-falta-de-ar-conheca-outros-sinais-de-alerta/"
   },
   {
    "status": "excluido",
-   "motivo": "veículo estrangeiro",
-   "titulo": "Atenção para o risco de anafilaxia devido a um prato especial.",
-   "fonte": "Vietnam.vn",
-   "url": "https://www.vietnam.vn/pt/canh-bao-nguy-co-phan-ve-tu-mon-an-dac-san"
+   "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "Alergia a bijuteria e brincos no calor pode ser dermatite de contato por níquel, explica a SBD",
+   "fonte": "Brasil 247",
+   "url": "https://www.brasil247.com/tendencias/2026/12/30/alergia-a-bijuteria-e-brincos-no-calor-pode-ser-dermatite-de-contato-por-niquel-explica-a-sbd/"
+  },
+  {
+   "status": "excluido",
+   "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "Picada de carrapato pode causar alergia à carne vermelha",
+   "fonte": "RCWTV",
+   "url": "https://www.rcwtv.com.br/noticia/picada-de-carrapato-pode-causar-alergia-a-carne-vermelha"
+  },
+  {
+   "status": "excluido",
+   "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "Dermatite, alergia a picada de mosquito ou mpox? Descubra como diferenciar lesões na pele",
+   "fonte": "Banda B",
+   "url": "https://www.bandab.com.br/saude/dermatite-alergia-a-picada-de-mosquito-ou-mpox-descubra-como-diferenciar-lesoes-na-pele/"
   },
   {
    "status": "excluido",
@@ -172,10 +193,10 @@
   },
   {
    "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Come camarão, tem forte reação alérgica e quase morre no Litoral do Paraná",
-   "fonte": "Bem Paraná",
-   "url": "https://www.bemparana.com.br/publicacao/blogs/plantaodepolicia/come-camarao-tem-forte-reacao-alergica-e-quase-morre-no-litoral-do-parana/"
+   "motivo": "veículo estrangeiro",
+   "titulo": "“É importante sensibilizar a comunidade escolar, os profissionais de saúde e a sociedade em geral para a anafilaxia”",
+   "fonte": "News Farma",
+   "url": "https://newsfarma.pt/my-especialidades/e-importante-sensibilizar-a-comunidade-escolar-os-profissionais-de-saude-e-a-sociedade-em-geral-para-a-anafilaxia-2/"
   },
   {
    "status": "excluido",
@@ -200,13 +221,6 @@
   },
   {
    "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Teve uma reação alérgica após comer? Saiba reconhecer os sinais de perigo",
-   "fonte": "Belém.com.br",
-   "url": "https://belem.com.br/noticia/21304/alergia-alimentar-reconhecer-sinais-anafilaxia"
-  },
-  {
-   "status": "excluido",
    "motivo": "veículo estrangeiro",
    "titulo": "O reconhecimento precoce da rinossinusite aguda é crucial para evitar confundi-la com um resfriado comum.",
    "fonte": "Vietnam.vn",
@@ -214,17 +228,10 @@
   },
   {
    "status": "excluido",
-   "motivo": "veículo estrangeiro",
-   "titulo": "Tomar um banho frio pode desencadear uma reação anafilática em pessoas com urticária ao frio.",
-   "fonte": "Vietnam.vn",
-   "url": "https://www.vietnam.vn/pt/tam-nuoc-lanh-co-the-kich-hoat-phan-ve-o-nguoi-mac-may-day-do-lanh"
-  },
-  {
-   "status": "excluido",
    "motivo": "publicação fora da janela de 7 dias",
-   "titulo": "Rinite alérgica: o que fazer para aliviar as crises?",
+   "titulo": "Comer peixe e nozes na gravidez diminui chance de criança ter alergia alimentar",
    "fonte": "Terra",
-   "url": "https://www.terra.com.br/vida-e-estilo/move-clube/saude/rinite-alergica-o-que-fazer-para-aliviar-as-crises,8ce49c7dc6181968a1e90d031f3b0775zjbdfjga.html"
+   "url": "https://www.terra.com.br/vida-e-estilo/move-clube/saude/gestacao/comer-peixe-e-nozes-na-gravidez-diminui-chance-de-crianca-ter-alergia-alimentar,87198c3d10f27310VgnCLD100000bbcceb0aRCRD.html"
   },
   {
    "status": "excluido",
@@ -232,20 +239,6 @@
    "titulo": "Cada 1g de sal a mais na dieta aumenta risco de dermatite atópica",
    "fonte": "Terra",
    "url": "https://www.terra.com.br/vida-e-estilo/move-clube/saude/cada-1g-de-sal-a-mais-na-dieta-aumenta-risco-de-dermatite-atopica,067b55d46d34556b2092767fb049c1efqmlozo3a.html"
-  },
-  {
-   "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Especialistas alertam para alimentos natalinos que podem causar alergia",
-   "fonte": "Política Piauí",
-   "url": "https://politicapiaui.com.br/2026/12/24/especialistas-alertam-para-alimentos-natalinos-que-podem-causar-alergia/"
-  },
-  {
-   "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Tomografia com contraste: por que perguntam sobre alergia, rins e metformina antes do exame",
-   "fonte": "Tua Saúde",
-   "url": "https://www.tuasaude.com/news/2026/12/23/tomografia-contraste-perguntam-sobre-alergia-rins-metformina-antes/"
   },
   {
    "status": "excluido",
@@ -288,6 +281,20 @@
    "titulo": "Anvisa aprova novo tratamento para crianças com dermatite atópica moderada a grave",
    "fonte": "paisefilhos.com.br",
    "url": "https://paisefilhos.com.br/crianca/anvisa-aprova-novo-tratamento-para-criancas-com-dermatite-atopica-moderada-a-grave/"
+  },
+  {
+   "status": "excluido",
+   "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "FMABC celebra avanço no tratamento de crianças com alergia grave ao leite",
+   "fonte": "Fundação do ABC",
+   "url": "https://fuabc.org.br/noticias/fmabc-realiza-dia-v-para-celebrar-avanco-no-tratamento-de-criancas-com-alergia-grave-ao-leite/"
+  },
+  {
+   "status": "excluido",
+   "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "Angioedema hereditário: lanadelumab aprovado para profilaxia de crises a partir dos 12 anos",
+   "fonte": "Vera Health",
+   "url": "https://verahealth.ai/pt/news/hereditary-angioedema-lanadelumab-approved-for-attack-prophylaxis-in-ages-12-and"
   }
  ]
 }
