@@ -81,7 +81,7 @@ test('as duas versões traduzem conteúdo interno e conservam quantidades clíni
       const quantities=text=>text.match(/\d+(?:[.,]\d+)*/g)||[];
       assert.deepEqual(quantities(translations[key]),quantities(key));
     }
-    assert.ok(read('sw.js').includes('hub-i18n-'+language+'.json'));
+    assert.doesNotMatch(read('sw.js'),/caches\.open|cache\.put|addAll\s*\(/);
   }
 });
 
