@@ -55,40 +55,29 @@ test('/news não volta a fontes RSS não verificadas se o arquivo estiver indisp
   assert.deepEqual((await response.json()).itens, []);
 });
 
-test('service worker não intercepta rotas dinâmicas; mantém arquivos estáticos offline', async () => {
+test('service worker não intercepta requisições e remove caches antigos do Hub', async () => {
   const source = await readFile(new URL('../sw.js', import.meta.url), 'utf8');
   const listeners = {};
+  const removed = [];
+  let claimed = false;
   const context = {
     self: {
-      location: { origin: 'https://hubdoalergista.pages.dev' },
-      addEventListener: (type, fn) => { listeners[type] = fn; },
-      skipWaiting: () => {},
-      clients: { claim: async () => {} }
+      location: {origin:'https://hubdoalergista.pages.dev'},
+      addEventListener: (type, fn) => {listeners[type]=fn;},
+      skipWaiting:()=>{},
+      clients:{claim:async()=>{claimed=true;}}
     },
-    caches: {
-      open: async () => ({ put: async () => {}, addAll: async () => {} }),
-      match: async () => new Response('offline'),
-      keys: async () => []
-    },
-    fetch: async () => new Response('online'),
+    caches:{keys:async()=>['hub-alergista-v1','outra-aplicacao'],delete:async key=>removed.push(key)},
     URL, Set, Promise, Response
   };
-  vm.runInNewContext(source, context);
-  assert.equal(typeof listeners.fetch, 'function');
-  let interceptou = false;
-  const ev = url => ({
-    request: new Request(url),
-    respondWith: promise => { interceptou = true; return promise; },
-    waitUntil: () => {}
-  });
-  for (const path of ['/news', '/cursos', '/crm?uf=MG&crm=1', '/ia', '/api/qualquer']) {
-    interceptou = false;
-    listeners.fetch(ev('https://hubdoalergista.pages.dev' + path));
-    assert.equal(interceptou, false, path + ' não deve ser armazenado');
-  }
-  interceptou = false;
-  listeners.fetch(ev('https://hubdoalergista.pages.dev/index.html'));
-  assert.equal(interceptou, true);
+  vm.runInNewContext(source,context);
+  assert.equal(listeners.fetch,undefined,'nenhuma requisição deve ser interceptada para cache offline');
+  let activation;
+  listeners.activate({waitUntil:p=>{activation=p;}});
+  await activation;
+  assert.deepEqual(removed,['hub-alergista-v1']);
+  assert.equal(claimed,true);
+  assert.doesNotMatch(source,/caches\.open|cache\.put|addAll\s*\(/);
 });
 
 
