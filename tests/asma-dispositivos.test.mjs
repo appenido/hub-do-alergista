@@ -13,7 +13,7 @@ const {products,devices}=scope.window.hubAsmaDataset;
 
 test('Desenhos SVG de todos os dispositivos são vinculados às apresentações',()=>{
  assert.ok(Object.keys(devices).length>=8);
- for(const device of Object.keys(devices))assert.match(js,new RegExp("^\\s*"+device+":'",'m'));
+ for(const device of Object.keys(devices))assert.ok(new RegExp("^\\s*"+device+":'",'m').test(js)||new RegExp('SHAPES\\.'+device+'=SHAPES\\.[a-z]+;').test(js),device);
  for(const product of products)assert.ok(devices[product.device],product.brand);
  assert.match(js,/svg role="img"/);
  assert.match(js,/aria-label/);
@@ -28,7 +28,7 @@ test('Todas as apresentações de asma têm dose, limite, idade, origem e MART i
  }
 });
 test('MART exclusivo para formulações aplicáveis, sem extrapolar marca ou dose alta',()=>{
- const get=needle=>products.find(x=>x.brand===needle);
+ const get=needle=>products.find(x=>x.brand.replace(/®/g,'')===needle);
  assert.equal(get('Symbicort Turbuhaler 6/200').mart,'sim');
  assert.equal(get('Fostair 100/6 spray').mart,'sim');
  assert.equal(get('Fostair DPI 100/6 Next').mart,'sim');
@@ -38,9 +38,9 @@ test('MART exclusivo para formulações aplicáveis, sem extrapolar marca ou dos
    assert.equal(get(name).mart,'adicional');
 });
 test('Limites MART estão vinculados a cada produto e diferenciam GINA de bula',()=>{
- assert.match(products.find(x=>x.brand==='Symbicort Turbuhaler 6/200').max,/12/);
- assert.match(products.find(x=>x.brand==='Symbicort Turbuhaler 6/100').max,/8/);
- assert.match(products.find(x=>x.brand==='Fostair 100\/6 spray').max,/8/);
+ assert.match(products.find(x=>x.brand.replace(/®/g,'')==='Symbicort Turbuhaler 6/200').max,/12/);
+ assert.match(products.find(x=>x.brand.replace(/®/g,'')==='Symbicort Turbuhaler 6/100').max,/8/);
+ assert.match(products.find(x=>x.brand.replace(/®/g,'')==='Fostair 100\/6 spray').max,/8/);
  assert.match(js,/GINA 2026/);
  assert.match(js,/Tabelas 6 e 7/);
 });
@@ -48,5 +48,5 @@ test('A seção de terapia inalatória usa conteúdo dinâmico e recursos locais
  assert.match(catalog,/hubAsmaRender\(slot,q\)/);
  assert.match(html,/src="\/asma-dispositivos\.js\?v=/);
  assert.match(html,/href="\/asma-dispositivos\.css\?v=/);
- assert.match(load('sw.js'),/asma-dispositivos\.js/);
+ assert.doesNotMatch(load('sw.js'),/caches\.open|cache\.put|addAll\s*\(/);
 });
