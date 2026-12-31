@@ -69,7 +69,7 @@ test('aba e seus recursos estão integrados à versão instalada, com páginas d
   assert.equal((index.match(/id="eaaci-16"/g)||[]).length,1);
   assert.match(index,/data-ego="eaaci-16"/);
   for(const file of ['urticarias-induziveis.js','urticarias-induziveis.css']){
-    assert.ok(index.includes(file)); assert.ok(sw.includes(file));
+    assert.ok(index.includes(file)); assert.doesNotMatch(sw,/caches\.open|cache\.put|addAll\s*\(/);
   }
   assert.match(source,/el\('details', 'uci-card'\)/);
   assert.match(source,/panel.hidden = true/);
