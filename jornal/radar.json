@@ -1,11 +1,11 @@
 {
- "ultimaTentativa": "2026-12-30T18:13:36.332Z",
- "atualizadoEm": "2026-12-30T18:13:36.332Z",
+ "ultimaTentativa": "2026-12-31T18:21:34.119Z",
+ "atualizadoEm": "2026-12-31T18:21:34.119Z",
  "status": "ok",
  "totalCandidatos": 60,
- "totalVerificados": 2,
- "totalPendentes": 8,
- "totalExcluidos": 50,
+ "totalVerificados": 1,
+ "totalPendentes": 10,
+ "totalExcluidos": 49,
  "falhasFonte": [],
  "itens": [
   {
@@ -114,17 +114,17 @@
   },
   {
    "status": "pendente",
-   "titulo": "Alergia alimentar: 10 mitos que podem colocar a saúde em risco",
-   "fonte": "Estadão",
-   "url": "https://www.estadao.com.br/em-alta/pulsa/nutricao/alergia-alimentar-10-mitos-que-podem-colocar-a-saude-em-risco/",
+   "titulo": "Homem dos EUA que morreu após comer carne tinha alergia rara causada por carrapatos",
+   "fonte": "Globo",
+   "url": "https://revistagalileu.globo.com/saude/noticia/2026/12/homem-dos-eua-que-morreu-apos-comer-carne-tinha-alergia-rara-causada-por-carrapatos.ghtml",
    "motivo": "data de publicação não encontrada na página (meta tags ausentes)"
   },
   {
    "status": "pendente",
-   "titulo": "Jovem que teve reação alérgica grave após cheirar pimenta é internada em Goiânia",
-   "fonte": "G1",
-   "linkGoogle": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOdHpSNHZhbnBXRnp0NnZCbWZMSVE2enQycVhWazN5Z28wa1liYWc1REs2d3dUcEpRTHV5X1d6M09ZbjhRbV9saFMwZlIyZUM1QmpnTDJaMGVMajR5STZVN25zcDNQRHpQbUNXTlIwWDlnejYyZEppQ2tWMFBqa1R3dGxQNG9KZFFLdjFHMmhGc0plTUxRUEE3bnJRQW14cnZIMTJ0bDh0UTlQbVQ5cWZEUWVNbTE5WWx2TlNwYXR5UlJZVXJsUDY2TnlYZnRpb1lj0gHfAUFVX3lxTE42T3hHVXBiTGJsdVhNSk1XRHRUNXcwUzE0Q3Y0YU45YW8yYTE3dnRTQ1BnZ0hDcEJETWZwTWtLQnlJM2JNM3QzUFNka051T2RZSHhzVndtT2lQVUpJem5rb3d6VThKdllTck9vWWY5TjdMVnFBRF9aVDEtWmRUekNzbHItNi1yOFNodW1uNFFNZldtaGRoY2x4Q3VfYUdmR2ZzX0NIMjdnM0t1MDVjSmJLTHZYT1c5X2NpTFJhS1BOTzMzWUZGdU42Vk1XSzlMQV9VOFlhOTJSWHpfUjR6RkU?oc=5",
-   "motivo": "Google Notícias não forneceu assinatura de resolução para este link"
+   "titulo": "Alergia alimentar: 10 mitos que podem colocar a saúde em risco",
+   "fonte": "Estadão",
+   "url": "https://www.estadao.com.br/em-alta/pulsa/nutricao/alergia-alimentar-10-mitos-que-podem-colocar-a-saude-em-risco/",
+   "motivo": "data de publicação não encontrada na página (meta tags ausentes)"
   },
   {
    "status": "pendente",
@@ -135,6 +135,20 @@
   },
   {
    "status": "pendente",
+   "titulo": "Cuidados com a dermatite atópica é tema do Alô Alece dessa terça-feira",
+   "fonte": "ALECE",
+   "linkGoogle": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQNl9pVnJsRHFnVUZ5WFN3emcyWmZGOVE1VmtRenQ5c0VEVk1TTjBBRXQtU1h5R0poWXVTdHd0MnpxR0hzZVJYWndhVjlwdlJKN2phRFJtRjIyUjNhNVVNU2VQNUFMRkNKMDg0bDctWEl6NzRIWkplQUlzd25faDUyRHpJMUsxVjBsRFd4b2d5dDRwQTNLbGxxZm5kWU9HR2lmZUNNWWZyb29lUkM3Ullj?oc=5",
+   "motivo": "Google Notícias não forneceu assinatura de resolução para este link"
+  },
+  {
+   "status": "pendente",
+   "titulo": "Por que alimentos já conhecidos pelo corpo podem disparar reações alérgicas?",
+   "fonte": "Estadão",
+   "linkGoogle": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNbWpHSDJuakUtTGtQVDg3ZHBZZGlIZzV4cTl3MWdDNERiSlhCRWNtNkFtcWE5OUpnTFBiZDhJUnlFVzRNUVV1T1BDMmNqTkhfYUlGODZSMjVjOXl2WWxoam9sMlRuVjd4dUx3OTZwTnNocDZ2dng4NVo1azlWVURtTGdiYVpxSTg5NjVQU0ZqOXJxRmpGczI0ZVZPMENRSTlMdUJjTUl3dW5WQjJzdHFENnlJMTZXTHJRTXfSAb8BQVVfeXFMTkp5ZjY1aEExbXBKZWpYemtQbmMxdVhyZ0NaTDhoYW83ZmxjUmgtdXczOUJqSEpremEyRDdCY21jcHVHWlhqSDB1T0p0d0tSd3B5U3JWTk9QV2NuaDlwbXUya2pvbVJPTURCSGI2dDVtb3hpSXp1WnVtVDRMc1dTZXlYRzRoaDR5NDhUVWxRRjFWdVBHSWwxZjUyczJjaFJIRlBXaWFmMUw1OFhrb0RYS3htQmdybnVPNVpuSFFubzg?oc=5",
+   "motivo": "Google Notícias não forneceu assinatura de resolução para este link"
+  },
+  {
+   "status": "pendente",
    "titulo": "Tempestades provocadas pelo El Niño podem desencadear crises de asma",
    "fonte": "Band",
    "url": "https://www.band.com.br/saude/tempestades-provocadas-pelo-el-nino-podem-desencadear-crises-de-asma",
@@ -142,20 +156,27 @@
   },
   {
    "status": "pendente",
+   "titulo": "Por que o camarão muitas vezes está envolvido em alergias fatais?",
+   "fonte": "Estadão",
+   "linkGoogle": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPTXRmZDBfNkVlWG5GTk1xM1dQREh5ck5KU3VlR2djeV9uYV9ON19FMkpxSEZiaEpxTU5Hemotd05XWGVVZjFISFJaMUFObHJtc0xYZ3R3Qkx2b2VYMUZLNzh6WTk2dzRybUJ3RWVXM2ZLdEkxOFB3SUxKWEVGcFlYUi1va21tbXkxZW9xenNHdUFfeWptb0I2UnRpc1BTaVNhTkJJTzFZbzdZcDjSAbABQVVfeXFMUE4zbjNqNm5COHJUbHpTVFJ4RFZUalE4YkZxUTNKbS1UYnVKaDZROW1JbE9GSWNNUDBPa3o0ZDJWcDVmd0lDUE55ZFFLc2kwbjA1N25ncm9Qd3NaSGEtSXJSeTEycHBpLTlUWThzOUo1ckMxWHFYVGZuRE1reEVmQjYycnkwUFp5SWktaENjcGQ5YlQ1dDBDZEtqX1VlZEZmS2s1aGduOTh2UkpPM3NkTnU?oc=5",
+   "motivo": "Google Notícias não forneceu assinatura de resolução para este link"
+  },
+  {
+   "status": "pendente",
    "titulo": "Ana Castela aparece com lábios inchados; alergia pode ser confundida com preenchimento?",
    "fonte": "O GLOBO",
    "url": "https://oglobo.globo.com/ela/noticia/2026/11/27/ana-castela-aparece-com-labios-inchados-alergia-pode-ser-confundida-com-preenchimento.ghtml",
    "motivo": "data de publicação não encontrada na página (meta tags ausentes)"
-  },
-  {
-   "status": "pendente",
-   "titulo": "Anafilaxia na infância: quais sinais exigem atenção?",
-   "fonte": "Terra",
-   "linkGoogle": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxPdkZBWmJJeC1sTng0SGpnbEljZENyWDZ0SVVENG9rT0Z1cFdqWkgwdVNVbVdtTG01M2psbDhmSHIyalVtNzJJV3dtWGRNU21hWWp2ZURRR2xSLXV0cTNhQTJVSXVQcklXSlB2aUVPdEZvc2sxV2lULVA3eTUySUR0R2xUb2dnVWdnWWJhZmlnbWFWSExBUFNwTmE5RXM0LVJEdzZxZm4yLUVLTmlESW1veGJheG8yQlhOcjhnNU9Lbk1IdjBXem5FLVJQS1M2akN3cW04NF9OMC1GQnBoTms1NmZicw?oc=5",
-   "motivo": "Google Notícias não forneceu assinatura de resolução para este link"
   }
  ],
  "excluidos": [
+  {
+   "status": "excluido",
+   "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "Além dos espirros: conheça as alergias mais prevalentes no País",
+   "fonte": "Guia da Farmácia",
+   "url": "https://guiadafarmacia.com.br/alem-dos-espirros-conheca-as-alergias-mais-prevalentes-no-pais/"
+  },
   {
    "status": "excluido",
    "motivo": "domínio fora da lista de mídia brasileira",
@@ -173,20 +194,6 @@
   {
    "status": "excluido",
    "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Picada de carrapato pode causar alergia à carne vermelha",
-   "fonte": "RCWTV",
-   "url": "https://www.rcwtv.com.br/noticia/picada-de-carrapato-pode-causar-alergia-a-carne-vermelha"
-  },
-  {
-   "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Dermatite, alergia a picada de mosquito ou mpox? Descubra como diferenciar lesões na pele",
-   "fonte": "Banda B",
-   "url": "https://www.bandab.com.br/saude/dermatite-alergia-a-picada-de-mosquito-ou-mpox-descubra-como-diferenciar-lesoes-na-pele/"
-  },
-  {
-   "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
    "titulo": "Teste de alergia pode prejudicar o tratamento da urticária crônica espontânea",
    "fonte": "Medscape",
    "url": "https://portugues.medscape.com/viewarticle/teste-alergia-pode-prejudicar-tratamento-urtic%C3%A1ria-2026a1001e4o"
@@ -197,13 +204,6 @@
    "titulo": "“É importante sensibilizar a comunidade escolar, os profissionais de saúde e a sociedade em geral para a anafilaxia”",
    "fonte": "News Farma",
    "url": "https://newsfarma.pt/my-especialidades/e-importante-sensibilizar-a-comunidade-escolar-os-profissionais-de-saude-e-a-sociedade-em-geral-para-a-anafilaxia-2/"
-  },
-  {
-   "status": "excluido",
-   "motivo": "publicação fora da janela de 7 dias",
-   "titulo": "Fumo passivo aumenta risco de asma e dermatite em adolescentes",
-   "fonte": "Terra",
-   "url": "https://www.terra.com.br/vida-e-estilo/move-clube/saude/fumo-passivo-aumenta-risco-de-asma-e-dermatite-em-adolescentes,a76d91f65dbbc561dacec20b4fe8b22agtb2oi27.html"
   },
   {
    "status": "excluido",
@@ -221,6 +221,13 @@
   },
   {
    "status": "excluido",
+   "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "Teve uma reação alérgica após comer? Saiba reconhecer os sinais de perigo",
+   "fonte": "Belém.com.br",
+   "url": "https://belem.com.br/noticia/21304/alergia-alimentar-reconhecer-sinais-anafilaxia"
+  },
+  {
+   "status": "excluido",
    "motivo": "veículo estrangeiro",
    "titulo": "O reconhecimento precoce da rinossinusite aguda é crucial para evitar confundi-la com um resfriado comum.",
    "fonte": "Vietnam.vn",
@@ -235,17 +242,10 @@
   },
   {
    "status": "excluido",
-   "motivo": "publicação fora da janela de 7 dias",
-   "titulo": "Cada 1g de sal a mais na dieta aumenta risco de dermatite atópica",
-   "fonte": "Terra",
-   "url": "https://www.terra.com.br/vida-e-estilo/move-clube/saude/cada-1g-de-sal-a-mais-na-dieta-aumenta-risco-de-dermatite-atopica,067b55d46d34556b2092767fb049c1efqmlozo3a.html"
-  },
-  {
-   "status": "excluido",
-   "motivo": "veículo estrangeiro",
-   "titulo": "O frio intenso pode causar acronecrose das extremidades e choque anafilático em pessoas com doenças autoimunes.",
-   "fonte": "Vietnam.vn",
-   "url": "https://www.vietnam.vn/pt/ret-dam-co-the-khien-nguoi-mac-benh-tu-mien-hoai-tu-dau-chi-soc-phan-ve"
+   "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "Tomografia com contraste: por que perguntam sobre alergia, rins e metformina antes do exame",
+   "fonte": "Tua Saúde",
+   "url": "https://www.tuasaude.com/news/2026/12/23/tomografia-contraste-perguntam-sobre-alergia-rins-metformina-antes/"
   },
   {
    "status": "excluido",
@@ -295,6 +295,20 @@
    "titulo": "Angioedema hereditário: lanadelumab aprovado para profilaxia de crises a partir dos 12 anos",
    "fonte": "Vera Health",
    "url": "https://verahealth.ai/pt/news/hereditary-angioedema-lanadelumab-approved-for-attack-prophylaxis-in-ages-12-and"
+  },
+  {
+   "status": "excluido",
+   "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "Tratamento da FMABC permite que crianças com alergia grave voltem a consumir leite",
+   "fonte": "Diário do Grande ABC",
+   "url": "https://www.dgabc.com.br/Noticia/4374443/tratamento-da-fmabc-permite-que-criancas-com-alergia-grave-voltem-a-consumir-leite"
+  },
+  {
+   "status": "excluido",
+   "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "Alergia alimentar na vida adulta: os mitos que podem colocar a saúde em risco",
+   "fonte": "Tua Saúde",
+   "url": "https://www.tuasaude.com/news/2026/12/15/alergia-alimentar-vida-adulta-mitos-podem-colocar-saude/"
   }
  ]
 }
