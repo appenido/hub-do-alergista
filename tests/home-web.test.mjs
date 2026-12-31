@@ -27,12 +27,14 @@ test('as faixas da grade web vão de três a seis colunas', () => {
   assert.match(css,/grid-template-columns:repeat\(var\(--hw-cols\),minmax\(0,1fr\)\)/);
 });
 
-test('CSS e JS da Home têm a mesma versão no HTML e no cache público', () => {
+test('CSS e JS da Home têm a mesma versão no HTML, sem cache offline', () => {
+  const versions=[];
   for (const file of ['home-web.js', 'home-web.css']) {
     const asset = html.split('/' + file + '?v=')[1]?.split('"')[0];
     assert.ok(asset);
-    assert.ok(sw.includes("'" + file + "?v=" + asset + "'"));
-    assert.ok(sw.includes("'/" + file + "'"));
+    versions.push(asset);
   }
+  assert.equal(versions[0],versions[1]);
+  assert.doesNotMatch(sw,/caches\.open|cache\.put|addAll\s*\(/);
   assert.ok(html.indexOf('/home-web.js?') > html.indexOf('/formulas-infantis.js?'));
 });
