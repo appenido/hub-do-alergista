@@ -351,7 +351,28 @@
 
   function normalize(value){return value.replace(/\s+/g,' ').trim();}
 
+  // Traduções médicas revisadas manualmente: não sobrescrever pelo catálogo automático.
+  var medicalEnglishOverrides=Object.freeze({
+  "Agência de Alimentos e Medicamentos dos EUA (FDA) aceita tratamento da DBV para alergia ao amendoim para análise padrão": "The U.S. Food and Drug Agency (FDA) accepts DBV treatment for peanut allergy for standard analysis",
+  "Bula profissional brasileira Hizentra 20% (CSL Behring), administração por bomba subcutânea, reposição de IgG": "Brazilian prescribing information Hizentra 20% (CSL Behring), subcutaneous pump administration, replacement of IgG",
+  "Bula profissional brasileira ↗": "Brazilian prescribing information",
+  "Bula profissional, seção 8": "prescribing information, section 8",
+  "GAMMAKED 10% — bula profissional FDA/DailyMed, indicação de imunodeficiência primária; confirmar registro e bula brasileira": "GAMMAKED 10% — FDA/DailyMed prescribing information, indication of primary immunodeficiency; confirm Brazilian registration and prescribing information",
+  "Homem é preso após enviar carta com pasta de amendoim para mulher alérgica nos Estados Unidos": "Man arrested after sending a letter with peanut butter to an allergic woman in the United States",
+  "Ig Vena 50 mg/mL — bula profissional brasileira aprovada pela Anvisa em 15/09/2023, seção 8 (Modo de administração); registro 1.7577.0002": "Ig Vena 50 mg/mL — Brazilian prescribing information approved by Anvisa in 15/09/2023, section 8 (Management mode); record 1.7577.0002",
+  "Imunoglobulin 50 mg/mL — bula profissional brasileira da Blau Farmacêutica, seção 8 (Posologia e modo de usar); registro 1.1637.0044": "Immunoglobulin 50 mg/mL — Blau Farmacêutica prescribing information, section 8 (Posology and mode of use); record 1.1637.0044",
+  "Joana Patrício tem duas canetas de adrenalina para o caso de uma reacção alérgica grave": "Joana Patrício has two epinephrine auto-injectors for a serious allergic reaction",
+  "Mais de um terço dos bebês diagnosticados com alergia ao amendoim não apresentou reação em novo teste": "More than a third of babies diagnosed with peanut allergy did not show any reaction in new test",
+  "Maltose 100 mg/mL, sódio 3 mmol/L, IgA até 50 µg/mL; risco de resultados falsamente elevados de glicemia com métodos GDH-PQQ e relacionados por aproximadamente 15 horas. Fonte: bula profissional aprovada em 15/09/2023, seções 5, 6 e 8.": "Maltosis 100 mg/mL, sodium 3 mmol/L, IgA until 50 µg/mL; Risk of falsely high blood glucose with GDH-PQQ methods and related for approximately 15 hours. Source: prescribing information approved in 15/09/2023, sections 5, 6 and 8.",
+  "Maltose 100 mg/mL; IgA menor que 100 µg/mL. Atenção ao risco renal e à interferência da maltose em métodos de glicemia. Fonte: bula profissional da Blau, seção 8.": "Maltose 100 mg/mL; IgA less than 100 µg/mL. Attention to renal risk and the interference of maltosis in blood glucose methods. Source: Blau's prescribing information, section 8.",
+  "Movido por vingança: homem é preso nos EUA acusado de enviar cartão com amendoim a mulher com alergia grave": "Move for revenge: Man arrested in the US accused of sending a card with peanut to a woman with severe allergy",
+  "Reação com falta de ar, vômitos repetidos ou desmaio após comer é anafilaxia: procure emergência.": "A reaction involving shortness of breath, repeated vomiting or fainting after eating is anaphylaxis: seek emergency care.",
+  "Tégéline 5% — bula profissional brasileira histórica (LFB); validar edição atual": "Tegéline 5% — Brazilian historical prescribing information (LFB); validate current edition",
+  "• Tontura intensa ou desmaio": "• Severe dizziness or fainting"
+});
+
   function translatedPhrase(source){
+    if(language==='en'&&Object.hasOwn(medicalEnglishOverrides,source))return medicalEnglishOverrides[source];
     var label=labels[source];
     var catalog=catalogs[language];
     if(label)return label[language];
