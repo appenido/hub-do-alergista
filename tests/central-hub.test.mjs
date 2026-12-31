@@ -11,7 +11,8 @@ const html=load('index.html'),admin=load('central-hub.html'),
 test('PWA instala telemetria somente no cliente principal, não em formulários clínicos',()=>{
   const assets=html.match(/src="\/(analytics-client\.js\?v=[0-9a-z-]+)"/)?.[1];
   assert.ok(assets,'cliente de métricas deve existir no Hub');
-  assert.ok(sw.includes(assets),'service worker deve armazenar a versão atual');
+  assert.doesNotMatch(sw,/caches\.open|cache\.put|addAll\s*\(/);
+  for(const path of ['score-paciente.html','uct-paciente.html','snot22-paciente.html','uas7-paciente.html'])assert.doesNotMatch(load(path),/analytics-client\.js/);
   assert.match(events,/CHOICE_KEY='hub_analytics_choice_v2'/);
   assert.match(events,/escolha\(\)==='sim'/);
   assert.match(events,/if\(!enabled/);
