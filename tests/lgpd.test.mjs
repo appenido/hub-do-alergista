@@ -5,7 +5,8 @@ const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 test('formularios clínicos não entram no cache offline',()=>{
  const sw=read('sw.js');
  assert.doesNotMatch(sw,/['"]\/?(?:uct|snot22|uas7)-paciente\.html['"]/);
- assert.match(sw,/const CACHE\s*=\s*['\"]hub-alergista-v\d+[-\w]*['\"]/);
+ assert.match(sw,/caches\.delete/);
+ assert.doesNotMatch(sw,/caches\.open|cache\.put|addAll\s*\(/);
 });
 test('proteção de identidade no backend de IA',()=>{
  const f=read('functions/ia.js');
@@ -14,7 +15,10 @@ test('proteção de identidade no backend de IA',()=>{
 });
 test('autenticação e sessões clínicas sem enumeração',()=>{
  const f=read('lgpd-runtime.js');
- assert.match(f,/sessionStorage\.setItem\(AUTH/);
+ const middleware=read('functions/_middleware.js');
+ assert.match(middleware,/HttpOnly; Secure; SameSite=Lax/);
+ assert.match(middleware,/private, no-store/);
+ assert.doesNotMatch(read('acesso.js'),/localStorage|sessionStorage/);
  assert.match(f,/Registro clínico de pacientes desativado no Hub/);
  assert.match(f,/window\._scoreRpc=function\(\)\{return Promise\.reject/);
  const sql=read('supabase/migrations/20261104_lgpd_clinical_security.sql');
