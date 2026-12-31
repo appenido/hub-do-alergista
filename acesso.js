@@ -38,9 +38,10 @@ function show(id,desc){
    $('verify').reset();
    $('intro').textContent=desc||email;
  }else $('intro').textContent=desc||subtitle;
- $('steps').hidden=!n;
- $('step').textContent='ETAPA '+n+' DE 3';
- document.querySelectorAll('#steps i').forEach((i,k)=>i.classList.toggle('done',k<n));
+ const etapaValida=Number.isInteger(n)&&n>=1&&n<=3;
+ $('steps').hidden=!etapaValida;
+ $('step').textContent=etapaValida?'ETAPA '+n+' DE 3':'';
+ document.querySelectorAll('#steps i').forEach((i,k)=>i.classList.toggle('done',etapaValida&&k<n));
  if(['signup','recover','login'].includes(id))$(id).elements.email.value=email;
  notice(); $('title').focus({preventScroll:true});window.scrollTo(0,0);
 }
