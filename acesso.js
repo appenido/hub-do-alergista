@@ -145,7 +145,7 @@ async function auth(action,payload,bearer){
  throw Error('Não foi possível concluir a solicitação. Confira os dados e tente novamente mais tarde.');
 }
 async function api(action,body={}){
- const res=await fetch('/hub-conta',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,...body}),cache:'no-store',signal:AbortSignal.timeout(30000)});
+ const res=await fetch('/hub-conta',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,...body}),credentials:'same-origin',referrerPolicy:'origin',cache:'no-store',signal:AbortSignal.timeout(30000)});
  if(res.status===401){
    if(action==='perfil')return null;
    show('login');throw Error('Entre novamente para continuar.');

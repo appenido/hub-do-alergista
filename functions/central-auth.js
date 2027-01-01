@@ -77,7 +77,7 @@ function safeToken(resultBody){
 }
 function requestAllowed(request){
  const url=new URL(request.url),origin=request.headers.get('Origin'),site=request.headers.get('Sec-Fetch-Site');
- return (origin===url.origin || (!origin&&site==='same-origin')) &&
+ return (origin===url.origin || ((!origin||origin==='null')&&site==='same-origin')) &&
  (!site||site==='same-origin') &&
  /^application\/json(?:;|$)/i.test(request.headers.get('Content-Type')||'');
 }

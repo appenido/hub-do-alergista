@@ -10,11 +10,11 @@ const adminId='e2517a2c-9509-4af1-81d3-607473421e3a';
 const jwt='a'.repeat(96);
 const freshToken={access_token:jwt,refresh_token:'rotated-token',expires_in:3600};
 const ok=data=>({ok:true,status:200,json:async()=>data});
-const request=(body,cookie='',origin='https://hubdoalergista.pages.dev')=>({
+const request=(body,cookie='',origin='https://hubdoalergista.pages.dev',site='same-origin')=>({
  url:'https://hubdoalergista.pages.dev/central-auth',
  headers:{get(key){return ({
   origin,
-  'sec-fetch-site':'same-origin',
+  'sec-fetch-site':site,
   'content-type':'application/json',
   'content-length':'250',
   cookie
@@ -105,6 +105,8 @@ test('origem de outro domínio e métodos incorretos são negados',async()=>{
  });
  assert.equal(response.status,403);
  assert.equal((await handler.onRequestGet()).status,405);
+ assert.equal((await handler.onRequestPost({request:request({action:'resume'},'','null','cross-site'),env:{}})).status,403);
+ assert.equal((await handler.onRequestPost({request:request({action:'resume'},'','null','same-origin'),env:{}})).status,401);
 });
 test('Central usa política restritiva de scripts e não permite exibir dentro de outra página',()=>{
  assert.match(policy,/\/central-hub\.html[\s\S]*script-src 'self' https:\/\/cdn\.jsdelivr\.net/);

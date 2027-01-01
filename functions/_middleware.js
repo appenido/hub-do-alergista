@@ -7,6 +7,8 @@ const privateHeaders = {'Cache-Control':'private, no-store','Vary':'Cookie','Ref
   'X-Frame-Options':'DENY','X-Content-Type-Options':'nosniff'};
 const fields = 'nome telefone estudante area outra_area crm uf_crm especialista especialidade possui_rqe rqe cep logradouro numero complemento bairro cidade uf'.split(' ');
 const publicPage = /^\/(?:acesso|termos|privacidade|instalar|(?:uct|snot22|score|uas7)-paciente)(?:\.html)?$/;
+// A Central tem autenticação própria; somente a interface sem dados e o endpoint que valida o papel de administrador ficam acessíveis antes do login.
+const centralAssets = new Set(['/central-hub.js','/central-hub.css','/central-home.js','/central-inteligencia.js','/central-saude.js','/central-cadastros.js','/central-cadastros.css']);
 const publicAssets = new Set(['/acesso.css','/acesso.js','/sw.js','/logo-premium-192.png','/logo-premium-512.webp',
   '/assets/logo-hub.webp','/desktop-universal.css','/hub-i18n.css','/hub-i18n.js','/scores-qr-data.js',
   '/scores-qr-common.js','/scores-qr-paciente.js','/uas7-diario.css','/uas7-paciente.js','/manifest.json','/manifest.webmanifest']);
@@ -44,7 +46,7 @@ function sessionCookies(res,session) {
 }
 function read(request,name) {
   const item = (request.headers.get('Cookie')||'').split(';').map(x=>x.trim()).find(x=>x.startsWith(name+'='));
-  return item ? decodeURIComponent(item.slice(name.length+1)) : '';
+  try{return item ? decodeURIComponent(item.slice(name.length+1)) : '';}catch{return '';}
 }
 async function call(path,access,body,extra={}) {
   const headers = {apikey:key,'Content-Type':'application/json',...extra};
@@ -83,6 +85,13 @@ async function profile(access,user,full=false) {
   if(!res.ok) throw Error('profile');
   return (await res.json())[0] || null;
 }
+function sameOrigin(request,url){
+  const origin=request.headers.get('Origin'),site=request.headers.get('Sec-Fetch-Site');
+  // Referrer-Policy: no-referrer pode produzir Origin: null em POSTs da própria página.
+  // Fetch Metadata é definido pelo navegador, e não pode ser forjado por JS de outra origem.
+  if(site && site!=='same-origin')return false;
+  return origin===url.origin || ((!origin||origin==='null')&&site==='same-origin');
+}
 async function handle({request,next,waitUntil}) {
   const url=new URL(request.url);
   const path=url.pathname;
@@ -91,14 +100,19 @@ async function handle({request,next,waitUntil}) {
     return new Response(null,{status:302,headers:{...privateHeaders,Location:'/acesso'+url.search}});
   }
   if(publicPage.test(path))return next();
-  if(publicAssets.has(path)){
+  if(path==='/central-auth')return next(); // O endpoint aplica sua própria proteção CSRF e autorização de administrador.
+  if(/^\/central-hub(?:\.html)?$/.test(path)){
+    if(!['GET','HEAD'].includes(request.method))return json({},405);
+    return protectedContent(next);
+  }
+  if(publicAssets.has(path)||centralAssets.has(path)){
     const asset=await next();
     return /text\/html/i.test(asset.headers.get('Content-Type')||'')?new Response(null,{status:404}):asset;
   }
   const assetRequest=request.method==='GET' && /\.(?:js|css|json|svg|png|jpe?g|webp|ico|woff2?|mp4|webm|pdf|gif)$/i.test(path);
   let data={};
   if(api){
-    if(request.method!=='POST' || request.headers.get('Origin')!==url.origin ||
+    if(request.method!=='POST' || !sameOrigin(request,url) ||
        !/^application\/json(?:;|$)/i.test(request.headers.get('Content-Type')||''))return json({},403);
     const raw=await request.text();
     if(raw.length>16000) return json({},413);

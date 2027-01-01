@@ -22,6 +22,7 @@ assert(nextSteps.includes('autocomplete="one-time-code"'));
 const site='https://hub.example';
 const valid='__Host-hub_acesso=simulado';
 let complete=false;
+const sample={nome:'Cadastro Teste',telefone:'31900000000',estudante:true,area:'Medicina',cep:'30100000',logradouro:'Rua Teste',numero:'1',bairro:'Centro',cidade:'Belo Horizonte',uf:'MG'};
 globalThis.fetch=async (url,{headers,body,redirect,signal})=>{
  assert.equal(redirect,'manual');
  assert(signal instanceof AbortSignal);
@@ -35,14 +36,14 @@ globalThis.fetch=async (url,{headers,body,redirect,signal})=>{
    assert.equal(JSON.parse(body).usuario,'exemplo');
    complete=true;return new Response(null,{status:204});
   }
-  return Response.json(complete?[{usuario:'exemplo'}]:[]);
+  return Response.json(complete?[{usuario:'exemplo',...sample}]:[]);
  }
  if(url.includes('logout'))return new Response(null,{status:204});
  throw Error('Requisição inesperada');
 };
-function request(path,cookie='',data,origin=site){
+function request(path,cookie='',data,origin=site,fetchSite='same-origin'){
  return onRequest({
-  request:new Request(site+path,{method:data?'POST':'GET',headers:{Cookie:cookie,Origin:origin,'Content-Type':'application/json'},body:JSON.stringify(data)}),
+  request:new Request(site+path,{method:data?'POST':'GET',headers:{Cookie:cookie,Origin:origin,'Sec-Fetch-Site':fetchSite,'Content-Type':'application/json'},body:JSON.stringify(data)}),
   next:async()=>new Response('painel',{headers:{'Content-Type':'text/html'}}),waitUntil:()=>{}
  });
 }
@@ -55,6 +56,12 @@ for(const path of ['/acesso','/privacidade','/termos','/score-paciente.html','/u
 assert.equal((await request('/hub-conta','',{action:'estado'})).status,401);
 assert.equal((await request('/medicamentos-catalogo.js')).status,401);
 assert.equal((await request('/hub-conta',valid,{action:'estado'},'https://externo.example')).status,403);
+assert.equal((await request('/hub-conta','',{action:'perfil'},'null')).status,401);
+assert.equal((await request('/hub-conta','',{action:'perfil'},'null','cross-site')).status,403);
+assert.equal((await request('/hub-conta','',{action:'perfil'},site,'cross-site')).status,403);
+assert.equal((await request('/central-hub')).status,200);
+assert.equal((await request('/central-auth','',{action:'resume'})).status,200); // encaminha ao handler próprio; testado em central-exclusiva
+assert.equal((await request('/hub-conta','__Host-hub_acesso=%invalid',{action:'perfil'})).status,401);
 assert.equal((await request('/hub-conta','',{action:'entrar',access_token:'redirecionado',refresh_token:'x'})).status,503);
 assert.equal((await request('/hub-conta','',{action:'entrar',access_token:'invalido',refresh_token:'x'})).status,401);
 const session=await request('/hub-conta','',{action:'entrar',access_token:'simulado',refresh_token:'r'});
@@ -62,7 +69,8 @@ assert.equal(session.status,200);assert.equal((await session.json()).completo,fa
 for(const c of session.headers.getSetCookie())assert.match(c,/HttpOnly; Secure; SameSite=Lax/);
 assert.equal((await request('/',valid)).status,302);
 assert.equal((await request('/hub-conta',valid,{action:'salvar',uid:'outro'})).status,401);
-assert.equal((await request('/hub-conta',valid,{action:'salvar',uid:'exemplo',perfil:{usuario:'outro'}})).status,200);
+assert.equal((await request('/hub-conta',valid,{action:'salvar',uid:'exemplo',perfil:{usuario:'outro'}})).status,422);
+assert.equal((await request('/hub-conta',valid,{action:'salvar',uid:'exemplo',perfil:{...sample,usuario:'outro'}})).status,200);
 const authorized=await request('/',valid);
 assert.equal(await authorized.text(),'painel');
 assert.match(authorized.headers.get('Cache-Control'),/no-store/);
