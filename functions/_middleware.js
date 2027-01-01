@@ -1,3 +1,4 @@
+import {enabled as billingEnabled,accessPaid,billingAction,handleWebhook,setupWebhook} from '../lib/hub-billing.mjs';
 // Hub do Alergista • sessão separada da Central. Nunca registrar cookies ou formulários.
 const base = 'https://jpdtqtenlivxgjkyizcg.supabase.co';
 const key = 'sb_publishable_CzAI8BUm2Po7CfobLlxv8A_NtuTil8j';
@@ -9,7 +10,7 @@ const fields = 'nome telefone estudante area outra_area crm uf_crm especialista 
 const publicPage = /^\/(?:acesso|termos|privacidade|instalar|(?:uct|snot22|score|uas7)-paciente)(?:\.html)?$/;
 // A Central tem autenticação própria; somente a interface sem dados e o endpoint que valida o papel de administrador ficam acessíveis antes do login.
 const centralAssets = new Set(['/central-hub.js','/central-hub.css','/central-home.js','/central-inteligencia.js','/central-saude.js','/central-cadastros.js','/central-cadastros.css']);
-const publicAssets = new Set(['/acesso.css','/acesso.js','/sw.js','/logo-premium-192.png','/logo-premium-512.webp',
+const publicAssets = new Set(['/acesso.css','/acesso.js','/sw.js','/logo-premium-192.png','/logo-premium-512.webp','/assinatura.js',
   '/assets/logo-hub.webp','/desktop-universal.css','/hub-i18n.css','/hub-i18n.js','/scores-qr-data.js',
   '/scores-qr-common.js','/scores-qr-paciente.js','/uas7-diario.css','/uas7-paciente.js','/manifest.json','/manifest.webmanifest']);
 // Reutiliza a validação por até 30 segundos apenas para arquivos estáticos da mesma sessão.
@@ -92,10 +93,25 @@ function sameOrigin(request,url){
   if(site && site!=='same-origin')return false;
   return origin===url.origin || ((!origin||origin==='null')&&site==='same-origin');
 }
-async function handle({request,next,waitUntil}) {
+async function billingAllowed(access,user){
+ const [subs,roles]=await Promise.all([call('/rest/v1/hub_subscriptions?user_id=eq.'+encodeURIComponent(user.id)+'&select=plan_code,status,current_period_ends_at',access),call('/rest/v1/hub_admin_roles?user_id=eq.'+encodeURIComponent(user.id)+'&select=user_id',access)]);
+ if(!subs.ok||!roles.ok)throw Error('billing');
+ return (await roles.json()).some(r=>r.user_id===user.id)||accessPaid((await subs.json())[0]);
+}
+async function handle({request,next,waitUntil,env={}}) {
   const url=new URL(request.url);
   const path=url.pathname;
   const api=path==='/hub-conta';
+  const subscriptionPage=/^\/assinatura(?:\.html)?$/.test(path);
+  if(path==='/asaas-webhook')return handleWebhook(request,env);
+  if(path==='/hub-billing-admin'){
+   if(request.method!=='POST'||!sameOrigin(request,url))return json({},403);
+   const jwt=(request.headers.get('Authorization')||'').replace(/^Bearer /,'');
+   const user=await account(jwt);if(!user)return json({},401);
+   const roles=await call('/rest/v1/hub_admin_roles?select=user_id&user_id=eq.'+encodeURIComponent(user.id),jwt);
+   if(!roles.ok||!(await roles.json()).some(r=>r.user_id===user.id))return json({},403);
+   return setupWebhook(env,user.email);
+  }
   if(path==='/' && url.searchParams.has('token_hash')){
     return new Response(null,{status:302,headers:{...privateHeaders,Location:'/acesso'+url.search}});
   }
@@ -145,6 +161,10 @@ async function handle({request,next,waitUntil}) {
   const redirect=()=>new Response(null,{status:302,headers:{...privateHeaders,Location:'/acesso'}});
   if(!user)return api||assetRequest?json({},401):request.method==='GET'||request.method==='HEAD'?redirect():json({},401);
   if(api){
+    if(['billing-status','billing-start','billing-sync','billing-cancel'].includes(data.action)){
+      if(!completeProfile(await profile(access,user)))return wrap(json({erro:'Conclua seu cadastro.'},403));
+      return wrap(await billingAction(env,user,data.action,data.consent));
+    }
     if(data.action==='privacidade'){
       if(!['acesso_correcao','exclusao'].includes(data.tipo))return json({},400);
       const result=await call('/rest/v1/rpc/privacy_submit_request',access,{p_kind:data.tipo});
@@ -162,9 +182,13 @@ async function handle({request,next,waitUntil}) {
     if(!['entrar','estado','perfil'].includes(data.action))return json({},400);
     const full=data.action==='perfil';
     const existing=await profile(access,user,full);
-    return wrap(json({completo:completeProfile(existing),perfil:full?existing:undefined,email:full?user.email:undefined,id:user.id}));
+    const completo=completeProfile(existing);
+    const assinaturaNecessaria=completo&&billingEnabled(env)&&!await billingAllowed(access,user);
+    return wrap(json({completo,assinaturaNecessaria,perfil:full?existing:undefined,email:full?user.email:undefined,id:user.id}));
   }
   if(!completeProfile(await profile(access,user)))return wrap(request.method==='GET'?redirect():json({},403));
+  if(subscriptionPage&&['GET','HEAD'].includes(request.method))return wrap(await protectedContent(next));
+  if(billingEnabled(env)&&!await billingAllowed(access,user))return wrap(!assetRequest&&['GET','HEAD'].includes(request.method)?new Response(null,{status:302,headers:{...privateHeaders,Location:'/assinatura'}}):json({},403));
   await remember(access);
   return wrap(await protectedContent(next));
 }

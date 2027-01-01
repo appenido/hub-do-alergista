@@ -18,6 +18,7 @@ function limpar(){
   access=null;expiresAt=0;refreshPromise=null;
   admin=false;report=null;mapSessions=[];mapFiltered=[];mapGroups=[];
   delete window.hubCentralRequest;
+  delete window.hubBillingSetup;
   window.dispatchEvent(new CustomEvent('hub:central-logout'));
   if(geoMap){geoMap.remove();geoMap=null;mapLayer=null;}
   el('dashboard').hidden=true;el('authPanel').hidden=false;el('logout').hidden=true;
@@ -79,6 +80,10 @@ async function verificar(){
     localStorage.setItem('hub_analytics_choice_v2','nao');
   }catch(_){}
   window.hubCentralRequest=supa;
+  window.hubBillingSetup=async()=>{
+   const response=await fetch('/hub-billing-admin',{method:'POST',credentials:'same-origin',headers:{Authorization:'Bearer '+await token(),'Content-Type':'application/json'},body:'{}',cache:'no-store'});
+   const data=await response.json();if(!response.ok)throw Error(data.erro||'Integração indisponível.');return data;
+  };
   el('authPanel').hidden=true;el('dashboard').hidden=false;el('logout').hidden=false;
   el('loginError').textContent='';
   await carregar();

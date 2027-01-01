@@ -31,9 +31,13 @@
       if(!res.ok)throw Error();
       const state=await res.json();
       if(!state.completo||!state.id)throw Error();
+      if(state.assinaturaNecessaria){lock();location.replace('/assinatura');return;}
       if(window.hubContaId&&window.hubContaId!==state.id){clearTab();location.reload();return;}
       window.hubContaId=state.id;
-      if(!leaving)html.classList.add('hub-auth-ok');
+      if(!leaving){html.classList.add('hub-auth-ok');
+      const logoutButton=document.querySelector('button[onclick="fazerLogout()"]');
+      if(logoutButton&&!document.getElementById('hub-plan-link')){const link=document.createElement('a');link.id='hub-plan-link';link.href='/assinatura';link.textContent='Minha assinatura';link.style.cssText='display:block;color:#115568;text-decoration:underline;margin-bottom:6px';logoutButton.before(link);}
+      }
     }catch{lock();enter();}
     finally{checking=false;}
   }
