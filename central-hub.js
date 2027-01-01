@@ -87,6 +87,11 @@ async function verificar(){
   el('authPanel').hidden=true;el('dashboard').hidden=false;el('logout').hidden=false;
   el('loginError').textContent='';
   await carregar();
+  // Automatically provision only after the administrator's role has been verified.
+  const target=el('regBillingStatus');
+  if(target&&window.hubBillingSetup){target.textContent='Verificando integração financeira…';
+    window.hubBillingSetup().then(d=>{if(admin)target.textContent=d.enabled?'Assinaturas habilitadas.':'Configuração financeira pendente.';}).catch(e=>{if(admin)target.textContent=e.message;});
+  }
 }
 async function login(e){
   e.preventDefault();

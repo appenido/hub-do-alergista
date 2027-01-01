@@ -31,6 +31,7 @@ globalThis.fetch=async (url,{headers,body,redirect,signal})=>{
   ?Response.json({id:'exemplo',email:'teste@example.invalid',email_confirmed_at:'2026-12-01'})
   :Response.json({},{status:401});
  if(url.includes('grant_type=refresh_token'))return Response.json({access_token:'simulado',refresh_token:'rotativo'});
+ if(url.endsWith('/rpc/hub_billing_rollout'))return Response.json(false);
  if(url.includes('/hub_perfis')){
   if(body){
    assert.equal(JSON.parse(body).usuario,'exemplo');
