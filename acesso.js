@@ -14,8 +14,8 @@ const labels={
  verify:['Como continuar','Escolha a opção adequada para o seu e-mail.',1],
  recover:['Recupere sua senha','Informe seu e-mail para receber um link de recuperação.'],
  reset:['Defina uma nova senha','Use uma senha diferente da anterior.'],
- profile:['Seu perfil','Informe seus dados de contato e sua área de atuação.',2],
- address:['Seu endereço','Informe seu endereço profissional ou, se for estudante, o endereço da instituição de ensino.',3]
+ profile:['Complete seu cadastro','Nome completo, telefone e profissão são obrigatórios para acessar o Hub.',2],
+ address:['Complete sua localização','Informe o endereço profissional ou da instituição de ensino. O acesso só será liberado após concluir o cadastro.',3]
 };
 let email='',recovery='',busy=false,uid='';
 function notice(text='',ok=false){
@@ -160,7 +160,9 @@ async function start({access_token,refresh_token}){
  const state=await api('entrar',{access_token,refresh_token});
  uid=state.id;
  if(state.completo)return openHub();
- show('profile');
+ const saved=await api('perfil');
+ if(saved)return hydrate(saved);
+ throw Error('Não foi possível verificar o cadastro. Entre novamente.');
 }
 function hydrate(state){
  uid=state.id;
@@ -169,7 +171,7 @@ function hydrate(state){
   if(el&&value!==null)el.value=String(value);
  }
  conditional();
- show('profile','Conta de '+state.email+'. Confira seus dados para continuar.');
+ show('profile','E-mail confirmado: '+state.email+'. Complete todos os dados obrigatórios para acessar o Hub.');
 }
 async function run(fn){
  if(busy)return;
@@ -208,12 +210,17 @@ async function submit(form){
    recovery='';form.reset();show('login');return notice('Senha alterada. Entre com a nova senha.',true);
  case 'profile':return show('address');
  case 'address':{
+   if(!$('profile').checkValidity()){show('profile');validate($('profile'));return;}
    const perfil={...Object.fromEntries(new FormData($('profile'))),...data};
    for(const k of Object.keys(perfil))perfil[k]=perfil[k].trim()||null;
    for(const k of ['telefone','cep'])perfil[k]=perfil[k].replace(/\D/g,'');
    for(const k of ['estudante','especialista','possui_rqe'])if(k in perfil)perfil[k]=perfil[k]==='true';
    if(!perfil.estudante&&perfil.area==='Medicina'&&!perfil.especialista)perfil.possui_rqe=false;
-   await api('salvar',{perfil,uid});return openHub();
+   const saved=await api('salvar',{perfil,uid});
+   if(!saved?.ok)throw Error('Não foi possível salvar o cadastro.');
+   const checked=await api('estado');
+   if(!checked?.completo||checked.id!==uid)throw Error('Cadastro incompleto. Confira todos os dados obrigatórios.');
+   return openHub();
  }
  }
 }
