@@ -107,12 +107,16 @@ async function billingBootstrap(request,env){
  if(request.method!=='POST'||new URL(request.url).origin!=='https://hubdoalergista.pages.dev')return json({},403);
  const token=request.headers.get('x-hub-setup-token')||'';
  if(!/^[a-f0-9]{64}$/.test(token))return json({},401);
- const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(token))),b=>b.toString(16).padStart(2,'0')).join('');
+ let digest;
+ try{digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(token))),b=>b.toString(16).padStart(2,'0')).join('');}catch{return json({stage:'digest'},503);}
  if(digest!=='2ac9bedee3ab8c38048e7fe79d2f5acb19a624952578eb54464ce3c6c07a373a')return json({},401);
  if(!env.ASAAS_API_KEY)return json({ok:false,stage:'missing_cloudflare_secret'},503);
- const res=await fetch(BILLING_EDGE+'/bootstrap',{method:'POST',headers:{'x-hub-setup-token':token,'Content-Type':'application/json'},body:JSON.stringify({key:env.ASAAS_API_KEY}),redirect:'error',cache:'no-store',signal:AbortSignal.timeout(45000)});
+ const controller=new AbortController(), timer=setTimeout(()=>controller.abort(),45000);
+ try{
+ const res=await fetch(BILLING_EDGE+'/bootstrap',{method:'POST',headers:{'x-hub-setup-token':token,'apikey':key,'Content-Type':'application/json'},body:JSON.stringify({key:env.ASAAS_API_KEY}),redirect:'manual',signal:controller.signal});
  const d=await res.json().catch(()=>({}));
- return json({ok:d.ok===true,stage:d.stage||null,ready:d.ready===true,providerStatus:d.providerStatus||null},res.status);
+ return json({ok:d.ok===true,stage:d.stage||'edge_response',ready:d.ready===true,providerStatus:d.providerStatus||null,edgeStatus:res.status},res.status);
+ }catch{return json({ok:false,stage:'server_transport'},503);}finally{clearTimeout(timer);}
 }
 
 async function handle({request,next,waitUntil,env={}}) {
