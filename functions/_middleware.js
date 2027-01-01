@@ -1,4 +1,4 @@
-import {enabled as billingEnabled,accessPaid,billingAction,handleWebhook,setupWebhook} from '../lib/hub-billing.mjs';
+import {enabled as billingEnabled,accessPaid} from '../lib/hub-billing.mjs';
 // Hub do Alergista • sessão separada da Central. Nunca registrar cookies ou formulários.
 const base = 'https://jpdtqtenlivxgjkyizcg.supabase.co';
 const key = 'sb_publishable_CzAI8BUm2Po7CfobLlxv8A_NtuTil8j';
@@ -98,19 +98,37 @@ async function billingAllowed(access,user){
  if(!subs.ok||!roles.ok)throw Error('billing');
  return (await roles.json()).some(r=>r.user_id===user.id)||accessPaid((await subs.json())[0]);
 }
+// Temporary one-time handoff: no secrets in the response or repo.
+const BILLING_EDGE=base+'/functions/v1/hub-billing';
+async function billingEdge(route,jwt,body){
+ return fetch(BILLING_EDGE+'/'+route,{method:'POST',headers:{apikey:key,Authorization:'Bearer '+jwt,'Content-Type':'application/json'},body:JSON.stringify(body),redirect:'error',cache:'no-store',signal:AbortSignal.timeout(25000)});
+}
+async function billingBootstrap(request,env){
+ if(request.method!=='POST'||new URL(request.url).origin!=='https://hubdoalergista.pages.dev')return json({},403);
+ const token=request.headers.get('x-hub-setup-token')||'';
+ if(!/^[a-f0-9]{64}$/.test(token))return json({},401);
+ const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(token))),b=>b.toString(16).padStart(2,'0')).join('');
+ if(digest!=='2ac9bedee3ab8c38048e7fe79d2f5acb19a624952578eb54464ce3c6c07a373a')return json({},401);
+ if(!env.ASAAS_API_KEY)return json({ok:false,stage:'missing_cloudflare_secret'},503);
+ const res=await fetch(BILLING_EDGE+'/bootstrap',{method:'POST',headers:{'x-hub-setup-token':token,'Content-Type':'application/json'},body:JSON.stringify({key:env.ASAAS_API_KEY}),redirect:'error',cache:'no-store',signal:AbortSignal.timeout(45000)});
+ const d=await res.json().catch(()=>({}));
+ return json({ok:d.ok===true,stage:d.stage||null,ready:d.ready===true,providerStatus:d.providerStatus||null},res.status);
+}
+
 async function handle({request,next,waitUntil,env={}}) {
   const url=new URL(request.url);
   const path=url.pathname;
   const api=path==='/hub-conta';
   const subscriptionPage=/^\/assinatura(?:\.html)?$/.test(path);
-  if(path==='/asaas-webhook')return handleWebhook(request,env);
+  if(path==='/hub-billing-bootstrap')return billingBootstrap(request,env);
+  if(path==='/asaas-webhook')return json({},410);
   if(path==='/hub-billing-admin'){
    if(request.method!=='POST'||!sameOrigin(request,url))return json({},403);
    const jwt=(request.headers.get('Authorization')||'').replace(/^Bearer /,'');
    const user=await account(jwt);if(!user)return json({},401);
    const roles=await call('/rest/v1/hub_admin_roles?select=user_id&user_id=eq.'+encodeURIComponent(user.id),jwt);
    if(!roles.ok||!(await roles.json()).some(r=>r.user_id===user.id))return json({},403);
-   return setupWebhook(env,user.email);
+   return billingEdge('setup',jwt,{});
   }
   if(path==='/' && url.searchParams.has('token_hash')){
     return new Response(null,{status:302,headers:{...privateHeaders,Location:'/acesso'+url.search}});
@@ -163,7 +181,7 @@ async function handle({request,next,waitUntil,env={}}) {
   if(api){
     if(['billing-status','billing-start','billing-sync','billing-cancel'].includes(data.action)){
       if(!completeProfile(await profile(access,user)))return wrap(json({erro:'Conclua seu cadastro.'},403));
-      return wrap(await billingAction(env,user,data.action,data.consent));
+      return wrap(await billingEdge('action',access,{action:data.action,consent:data.consent}));
     }
     if(data.action==='privacidade'){
       if(!['acesso_correcao','exclusao'].includes(data.tipo))return json({},400);
