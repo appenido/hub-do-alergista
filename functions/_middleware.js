@@ -67,8 +67,19 @@ async function account(access) {
   const user = await res.json();
   return user.id && user.email_confirmed_at && user.email && !user.is_anonymous ? user : null;
 }
+function completeProfile(p) {
+  if(!p)return false;
+  const required=['nome','telefone','area','cep','logradouro','numero','bairro','cidade','uf'];
+  if(!required.every(k=>typeof p[k]==='string'&&p[k].trim().length>0))return false;
+  if(typeof p.estudante!=='boolean')return false;
+  if(p.area==='Outra'&&!(p.outra_area||'').trim())return false;
+  if(!p.estudante&&typeof p.especialista!=='boolean')return false;
+  if(p.especialista&&!(p.especialidade||'').trim())return false;
+  if(!p.estudante&&p.area==='Medicina'&&(!p.crm||!p.uf_crm||typeof p.possui_rqe!=='boolean'||(p.possui_rqe&&!p.rqe)))return false;
+  return true;
+}
 async function profile(access,user,full=false) {
-  const res=await call('/rest/v1/hub_perfis?usuario=eq.'+encodeURIComponent(user.id)+'&select='+(full?'*':'usuario'),access);
+  const res=await call('/rest/v1/hub_perfis?usuario=eq.'+encodeURIComponent(user.id)+'&select='+(full?'*':fields.join(',')),access);
   if(!res.ok) throw Error('profile');
   return (await res.json())[0] || null;
 }
@@ -129,6 +140,7 @@ async function handle({request,next,waitUntil}) {
       if(data.uid!==user.id)return json({},401);
       const row=Object.fromEntries(fields.map(k=>[k,data.perfil?.[k]??null]));
       if(Object.values(row).some(v=>v!==null && !['boolean','string'].includes(typeof v)))return json({},400);
+      if(!completeProfile(row))return wrap(json({erro:'Preencha todos os dados obrigatórios.'},422));
       const res=await call('/rest/v1/hub_perfis?on_conflict=usuario',access,{...row,usuario:user.id},
         {Prefer:'resolution=merge-duplicates,return=minimal'});
       return wrap(res.ok?json({ok:true}):json({},res.status===400?422:503));
@@ -136,9 +148,9 @@ async function handle({request,next,waitUntil}) {
     if(!['entrar','estado','perfil'].includes(data.action))return json({},400);
     const full=data.action==='perfil';
     const existing=await profile(access,user,full);
-    return wrap(json({completo:!!existing,perfil:full?existing:undefined,email:full?user.email:undefined,id:user.id}));
+    return wrap(json({completo:completeProfile(existing),perfil:full?existing:undefined,email:full?user.email:undefined,id:user.id}));
   }
-  if(!await profile(access,user))return wrap(request.method==='GET'?redirect():json({},403));
+  if(!completeProfile(await profile(access,user)))return wrap(request.method==='GET'?redirect():json({},403));
   await remember(access);
   return wrap(await protectedContent(next));
 }
