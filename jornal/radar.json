@@ -1,11 +1,11 @@
 {
- "ultimaTentativa": "2026-12-31T18:21:34.119Z",
+ "ultimaTentativa": "2027-01-01T18:40:59.058Z",
  "atualizadoEm": "2026-12-31T18:21:34.119Z",
- "status": "ok",
+ "status": "falha_mantido_anterior",
  "totalCandidatos": 60,
- "totalVerificados": 1,
- "totalPendentes": 10,
- "totalExcluidos": 49,
+ "totalVerificados": 0,
+ "totalPendentes": 13,
+ "totalExcluidos": 47,
  "falhasFonte": [],
  "itens": [
   {
@@ -100,10 +100,38 @@
  "pendentes": [
   {
    "status": "pendente",
-   "titulo": "Conheça os alimentos que mais causam alergia",
-   "fonte": "Estadão",
-   "url": "https://www.estadao.com.br/em-alta/web-stories/pulsa/nutricao/quais-sao-os-alimentos-que-mais-causam-alergia-nprm/",
-   "motivo": "data de publicação não encontrada na página (meta tags ausentes)"
+   "titulo": "Asma nem sempre dá falta de ar: conheça outros sinais de alerta",
+   "fonte": "Guia da Farmácia",
+   "linkGoogle": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNYWg0a1BJckhGMkJaZlRQVV9vZjlWUzNDV1oteXF3MGJVQjNOaWhMa0tYbFBUemFmV01La18xTzNwd3RNVnppdEtCbmFGaGRRd25rZFBKcGJiZXdfRVBEdHRiY2VkRkhkY2JrWjBCVGl0TWY5R2hOckVrRmxrNEtYZng3UjctZGw1YVVwQXR0elZjdExEVlU3Rg?oc=5",
+   "motivo": "Google Notícias não forneceu assinatura de resolução para este link"
+  },
+  {
+   "status": "pendente",
+   "titulo": "Dermatite, alergia a picada de mosquito ou mpox? Descubra como diferenciar lesões na pele",
+   "fonte": "Banda B",
+   "linkGoogle": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNakRFWnZmM0RTaV9rMkg4a2JjZEk1em51UmlkYm5hb3JUaWx5WlpsWjBXUTREQi1qNWZyT2NOczlUcUFTQTBMcDQ1cWlhaGZaM256M3IxXzU0UnlILU1EM05iWG5ZaEtKcGlDZWhzZXlsaldDaWJpZzRQNWdTeVRRcDFTSDdaamdtNnBBQk9ONWFnZTJVSmdDaW9tWXFaSFAtQ0pTZm9JQzM1bWJ1QWNDZHRmeUlKaG1tWU5kadIBwgFBVV95cUxOWTRWeEtieV9ucDI1eWZtRnBXOEVjV0xfb3Qzb1dPNV9MTUJHYVJmd3VEYjdnSjdCNndJd2ZVZXlnVWtmMHVDNk1TY0xlSTV5MFIyclNGcXpnVEhZcVlpcHp3Zk1Kd0t2SXZKUzNMNzEwRWJLMng2aXZFc015THV6Ql82Zk9PVmd0WHVxM3lZZWotQVViTENIdHZETlZKd1NmU0VFYjBEVlYtVGxoLVZZSGY2OXpQYnd4UFUtUlBHSlhpZw?oc=5",
+   "motivo": "Google Notícias não forneceu assinatura de resolução para este link"
+  },
+  {
+   "status": "pendente",
+   "titulo": "Teste de alergia pode prejudicar o tratamento da urticária crônica espontânea",
+   "fonte": "Medscape",
+   "linkGoogle": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPZVhqUm5vS0VFZk00bVpwdXQyWlo2VXYtRmVWN0pSUy1pVmNrZlE2ME1xUDBUcDljWHk5MDZ2NW1ZN29CM1hKVmluYjF2dkNQVE9hc3h0MVNNdU5OM2o0VDk4ZHM5SmxOaHk4UFBkYXg1cXg4Qk1ST1F1MGdBVHhXX2ZCSHllZFJFZGF2LXJOekxXeUtjNkpKcEFfR0VCbGtwelFsa3dXMmpqX0hDcXVXNA?oc=5",
+   "motivo": "Google Notícias não forneceu assinatura de resolução para este link"
+  },
+  {
+   "status": "pendente",
+   "titulo": "Jovem que teve reação alérgica grave após cheirar pimenta recebe alta, e família comemora Natal em casa: ‘Graças a Deus, vamos passar todos juntos em casa’",
+   "fonte": "G1",
+   "linkGoogle": "https://news.google.com/rss/articles/CBMirgJBVV95cUxOY1AxOXJhc1h3Z3pQUnhBT0JoY19FQTFQaFp3Q1RORTVCUDlnZXRaclc0d1FfRGNtbDRJbmFIOVlRLVFHS2JfbEpqaTVMYVlrM0MxenZhMGNSOWNvSFZ5dEw3ZzYzMlVibVBaS2ZXQ21oVUs1YllvZFFCTjV3Q204dHZMWThEcWJuWnJWRFZHdVRPNzY2TXVTM0RVbGhoWW5uN3VXbWlOZGxhaEpqaFMwMDVDUlU2QkJxdUNJUFdoMURPOFk2ckdMNjJadHZGbVRXdnRZQi1OSktodWxodWcxMkFuQXJQVGlUWlNOcmRTQzhDd1gyVzUtWG0wQ184Y3RTcGhSQ1lHNERvV1JqZDc1VDAzc0ttUkFobWlZM0xSWDJPVFE4dTU2SERoekFrd9IBvAJBVV95cUxQTllOcEE3UXVIZl9fZVJRUkxUZ2VQMlZKRXVtaDdTMGVTNlNUTkZUQzFVQzltSHphbGZwTWVvTHp2cFhialJmOWVnZTI5ZmswZE5fY1ZlWm12cXVOaWx0THdEdWhWTHd3X2VtRko3ellPemZJM0dZdmNkR3U0cVZ5MVFkV0pHU3Qyb3NPMXNFSGZrR2lfcEZhSjBGeENGcVQ4am1hUHRiUWQ2d01DdE9RVHYxWDUyNnR5TlNUUDJXdGx6MXo4OG5EbGtrbmotdVhOSnQ4SnFJVmYzT1BER0I4RTMyTDlGRXAxdVRGTlQxT1IydHRIS1J1WWVCSEROdlhCRDBBeXplVFVlQXhrQU40Sm02cG02Q3o4VFpRTG1YODdUZ20xTEdkaXZFY3BaYUVUUTNnTjNleUw0QjlI?oc=5",
+   "motivo": "Google Notícias não forneceu assinatura de resolução para este link"
+  },
+  {
+   "status": "pendente",
+   "titulo": "FMABC celebra avanço no tratamento de crianças com alergia grave ao leite",
+   "fonte": "Fundação do ABC",
+   "linkGoogle": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOVVh6M2h1bm5oVTlPdGRsanAyamJJcjhQSGdoN2lMcjhQdko5bHIwcTU5LUdwdE5sQUE4bUwtSWZKd3ZwakowOEk4bDhWbVh6YnU0azBjR2hFOWtqRTJwYy12RllMUklyXy1RQzdvaWEtbnJCQTN6azQ0VHFycldxeGVvTHVCSE9oRTcwZ21fbUxjd2QxR1Z1YkVOYUkyQS1mZUtwUUVlWDJzTU5qM0pUTHZuN3lRNGlUY1draVVSOUs0QQ?oc=5",
+   "motivo": "Google Notícias não forneceu assinatura de resolução para este link"
   },
   {
    "status": "pendente",
@@ -121,6 +149,20 @@
   },
   {
    "status": "pendente",
+   "titulo": "Tratamento da FMABC permite que crianças com alergia grave voltem a consumir leite",
+   "fonte": "Diário do Grande ABC",
+   "linkGoogle": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPTlJuTEdGVFRPWFRIdmFyd2VRR3NCOFZseWZHd0txTjdJM19yT1lQeTEtRl9OTjZJSkxOcGpFc1o4dXBUUXZDaEQ3OVZNRy0xcHI2bC0ybEx5a0pjY3VjODM0WWlqNzdzb09HaUw4cWE0VEZCc3BUSnk0SHdnX3RUcmJqa3hEMldySjVaZ05qNXpmdm5SRENyMnI4cTI2OU9hMWE0dEVicnQxWVlYOFl1ZEZXN19IdHAzTkFyX296TGk?oc=5",
+   "motivo": "Google Notícias não forneceu assinatura de resolução para este link"
+  },
+  {
+   "status": "pendente",
+   "titulo": "Anvisa amplia uso de remédios para vírus respiratório e dermatite atópica",
+   "fonte": "UOL Notícias",
+   "url": "https://noticias.uol.com.br/saude/ultimas-noticias/redacao/2026/12/14/anvisa-amplia-uso-de-remedios-para-virus-respiratorio-e-dermatite.ghtm",
+   "motivo": "página retornou HTTP 403"
+  },
+  {
+   "status": "pendente",
    "titulo": "Alergia alimentar: 10 mitos que podem colocar a saúde em risco",
    "fonte": "Estadão",
    "url": "https://www.estadao.com.br/em-alta/pulsa/nutricao/alergia-alimentar-10-mitos-que-podem-colocar-a-saude-em-risco/",
@@ -135,31 +177,10 @@
   },
   {
    "status": "pendente",
-   "titulo": "Cuidados com a dermatite atópica é tema do Alô Alece dessa terça-feira",
-   "fonte": "ALECE",
-   "linkGoogle": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQNl9pVnJsRHFnVUZ5WFN3emcyWmZGOVE1VmtRenQ5c0VEVk1TTjBBRXQtU1h5R0poWXVTdHd0MnpxR0hzZVJYWndhVjlwdlJKN2phRFJtRjIyUjNhNVVNU2VQNUFMRkNKMDg0bDctWEl6NzRIWkplQUlzd25faDUyRHpJMUsxVjBsRFd4b2d5dDRwQTNLbGxxZm5kWU9HR2lmZUNNWWZyb29lUkM3Ullj?oc=5",
-   "motivo": "Google Notícias não forneceu assinatura de resolução para este link"
-  },
-  {
-   "status": "pendente",
-   "titulo": "Por que alimentos já conhecidos pelo corpo podem disparar reações alérgicas?",
-   "fonte": "Estadão",
-   "linkGoogle": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNbWpHSDJuakUtTGtQVDg3ZHBZZGlIZzV4cTl3MWdDNERiSlhCRWNtNkFtcWE5OUpnTFBiZDhJUnlFVzRNUVV1T1BDMmNqTkhfYUlGODZSMjVjOXl2WWxoam9sMlRuVjd4dUx3OTZwTnNocDZ2dng4NVo1azlWVURtTGdiYVpxSTg5NjVQU0ZqOXJxRmpGczI0ZVZPMENRSTlMdUJjTUl3dW5WQjJzdHFENnlJMTZXTHJRTXfSAb8BQVVfeXFMTkp5ZjY1aEExbXBKZWpYemtQbmMxdVhyZ0NaTDhoYW83ZmxjUmgtdXczOUJqSEpremEyRDdCY21jcHVHWlhqSDB1T0p0d0tSd3B5U3JWTk9QV2NuaDlwbXUya2pvbVJPTURCSGI2dDVtb3hpSXp1WnVtVDRMc1dTZXlYRzRoaDR5NDhUVWxRRjFWdVBHSWwxZjUyczJjaFJIRlBXaWFmMUw1OFhrb0RYS3htQmdybnVPNVpuSFFubzg?oc=5",
-   "motivo": "Google Notícias não forneceu assinatura de resolução para este link"
-  },
-  {
-   "status": "pendente",
    "titulo": "Tempestades provocadas pelo El Niño podem desencadear crises de asma",
    "fonte": "Band",
    "url": "https://www.band.com.br/saude/tempestades-provocadas-pelo-el-nino-podem-desencadear-crises-de-asma",
    "motivo": "página retornou HTTP 403"
-  },
-  {
-   "status": "pendente",
-   "titulo": "Por que o camarão muitas vezes está envolvido em alergias fatais?",
-   "fonte": "Estadão",
-   "linkGoogle": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPTXRmZDBfNkVlWG5GTk1xM1dQREh5ck5KU3VlR2djeV9uYV9ON19FMkpxSEZiaEpxTU5Hemotd05XWGVVZjFISFJaMUFObHJtc0xYZ3R3Qkx2b2VYMUZLNzh6WTk2dzRybUJ3RWVXM2ZLdEkxOFB3SUxKWEVGcFlYUi1va21tbXkxZW9xenNHdUFfeWptb0I2UnRpc1BTaVNhTkJJTzFZbzdZcDjSAbABQVVfeXFMUE4zbjNqNm5COHJUbHpTVFJ4RFZUalE4YkZxUTNKbS1UYnVKaDZROW1JbE9GSWNNUDBPa3o0ZDJWcDVmd0lDUE55ZFFLc2kwbjA1N25ncm9Qd3NaSGEtSXJSeTEycHBpLTlUWThzOUo1ckMxWHFYVGZuRE1reEVmQjYycnkwUFp5SWktaENjcGQ5YlQ1dDBDZEtqX1VlZEZmS2s1aGduOTh2UkpPM3NkTnU?oc=5",
-   "motivo": "Google Notícias não forneceu assinatura de resolução para este link"
   },
   {
    "status": "pendente",
@@ -176,27 +197,6 @@
    "titulo": "Além dos espirros: conheça as alergias mais prevalentes no País",
    "fonte": "Guia da Farmácia",
    "url": "https://guiadafarmacia.com.br/alem-dos-espirros-conheca-as-alergias-mais-prevalentes-no-pais/"
-  },
-  {
-   "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Asma nem sempre dá falta de ar: conheça outros sinais de alerta",
-   "fonte": "Guia da Farmácia",
-   "url": "https://guiadafarmacia.com.br/asma-nem-sempre-da-falta-de-ar-conheca-outros-sinais-de-alerta/"
-  },
-  {
-   "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Alergia a bijuteria e brincos no calor pode ser dermatite de contato por níquel, explica a SBD",
-   "fonte": "Brasil 247",
-   "url": "https://www.brasil247.com/tendencias/2026/12/30/alergia-a-bijuteria-e-brincos-no-calor-pode-ser-dermatite-de-contato-por-niquel-explica-a-sbd/"
-  },
-  {
-   "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Teste de alergia pode prejudicar o tratamento da urticária crônica espontânea",
-   "fonte": "Medscape",
-   "url": "https://portugues.medscape.com/viewarticle/teste-alergia-pode-prejudicar-tratamento-urtic%C3%A1ria-2026a1001e4o"
   },
   {
    "status": "excluido",
@@ -221,20 +221,6 @@
   },
   {
    "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Teve uma reação alérgica após comer? Saiba reconhecer os sinais de perigo",
-   "fonte": "Belém.com.br",
-   "url": "https://belem.com.br/noticia/21304/alergia-alimentar-reconhecer-sinais-anafilaxia"
-  },
-  {
-   "status": "excluido",
-   "motivo": "veículo estrangeiro",
-   "titulo": "O reconhecimento precoce da rinossinusite aguda é crucial para evitar confundi-la com um resfriado comum.",
-   "fonte": "Vietnam.vn",
-   "url": "https://www.vietnam.vn/pt/nhan-biet-som-viem-mui-xoang-cap-tranh-nham-voi-cam-lanh-thong-thuong"
-  },
-  {
-   "status": "excluido",
    "motivo": "publicação fora da janela de 7 dias",
    "titulo": "Comer peixe e nozes na gravidez diminui chance de criança ter alergia alimentar",
    "fonte": "Terra",
@@ -256,13 +242,6 @@
   },
   {
    "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Anafilaxia na infância: saiba quais sinais exigem atenção",
-   "fonte": "Jornal O Sul",
-   "url": "https://www.osul.com.br/anafilaxia-na-infancia-saiba-quais-sinais-exigem-atencao/"
-  },
-  {
-   "status": "excluido",
    "motivo": "publicação fora da janela de 7 dias",
    "titulo": "Alergia à carne? Morte nos EUA levanta alerta sobre síndrome rara ligada a carrapatos",
    "fonte": "Exame",
@@ -279,15 +258,8 @@
    "status": "excluido",
    "motivo": "domínio fora da lista de mídia brasileira",
    "titulo": "Anvisa aprova novo tratamento para crianças com dermatite atópica moderada a grave",
-   "fonte": "paisefilhos.com.br",
+   "fonte": "Pais e Filhos",
    "url": "https://paisefilhos.com.br/crianca/anvisa-aprova-novo-tratamento-para-criancas-com-dermatite-atopica-moderada-a-grave/"
-  },
-  {
-   "status": "excluido",
-   "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "FMABC celebra avanço no tratamento de crianças com alergia grave ao leite",
-   "fonte": "Fundação do ABC",
-   "url": "https://fuabc.org.br/noticias/fmabc-realiza-dia-v-para-celebrar-avanco-no-tratamento-de-criancas-com-alergia-grave-ao-leite/"
   },
   {
    "status": "excluido",
@@ -299,16 +271,65 @@
   {
    "status": "excluido",
    "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Tratamento da FMABC permite que crianças com alergia grave voltem a consumir leite",
-   "fonte": "Diário do Grande ABC",
-   "url": "https://www.dgabc.com.br/Noticia/4374443/tratamento-da-fmabc-permite-que-criancas-com-alergia-grave-voltem-a-consumir-leite"
+   "titulo": "Alergia alimentar na vida adulta: os mitos que podem colocar a saúde em risco",
+   "fonte": "Tua Saúde",
+   "url": "https://www.tuasaude.com/news/2026/12/15/alergia-alimentar-vida-adulta-mitos-podem-colocar-saude/"
   },
   {
    "status": "excluido",
    "motivo": "domínio fora da lista de mídia brasileira",
-   "titulo": "Alergia alimentar na vida adulta: os mitos que podem colocar a saúde em risco",
-   "fonte": "Tua Saúde",
-   "url": "https://www.tuasaude.com/news/2026/12/15/alergia-alimentar-vida-adulta-mitos-podem-colocar-saude/"
+   "titulo": "Anvisa autoriza medicamento para tratar dermatite atópica em crianças a partir dos 2 anos",
+   "fonte": "Rádio Clube de Canoinhas",
+   "url": "https://www.radioclubedecanoinhas.com.br/anvisa-autoriza-medicamento-para-tratar-dermatite-atopica-em-criancas-a-partir-dos-2-anos"
+  },
+  {
+   "status": "excluido",
+   "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "Oferecer amendoim e leite na infância reduz alergia no sangue aos 7 anos",
+   "fonte": "Tribuna do Paraná",
+   "url": "https://www.tribunapr.com.br/saude-e-bem-estar/oferecer-amendoim-e-leite-na-infancia-reduz-alergia-no-sangue-aos-7-anos/"
+  },
+  {
+   "status": "excluido",
+   "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "Anvisa amplia uso de medicamentos contra bronquiolite, dermatite atópica e mieloma múltiplo",
+   "fonte": "Âncora 1",
+   "url": "https://ancora1.com/noticias/anvisa-amplia-uso-de-medicamentos-contra-bronquiolite-dermatite-atpica-e-mieloma-mltiplo"
+  },
+  {
+   "status": "excluido",
+   "motivo": "publicação fora da janela de 7 dias",
+   "titulo": "Alergia alimentar pode causar reações graves e exige cuidados",
+   "fonte": "G1",
+   "url": "https://g1.globo.com/pe/pernambuco/bom-dia-pe/video/alergia-alimentar-pode-causar-reacoes-graves-e-exige-cuidados-15332028.ghtml"
+  },
+  {
+   "status": "excluido",
+   "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "Saúde Imunológica #9: Duração do tratamento com imunoglobulina depende do tipo de imunodeficiência",
+   "fonte": "Jornal da USP",
+   "url": "https://jornal.usp.br/podcast/saude-imunologica-9-duracao-do-tratamento-com-imunoglobulina-depende-do-tipo-de-imunodeficiencia/"
+  },
+  {
+   "status": "excluido",
+   "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "Instituto de Alergia e Doenças Infecciosas dos EUA oferece oportunidade de colaboração para jovens pesquisadores",
+   "fonte": "Agência FAPESP",
+   "url": "https://agencia.fapesp.br/instituto-de-alergia-e-doencas-infecciosas-dos-eua-oferece-oportunidade-de-colaboracao-para-jovens-pesquisadores/59813"
+  },
+  {
+   "status": "excluido",
+   "motivo": "domínio fora da lista de mídia brasileira",
+   "titulo": "Mais de um terço dos bebês diagnosticados com alergia ao amendoim não apresentou reação em novo teste",
+   "fonte": "News.med.br",
+   "url": "https://news.med.br/medical-journal/mais-de-um-terco-dos-bebes-diagnosticados-com-alergia-ao-amendoim-nao-apresentou-reacao-em-novo-teste"
+  },
+  {
+   "status": "excluido",
+   "motivo": "publicação fora da janela de 7 dias",
+   "titulo": "Jovem que teve reação alérgica grave após cheirar pimenta é internada em Goiânia",
+   "fonte": "G1",
+   "url": "https://g1.globo.com/go/goias/noticia/2026/12/12/jovem-que-teve-reacao-alergica-grave-apos-cheirar-pimenta-e-internada-em-goiania.ghtml"
   }
  ]
 }
