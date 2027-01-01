@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"
       integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
 <link rel="stylesheet" href="/central-hub.css?v=20261114-private1">
+<link rel="stylesheet" href="/central-cadastros.css?v=20270101-1">
 </head>
 <body>
 <header class="top" id="header">
@@ -44,7 +45,7 @@
       <div>
         <p class="eyebrow">VISÃO ESTRATÉGICA</p>
         <h1>O que acontece no Hub</h1>
-        <p class="muted">Atividade registrada a partir da autorização dos visitantes, sem conteúdo clínico ou identificação pessoal.</p>
+        <p class="muted">Acompanhe métricas anônimas de uso e, na aba Cadastros, os dados de conta restritos à administração.</p>
       </div>
       <div class="actions">
         <select id="period" aria-label="Período dos relatórios">
@@ -62,6 +63,7 @@
     <p class="muted" id="ownerMetricsNotice" style="font-size:12px;margin:6px 0 13px;color:#2b667c" role="status">Os acessos realizados neste navegador estão excluídos das estatísticas, incluindo desempenho técnico. A exclusão permanece após sair da Central.</p>
     <nav class="tabs" aria-label="Áreas do painel">
       <button class="tab active" data-tab="resumo">Home</button>
+      <button class="tab" data-tab="cadastros">Cadastros</button>
       <button class="tab" data-tab="inteligencia">Inteligência de uso</button>
       <button class="tab" data-tab="ferramentas">Funcionalidades</button>
       <button class="tab" data-tab="jornadas">Jornadas</button>
@@ -279,6 +281,22 @@
         <p class="muted">Os indicadores de engajamento e saída rápida são definições operacionais próprias, não equivalem automaticamente às métricas de outras plataformas de análise. A geolocalização é aproximada, baseada na rede e pode ser imprecisa.</p>
       </article>
     </section>
+    <section class="panel-group" id="panel-cadastros">
+      <article class="panel">
+        <div class="reg-heading"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M17 4a3 3 0 0 1 0 6M21 20v-2a6 6 0 0 0-3-5"/></svg><div><h2>Cadastros de usuários</h2><p class="muted">Consulte as contas e os dados cadastrais do Hub, inclusive perfis pendentes.</p></div></div>
+        <div class="reg-metrics">
+          <article class="panel intel-stat"><span>Total de cadastros</span><strong id="regTotal">—</strong></article>
+          <article class="panel intel-stat"><span>Perfis completos</span><strong id="regComplete">—</strong></article>
+          <article class="panel intel-stat"><span>E-mails confirmados</span><strong id="regConfirmed">—</strong></article>
+          <article class="panel intel-stat"><span>Cadastros pendentes</span><strong id="regPending">—</strong></article>
+        </div>
+        <div class="reg-tools"><input id="regSearch" type="search" maxlength="150" autocomplete="off" aria-label="Buscar cadastro" placeholder="Buscar nome, e-mail, CRM, especialidade ou cidade"><button class="outline" type="button" id="regRefresh">Atualizar cadastros</button></div>
+        <p class="muted" id="regStatus" role="status" aria-live="polite">Aguardando acesso administrativo</p>
+        <div id="regList"></div>
+        <div class="reg-pagination"><button class="outline" id="regPrev" type="button" disabled>Anterior</button><span id="regPage" aria-live="polite"></span><button class="outline" id="regNext" type="button" disabled>Próximo</button></div>
+        <p class="reg-privacy">Dados pessoais de acesso restrito à administração. Nenhuma senha é exibida. A consulta abrange todos os períodos e não depende do consentimento de métricas.</p>
+      </article>
+    </section>
     <section class="panel-group" id="panel-assinaturas">
       <article class="panel planning">
         <div class="planning-icon">◷</div><div>
@@ -301,7 +319,7 @@
         <p><a href="/privacidade.html" target="_blank" rel="noopener">Consultar a política de privacidade</a></p>
       </article>
     </section>
-    <footer class="footer">Central do Hub · Acesso restrito · Dados agregados, sem identificadores clínicos</footer>
+    <footer class="footer">Central do Hub · Acesso restrito · Métricas anônimas e cadastros protegidos</footer>
   </section>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"
@@ -310,5 +328,6 @@
 <script src="/central-inteligencia.js?v=20261114-geo-accuracy1" defer></script>
 <script src="/central-saude.js?v=20261113-health1" defer></script>
 <script src="/central-home.js?v=20261114-executive2" defer></script>
+<script src="/central-cadastros.js?v=20270101-1" defer></script>
 </body>
 </html>
